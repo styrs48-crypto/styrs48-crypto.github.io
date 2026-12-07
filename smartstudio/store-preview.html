@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>SmartStudio — 9 Professional SketchUp Extensions</title>
+<meta name="description" content="SmartStudio: 9 professional SketchUp extensions for cabinetry, gypsum, stairs, BOQ and more. Free 7-day trial on every extension. Send your order summary — pay by your choice of Mastercard or Binance (USDT). After payment confirmation SmartStudio issues your signed activation code and delivers the .rbz file. No automatic payment gateway is connected yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --bg2:#f3ead9; --panel:#ffffff; --panel2:#fdf9f1; --line:rgba(96,64,20,.16);
+  --text:#2e2118; --muted:#6f5f4c; --muted2:#9a8567;
+  --orange:#ff9124; --orange-dark:#d96f06; --orange-soft:rgba(255,145,36,.13);
+  --green:#1d9e6c; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif}
+html[lang="fa"] body{font-family:Vazirmatn,"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn-primary{background:var(--orange);color:#1a1000}
+.btn-primary:hover{background:#ffa94d}
+.btn-ghost{background:transparent;color:var(--text);border-color:rgba(96,64,20,.35)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.btn-sm{min-height:44px;padding:10px 18px;font-size:14px;width:100%}
+.btn-bundle{background:var(--orange);color:#1a1000}
+.btn-bundle:hover{background:#ffa94d;color:#1a1000}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center;color:#1a1000;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:15px;flex-shrink:0}
+.logo span em{font-style:normal;color:var(--orange)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--text);background:rgba(96,64,20,.07)}
+.nav-cta{min-height:42px;padding:9px 18px;font-size:14px}
+.lang-select{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;min-height:42px;cursor:pointer;flex-shrink:0}
+.lang-select:hover{border-color:var(--orange)}
+.lang-select:focus{outline:2px solid var(--orange);outline-offset:1px}
+@media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+/* Hero */
+.hero{padding:64px 0 28px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% -40px, rgba(255,145,36,.18), transparent 65%);pointer-events:none}
+.hero-inner{position:relative;max-width:820px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--orange-soft);border:1px solid rgba(255,145,36,.35);color:#b25f00;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);display:block}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.15;letter-spacing:-.04em;margin:20px 0 16px;font-weight:800}
+h1 span{color:var(--orange)}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.65}
+.hero p.lead strong{color:var(--text)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.hero-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--text);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+.hero-meta b{color:var(--orange)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:36px auto 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+.stat strong{display:block;font-size:24px;line-height:1;letter-spacing:-.03em}
+.stat span{font-size:12.5px;color:var(--muted2);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} .hero{padding-top:44px}}
+
+/* Bundle */
+.bundle{margin:28px 0 8px;background:linear-gradient(135deg,#fff3da,#ffffff 60%);border:1.5px solid rgba(255,145,36,.55);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.bundle::after{content:"BEST VALUE";position:absolute;top:18px;right:-32px;transform:rotate(35deg);background:var(--orange);color:#1a1000;font-size:11px;font-weight:800;letter-spacing:.12em;padding:6px 42px}
+[dir="rtl"] .bundle::after{right:auto;left:-32px;transform:rotate(-35deg)}
+html[lang="ar"] .bundle::after{content:"أفضل قيمة"}
+html[lang="tr"] .bundle::after{content:"EN İYİ DEĞER"}
+html[lang="fa"] .bundle::after{content:"بهترین ارزش"}
+.bundle-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:center}
+@media(max-width:820px){.bundle-grid{grid-template-columns:1fr}}
+.bundle h2{margin:0 0 6px;font-size:clamp(26px,3.5vw,36px);letter-spacing:-.03em;line-height:1.15}
+.bundle h2 span{color:var(--orange)}
+.bundle p{color:var(--muted);margin:8px 0 0;max-width:520px}
+.checklist{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+@media(max-width:520px){.checklist{grid-template-columns:1fr}}
+.checklist li{font-size:14px;font-weight:600;color:var(--text);display:flex;gap:9px;align-items:flex-start}
+.checklist li::before{content:"✓";color:var(--orange);font-weight:800;flex-shrink:0}
+.bundle-price{background:#fffaf0;border:1px solid var(--line);border-radius:16px;padding:20px}
+.price-row{display:flex;gap:12px}
+.price-box{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.price-box.highlight{border-color:rgba(255,145,36,.6);background:var(--orange-soft)}
+.price-box label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.price-box strong{display:block;font-size:32px;line-height:1.1;letter-spacing:-.03em;margin-top:4px}
+.price-box small{color:var(--muted);font-size:12.5px}
+.price-box .was{text-decoration:line-through;color:var(--muted2);font-size:15px}
+.bundle-price .note{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 14px}
+.bundle-price .note b{color:var(--green)}
+.save-badge{display:inline-block;background:rgba(29,158,108,.13);color:#12805a;border:1px solid rgba(46,204,138,.35);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+
+/* Sections */
+section{padding:52px 0}
+.section-head{max-width:680px;margin-bottom:26px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--orange);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.section-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;margin:8px 0 10px}
+.section-head p{color:var(--muted);margin:0;font-size:16.5px}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:border-color .18s, transform .18s}
+.card:hover{border-color:rgba(255,145,36,.45);transform:translateY(-2px)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--orange-soft);border:1px solid rgba(255,145,36,.25);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.instead{font-size:12px;font-weight:700;color:var(--muted2);text-align:end;line-height:1.35}
+.instead b{display:block;color:var(--text);font-size:12.5px}
+.instead s{color:var(--muted2)}
+.card h3{margin:14px 0 6px;font-size:18.5px;letter-spacing:-.02em;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;flex:1}
+.prices{display:flex;gap:10px;margin:18px 0 14px}
+.pbox{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fffdf8}
+.pbox.life{border-color:rgba(255,145,36,.45);background:var(--orange-soft)}
+.pbox label{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.pbox.life label{color:var(--orange-dark)}
+.pbox strong{font-size:22px;letter-spacing:-.02em}
+.pbox span{font-size:12px;color:var(--muted)}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:11.5px;font-weight:700;color:#7a5b23;background:rgba(255,145,36,.13);padding:4px 9px;border-radius:999px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#1a1000;font-weight:800;display:grid;place-items:center;font-size:16px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.step code{background:rgba(255,145,36,.14);padding:1px 6px;border-radius:6px;font-size:12.5px;font-family:"JetBrains Mono",monospace;color:#9a5b00}
+.install-note{margin-top:16px;background:rgba(46,204,138,.08);border:1px solid rgba(46,204,138,.25);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:14.5px}
+.install-note strong{color:#12805a;white-space:nowrap}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+.why-item{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel2)}
+.why-item h3{margin:0 0 6px;font-size:16.5px}
+.why-item p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-size:22px;font-weight:800;line-height:1;flex-shrink:0}
+details[open ] summary::after{content:"−"}
+details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:15px}
+details a{color:var(--orange);font-weight:700}
+
+/* How to buy / Payment / Order */
+.flow-note{margin-top:16px;background:rgba(255,145,36,.08);border:1px solid rgba(255,145,36,.35);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.65}
+.flow-note strong{color:var(--orange-dark)}
+.flow-note b{color:var(--text)}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.pay-grid{grid-template-columns:1fr}}
+.pay-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
+.pay-card.recommended{border-color:rgba(46,204,138,.5);background:linear-gradient(160deg,rgba(46,204,138,.09),var(--panel) 60%)}
+.pay-card h3{margin:0 0 4px;font-size:17px}
+.pay-card .sub{color:var(--orange);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pay-card.recommended .sub{color:#12805a}
+.pay-card p,.pay-card li{color:var(--muted);font-size:14.5px}
+.pay-card ul{margin:10px 0 0;padding:0;padding-inline-start:18px}
+.pay-card li{margin:5px 0}
+.order-box{background:var(--panel);border:1.5px solid rgba(255,145,36,.45);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+@media(max-width:820px){.order-box{grid-template-columns:1fr}}
+.order-box label{display:block;font-weight:800;font-size:13px;margin:0 0 7px;color:var(--text)}
+.order-box select{width:100%;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;margin-bottom:16px}
+.plan-row{display:flex;gap:10px;margin-bottom:6px}
+.plan-btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:12px;cursor:pointer;font:inherit;font-weight:800;text-align:center}
+.plan-btn.active{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-dark)}
+.order-summary{background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:18px}
+.order-summary .total{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.order-summary p{color:var(--muted);font-size:14px}
+.copy-ok{color:#12805a;font-weight:800;font-size:13.5px;min-height:20px;display:block;margin-top:8px;text-align:center}
+.btn-quiet{background:transparent;color:var(--muted);border-color:transparent}
+.btn-quiet:hover{color:var(--orange);border-color:transparent}
+.tg-hint{color:var(--muted);font-size:13px;margin:8px 2px 0;text-align:center;line-height:1.5}
+.trial-banner{max-width:640px;margin:20px auto 0;background:rgba(29,158,108,.08);border:1px solid rgba(29,158,108,.4);border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.6;color:var(--text)}
+.trial-banner strong{color:#12805a}
+.trial-note{margin-top:14px;background:rgba(29,158,108,.08);border:1px solid rgba(29,158,108,.35);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--text)}
+.trial-note strong{color:#12805a}
+.steps-5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.steps-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.steps-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps-5{grid-template-columns:1fr}}
+
+/* CTA */
+.cta{background:var(--panel);border:1px solid rgba(255,145,36,.4);border-radius:22px;padding:36px 28px;text-align:center}
+.cta h2{margin:0 0 8px;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.2}
+.cta p{color:var(--muted);margin:0 auto 22px;max-width:520px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer p{color:var(--muted2);font-size:14px;margin:6px 0 0}
+footer a{color:var(--orange);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);min-height:36px;display:inline-flex;align-items:center}
+
+/* RTL: Arabic/Persian letterforms must not be letter-spaced or uppercased apart */
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .logo,[dir="rtl"] .kicker,[dir="rtl"] .stat strong,[dir="rtl"] .stat span,[dir="rtl"] .price-box label,[dir="rtl"] .price-box strong,[dir="rtl"] .pbox label,[dir="rtl"] .pbox strong,[dir="rtl"] .pay-card .sub,[dir="rtl"] .save-badge,[dir="rtl"] .order-summary .total,[dir="rtl"] .order-summary label,[dir="rtl"] .bundle::after{letter-spacing:0}
+.hero-img{display:block;width:100%;max-width:900px;margin:36px auto 0;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(120,72,0,.20)}
+.card-img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:14px;border:1px solid var(--line)}
+.preview-badge{position:fixed;bottom:16px;inset-inline-start:16px;z-index:50;background:var(--orange);color:#1a1000;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(120,72,0,.35)}
+.card{box-shadow:0 2px 10px rgba(96,64,20,.05)}
+.stat{box-shadow:0 2px 8px rgba(96,64,20,.05)}
+</style>
+</head>
+<body>
+<div class="preview-badge">معاينة — التصميم الجديد</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">S</span><span>Smart<em>Studio</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#extensions" data-i18n="nav_extensions">Extensions</a>
+      <a href="#bundle" data-i18n="nav_bundle">Bundle</a>
+      <a href="#how-to-buy" data-i18n="nav_how">How to Buy</a>
+      <a href="#payment" data-i18n="nav_payment">Payment</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a class="btn btn-ghost nav-cta" href="#how-to-buy" data-i18n="nav_cta">How to Buy →</a>
+    </nav>
+    <select class="lang-select" id="langSelect" aria-label="Language / اللغة">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="tr">Türkçe</option>
+      <option value="fa">فارسی</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <span class="pill"><i></i> <span data-i18n="hero_pill">Your choice: Mastercard or Binance (USDT) · Free 7-day trial included</span></span>
+      <h1 data-i18n-html="hero_h1">9 Professional<br>SketchUp <span>Extensions</span></h1>
+      <p class="lead" data-i18n-html="hero_lead">Built by a <strong>working cabinet designer</strong> — not a software company guessing from the outside. Tools made on the workshop floor for wardrobes, kitchens, gypsum, stairs and costing, then refined in real production.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order" data-i18n="hero_btn_order">Order — Complete Suite $228</a>
+        <a class="btn btn-ghost" href="#how-to-buy" data-i18n="hero_btn_how">How buying &amp; delivery works</a>
+      </div>
+      <div class="trial-banner" data-i18n-html="trial_hero"><strong>Free 7-day trial — no payment to try.</strong> Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.</div>
+      <div class="hero-meta">
+        <span data-i18n-html="meta1"><b>✓</b> You never create a code yourself</span>
+        <span data-i18n-html="meta2"><b>✓</b> Signed code issued by SmartStudio</span>
+        <span data-i18n-html="meta3"><b>✓</b> Free 7-day trial on every extension</span>
+        <span data-i18n-html="meta4"><b>✓</b> SketchUp 2021+ · Windows</span>
+      </div>
+      <img class="hero-img" src="data:image/jpeg;base64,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" alt="SmartDeform Pro at work inside SketchUp">
+      <div class="stats">
+        <div class="stat"><strong id="statCount">9</strong><span data-i18n="stat_extensions">Extensions</span></div>
+        <div class="stat"><strong id="statSeparate">$380</strong><span data-i18n="stat_value">Value separately</span></div>
+        <div class="stat"><strong>$228</strong><span data-i18n="stat_bundle">Bundle lifetime</span></div>
+        <div class="stat"><strong data-i18n="stat_install_val">&lt; 1 min</strong><span data-i18n="stat_install">To install</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- BUNDLE -->
+    <div class="bundle" id="bundle">
+      <div class="bundle-grid">
+        <div>
+          <span class="kicker" data-i18n="bundle_kicker">Complete Suite</span>
+          <h2 data-i18n-html="bundle_h2">All 9 extensions.<br>One license. <span>Done.</span></h2>
+          <p data-i18n="bundle_p">Every SmartStudio tool in a single purchase — design, deform, animate, quantify and export without switching between separate plugins and subscriptions.</p>
+          <ul class="checklist">
+            <li data-prefix="CAB">SmartCabinet &amp; CutList Pro</li>
+            <li data-prefix="DEC">SmartWall &amp; Gypsum Decor Pro</li>
+            <li data-prefix="BOQ">SmartBOQ &amp; Cost Estimator Pro</li>
+            <li data-prefix="AI3D">SmartAI 3D Pro</li>
+            <li data-prefix="DFM">SmartDeform Pro</li>
+            <li data-prefix="STR">SmartStair &amp; Railing Pro</li>
+            <li data-prefix="MOT">SmartMotion Animator Pro</li>
+            <li data-prefix="BVL">SmartBevel Pro</li>
+            <li data-prefix="ELIA">SmartElia CSV Pro</li>
+          </ul>
+        </div>
+        <div class="bundle-price">
+          <div style="text-align:center;margin-bottom:14px"><span class="save-badge" data-i18n="save_badge">Save $152 vs. buying separately</span></div>
+          <div class="price-row">
+            <div class="price-box highlight">
+              <label data-i18n="lbl_lifetime">Lifetime</label>
+              <strong>$228</strong>
+              <small><span class="was" id="bundleWas">$380</span> <span data-i18n="separate_total">separate total</span></small>
+            </div>
+            <div class="price-box">
+              <label data-i18n="lbl_monthly">Monthly</label>
+              <strong>$45</strong>
+              <small data-i18n="per_month">per month</small>
+            </div>
+          </div>
+          <p class="note" data-i18n-html="bundle_note">One-time payment for lifetime — <b>no subscription, no renewals.</b><br>Or start monthly and upgrade anytime.</p>
+          <div class="trial-note" data-i18n-html="trial_bundle"><strong>Try free for 7 days first.</strong> Every extension in the suite includes a free 7-day trial activation — download, install, send your Machine ID, and get your trial code. Buy only if you want to keep it after the trial.</div>
+          <a class="btn btn-bundle btn-sm" href="#order" style="min-height:52px;font-size:16px" data-i18n="bundle_btn">Order the Complete Suite →</a>
+          <p class="note" style="margin-bottom:0" data-i18n-html="bundle_delivery">Send your order summary, pay by your choice of Mastercard or Binance (USDT) — after payment confirmation SmartStudio issues your signed activation codes and delivers <b>all 9 .rbz files</b> to you. You do not create a code yourself.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="extensions">
+    <div class="wrap">
+      <div id="pluginSection">
+      <div class="section-head">
+        <span class="kicker" data-i18n="products_kicker">The Extensions</span>
+        <h2 data-i18n="sec_plugin">SketchUp Extensions</h2>
+        <p data-i18n="products_p">Every extension shows both prices up front — lifetime (pay once, own it) and monthly. The “instead of” price is what the closest alternative costs.</p>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <!-- Cabinet -->
+        <article class="card" data-prefix="CAB" data-key="cabinet">
+          <div class="card-top"><div class="icon">🗄️</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>CabMaker + CutMaster</b><s>$197+</s></div></div>
+          <h3>SmartCabinet &amp; CutList Pro</h3>
+          <p data-i18n="desc_cabinet">Parametric wardrobes and kitchens with 3&nbsp;mm door gaps and adjustable plinth (عقجة) — plus full cut lists ready for the panel saw and CNC.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_cab1">Wardrobes</span><span class="tag" data-i18n="tg_cab2">Kitchens</span><span class="tag" data-i18n="tg_cab3">Cut list</span><span class="tag" data-i18n="tg_cab4">CNC-ready</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$89</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$20</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_cabinet">Order SmartCabinet →</a>
+        </article>
+
+        <!-- Wall -->
+        <article class="card" data-prefix="DEC" data-key="wall">
+          <div class="card-top"><div class="icon">🧱</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>Profile Builder</b><s>$119</s></div></div>
+          <h3>SmartWall &amp; Gypsum Decor Pro</h3>
+          <p data-i18n="desc_wall">Gypsum walls, partitions and ceiling decor with hidden lighting profiles — built fast, dimensioned in millimetres.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_wall1">Gypsum</span><span class="tag" data-i18n="tg_wall2">Partitions</span><span class="tag" data-i18n="tg_wall3">Ceilings</span><span class="tag" data-i18n="tg_wall4">Hidden light</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$49</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$15</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_wall">Order SmartWall →</a>
+        </article>
+
+        <!-- BOQ -->
+        <article class="card" data-prefix="BOQ" data-key="boq">
+          <div class="card-top"><div class="icon">🧮</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>Quantifier Pro</b><s>$79</s></div></div>
+          <h3>SmartBOQ &amp; Cost Estimator Pro</h3>
+          <p data-i18n="desc_boq">Quantities and cost estimates straight from the model — boards, hardware and totals without re-measuring in a spreadsheet.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_boq1">Quantities</span><span class="tag" data-i18n="tg_boq2">Costing</span><span class="tag" data-i18n="tg_boq3">From the model</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$50</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$15</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_boq">Order SmartBOQ →</a>
+        </article>
+
+        <!-- AI 3D -->
+        <article class="card" data-prefix="AI3D" data-key="ai">
+          <div class="card-top"><div class="icon">✦</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>SUAPP AI</b><s>$190</s></div></div>
+          <h3>SmartAI 3D Pro</h3>
+          <p data-i18n="desc_ai">Generate 3D models from text or a photo via Meshy, Tripo and HuggingFace — and bring them straight into SketchUp.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_ai1">Text → 3D</span><span class="tag" data-i18n="tg_ai2">Photo → 3D</span><span class="tag">Meshy · Tripo</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$50</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$15</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_ai">Order SmartAI 3D →</a>
+        </article>
+
+        <!-- Deform -->
+        <article class="card" data-prefix="DFM" data-key="deform">
+          <img class="card-img" src="data:image/jpeg;base64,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" alt="SmartDeform Pro in SketchUp">
+          <div class="card-top"><div class="icon">〰️</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>FredoScale bundle</b><s>$40+</s></div></div>
+          <h3>SmartDeform Pro</h3>
+          <p data-i18n="desc_deform">Taper, shear, bend, twist and soften any solid — interactively, with live preview while you drag.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_def1">Taper</span><span class="tag" data-i18n="tg_def2">Bend</span><span class="tag" data-i18n="tg_def3">Twist</span><span class="tag" data-i18n="tg_def4">Soften</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$39</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$10</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_deform">Order SmartDeform →</a>
+        </article>
+
+        <!-- Stair -->
+        <article class="card" data-prefix="STR" data-key="stair">
+          <div class="card-top"><div class="icon">🪜</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>Instant Stair</b><s>$118 / year</s></div></div>
+          <h3>SmartStair &amp; Railing Pro</h3>
+          <p data-i18n="desc_stair">Straight, L, U and spiral stairs with railings — fully parametric, so dimensions update the whole stair at once.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_stair1">Straight · L · U</span><span class="tag" data-i18n="tg_stair2">Spiral</span><span class="tag" data-i18n="tg_stair3">Railings</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$34</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$10</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_stair">Order SmartStair →</a>
+        </article>
+
+        <!-- Motion -->
+        <article class="card" data-prefix="MOT" data-key="motion">
+          <div class="card-top"><div class="icon">▶</div><div class="instead"><span data-i18n="instead_present">For presentations</span><b data-i18n="instead_client">Client-ready</b><span data-i18n="instead_anim">animation</span></div></div>
+          <h3>SmartMotion Animator Pro</h3>
+          <p data-i18n="desc_motion">Animate doors, drawers and mechanisms for client presentations — open everything in one click and show how it really works.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_motion1">Doors</span><span class="tag" data-i18n="tg_motion2">Drawers</span><span class="tag" data-i18n="tg_motion3">One-click open</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$25</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$10</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_motion">Order SmartMotion →</a>
+        </article>
+
+        <!-- Bevel -->
+        <article class="card" data-prefix="BVL" data-key="bevel">
+          <div class="card-top"><div class="icon">◢</div><div class="instead"><span data-i18n="instead_label">Instead of</span><b>Bevel / FredoCorner</b><s>$49 / $30</s></div></div>
+          <h3>SmartBevel Pro</h3>
+          <p data-i18n="desc_bevel">Rounded and chamfered edges with a live millimetre offset — see the exact radius before you commit.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_bevel1">Round</span><span class="tag" data-i18n="tg_bevel2">Chamfer</span><span class="tag" data-i18n="tg_bevel3">Live mm offset</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$19</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$10</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_bevel">Order SmartBevel →</a>
+        </article>
+
+        <!-- Elia -->
+        <article class="card" data-prefix="ELIA" data-key="elia">
+          <div class="card-top"><div class="icon">📄</div><div class="instead"><span data-i18n="instead_format">Export format</span><b data-i18n="instead_15">15 columns</b>CSV</div></div>
+          <h3>SmartElia CSV Pro</h3>
+          <p data-i18n="desc_elia">One-click CSV cut-list export for cutting optimizers — 15 columns matched to your cutting software, no retyping.</p>
+          <div class="tags"><span class="tag" data-i18n="tg_elia1">CSV export</span><span class="tag" data-i18n="tg_elia2">15 columns</span><span class="tag" data-i18n="tg_elia3">Optimizers</span></div>
+          <div class="prices"><div class="pbox life"><label data-i18n="lbl_lifetime">Lifetime</label><strong>$25</strong> <span data-i18n="lbl_once">once</span></div><div class="pbox"><label data-i18n="lbl_monthly">Monthly</label><strong>$10</strong> <span data-i18n="per_mo">/mo</span></div></div>
+          <a class="btn btn-primary btn-sm" href="#order" data-i18n="btn_elia">Order SmartElia CSV →</a>
+        </article>
+      </div>
+      </div>
+
+      <div id="digitalSection" style="display:none">
+        <div class="section-head" style="margin-top:48px">
+          <span class="kicker" data-i18n="digital_kicker">Digital Subscriptions</span>
+          <h2 data-i18n="sec_digital">Subscriptions &amp; AI Tools</h2>
+          <p data-i18n="digital_p">Subscriptions and AI tools activated manually on your own account after payment confirmation — no download, no Machine ID, no activation code.</p>
+        </div>
+        <div class="grid" id="digitalGrid"></div>
+      </div>
+
+      <p style="text-align:center;color:var(--muted2);font-size:13.5px;margin-top:18px" data-i18n="grid_footnote">All prices in USD. Lifetime = one payment, yours forever. Monthly = paid month by month using the same payment methods, stop anytime. After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO BUY -->
+  <section id="how-to-buy" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-i18n="how_kicker">How buying works</span>
+        <h2 data-i18n="how_h2">Try free for 7 days. Then send your order. Pay. Get your file + code.</h2>
+        <p data-i18n="how_p">Start free: download and install the .rbz, send your Machine ID, and get a free 7-day trial activation code — buy only if you want to keep it after the trial. There is no checkout and no automatic payment gateway yet — ordering is direct with SmartStudio. You send the order summary, pay by your choice of Mastercard or Binance (USDT), and after your payment is confirmed SmartStudio issues your signed activation code and delivers the .rbz file to you.</p>
+      </div>
+      <div class="steps steps-5">
+        <div class="step"><div class="step-num">1</div><h3 data-i18n="trial_step_t">Start with your free 7-day trial</h3><p data-i18n="trial_step_p">Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.</p></div>
+        <div class="step"><div class="step-num">2</div><h3 data-i18n="hs1_t">Build &amp; send your order</h3><p data-i18n="hs1_p">Pick one extension or the Complete Suite in the order box below, copy the order summary and send it to SmartStudio.</p></div>
+        <div class="step"><div class="step-num">3</div><h3 data-i18n="hs2_t">Pay SmartStudio directly</h3><p data-i18n="hs2_p">Pay by your choice of Mastercard or Binance (USDT) — see Payment below for the options. No automatic card gateway is connected yet.</p></div>
+        <div class="step"><div class="step-num">4</div><h3 data-i18n="hs3_t">Code issued for you</h3><p data-i18n-html="hs3_p">After your payment is confirmed, SmartStudio issues your <strong style="color:#fff">signed activation code</strong> for your Machine ID — you do not generate it yourself.</p></div>
+        <div class="step"><div class="step-num">5</div><h3 data-i18n="hs4_t">Receive &amp; activate</h3><p data-i18n-html="hs4_p">SmartStudio delivers <strong style="color:#fff">both together</strong>: the .rbz file and your activation code. Install, restart SketchUp, paste the code.</p></div>
+      </div>
+      <div class="flow-note" data-i18n-html="flow_note"><strong>The order of steps matters:</strong> <b>Download &amp; install the .rbz → Send your Machine ID → Get your free 7-day trial code → If you buy: send order summary → Pay by your choice of Mastercard or Binance (USDT) → SmartStudio confirms payment → SmartStudio issues your signed code and delivers the .rbz file.</b></div>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-i18n="pay_kicker">Payment — how it works today</span>
+        <h2 data-i18n="pay_h2">You choose: Mastercard or Binance (USDT)</h2>
+        <p data-i18n-html="pay_p">No automatic payment gateway is connected yet, so every order is paid directly to SmartStudio and confirmed by SmartStudio. <strong style="color:#fff">Mastercard or Binance (USDT) — your choice.</strong> Automatic card payment through an online gateway is <strong style="color:#fff">coming soon</strong> — it is not live today.</p>
+      </div>
+      <div class="pay-grid">
+        <div class="pay-card recommended">
+          <span class="sub" data-i18n="payA_sub">Available now · Your choice</span>
+          <h3 data-i18n="payA_h3">Mastercard</h3>
+          <p data-i18n="payA_p">Pay by card — one of two equal options, for every customer:</p>
+          <ul>
+            <li data-i18n="payA_1">Send your order summary to SmartStudio first</li>
+            <li data-i18n="payA_2">Pay with your Mastercard — SmartStudio sends you the payment details after you send your order</li>
+            <li data-i18n="payA_3">After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file</li>
+          </ul>
+        </div>
+        <div class="pay-card recommended">
+          <span class="sub" data-i18n="payB_sub">Available now · Your choice</span>
+          <h3 data-i18n="payB_h3">Binance — USDT</h3>
+          <p data-i18n="payB_p">Pay in USDT via Binance — one of two equal options, for every customer:</p>
+          <ul>
+            <li data-i18n="payB_1">Send your order summary to SmartStudio first</li>
+            <li data-i18n="payB_2">Pay the order total in USDT via Binance</li>
+            <li data-i18n="payB_3">After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <span class="sub" data-i18n="payC_sub">Coming soon · Cards</span>
+          <h3 data-i18n="payC_h3">Automatic card payment — coming soon</h3>
+          <p data-i18n="payC_p">Automatic card payment is not live yet:</p>
+          <ul>
+            <li data-i18n="payC_1">An automatic online gateway (Merchant-of-Record, such as Paddle or Lemon Squeezy) is planned for Visa / Mastercard / PayPal</li>
+            <li data-i18n="payC_2">Until it launches, please use Mastercard or Binance (USDT) — your choice</li>
+            <li data-i18n="payC_3">Monthly plans are also paid month by month through the methods above for now</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-note" data-i18n-html="pay_note"><strong>Stated plainly:</strong> Today you pay SmartStudio directly — Mastercard or Binance (USDT) — your choice — and SmartStudio delivers your order personally after confirming payment. <b>Nothing is charged or delivered automatically</b> — automatic card checkout is coming soon, not live.</div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-i18n="order_kicker">Place an order</span>
+        <h2 data-i18n="order_h2">Build your order summary, then send it</h2>
+        <p data-i18n="order_p">Select what you want and copy the summary — that summary is what you send to SmartStudio to place the order and arrange payment.</p>
+      </div>
+      <div class="order-box">
+        <div>
+          <label for="productSelect" data-i18n="lbl_extension">Extension</label>
+          <select id="productSelect">
+            <option value="bundle" data-i18n="opt_bundle">Complete Suite — All 9 Extensions</option>
+            <option value="cabinet">SmartCabinet &amp; CutList Pro</option>
+            <option value="ai">SmartAI 3D Pro</option>
+            <option value="boq">SmartBOQ &amp; Cost Estimator Pro</option>
+            <option value="wall">SmartWall &amp; Gypsum Decor Pro</option>
+            <option value="deform">SmartDeform Pro</option>
+            <option value="stair">SmartStair &amp; Railing Pro</option>
+            <option value="motion">SmartMotion Animator Pro</option>
+            <option value="elia">SmartElia CSV Pro</option>
+            <option value="bevel">SmartBevel Pro</option>
+          </select>
+          <label data-i18n="lbl_plan">Plan</label>
+          <div class="plan-row">
+            <button type="button" class="plan-btn active" id="planLife" data-i18n="plan_life_btn">Lifetime — pay once</button>
+            <button type="button" class="plan-btn" id="planMonthly" data-i18n="plan_monthly_btn">Monthly</button>
+          </div>
+          <p style="color:var(--muted);font-size:14px;margin:10px 0 0" id="orderNext" data-i18n="order_next">Next step: tap “Send order via WhatsApp” (or Telegram) below — your order opens in WhatsApp addressed to SmartStudio, ready to send. Pay by your choice of Mastercard or Binance (USDT). After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file.</p>
+        </div>
+        <div class="order-summary">
+          <label style="color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800" data-i18n="summary_label">Your order</label>
+          <p id="orderName" style="color:#fff;font-weight:800;font-size:17px;margin:8px 0 4px">Complete Suite — All 9 Extensions · Lifetime</p>
+          <div class="total" id="orderPrice">$228</div>
+          <p id="orderNote">One payment. Yours forever. After payment confirmation, SmartStudio issues the signed activation codes and delivers the .rbz files.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="sendWhatsApp" style="margin-top:6px" data-i18n="wa_btn">Send order via WhatsApp →</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="sendTelegram" style="margin-top:8px" data-i18n="tg_btn">Send via Telegram →</button>
+          <p class="tg-hint" data-i18n="tg_hint">Telegram: we copy the order for you — just paste it into the chat that opens and send.</p>
+          <button type="button" class="btn btn-quiet btn-sm" id="copyOrder" style="margin-top:4px" data-i18n="copy_btn">Copy order summary</button>
+          <span class="copy-ok" id="copyOk"></span>
+          <div id="orderTrackInfo" style="display:none;margin-top:12px;background:rgba(255,145,36,.08);border:1px dashed rgba(255,145,36,.55);border-radius:10px;padding:10px 12px">
+            <p style="margin:0 0 6px;font-size:13px;color:#fff;font-weight:700" data-tk="trk_save_title">Save these — you need them to track your order:</p>
+            <p style="margin:0;font-size:12.5px;color:var(--muted)"><span data-tk="trk_save_id">Order ID</span>: <code id="orderTrackId" style="color:#fff;word-break:break-all"></code></p>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)"><span data-tk="trk_save_token">Tracking code</span>: <code id="orderTrackToken" style="color:#fff;word-break:break-all"></code></p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#payment" data-i18n="see_payment">See payment methods →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ORDER TRACKING (v2 draft: automatic payments) -->
+  <style>
+    .ss-track{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:640px}
+    .ss-track label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:0 0 6px}
+    .ss-track input{width:100%;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;margin-bottom:16px;box-sizing:border-box}
+    .ss-hint{color:var(--muted);font-size:13px;margin:12px 0 0}
+    .ss-status{color:var(--text);font-weight:700;margin:16px 0 8px}
+    .ss-line{color:var(--muted);font-size:14px;margin:8px 0}
+    .ss-code{white-space:pre-wrap;background:#fff7ea;border:1px solid var(--line);border-radius:10px;padding:12px;color:#9a5b00;font-family:monospace;font-size:13px;word-break:break-all;margin:6px 0 10px}
+  </style>
+  <section id="track" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-tk="track_kicker">After you order</span>
+        <h2 data-tk="track_h2">Track your order</h2>
+        <p data-tk="track_p">Paid with the automatic payment link? Enter the Order ID and Tracking code you were shown when you ordered — once your payment is confirmed, your activation code and download link appear here.</p>
+      </div>
+      <div class="ss-track">
+        <label for="trackOrderId" data-tk="track_id_lbl">Order ID</label>
+        <input id="trackOrderId" type="text" autocomplete="off" data-tk-ph="track_id_ph" placeholder="Order ID">
+        <label for="trackToken" data-tk="track_token_lbl">Tracking code</label>
+        <input id="trackToken" type="text" autocomplete="off" data-tk-ph="track_token_ph" placeholder="Tracking code">
+        <button type="button" class="btn btn-primary btn-sm" id="trackBtn" data-tk="track_btn">Track order</button>
+        <p class="ss-hint" data-tk="track_hint">Keep both codes private — anyone with them can see your activation code.</p>
+        <div id="trackResult" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker" data-i18n="why_kicker">Why SmartStudio</span>
+        <h2 data-i18n="why_h2">Made in a workshop, not a boardroom</h2>
+      </div>
+      <div class="why">
+        <div class="why-item"><h3 data-i18n="why1_t">🏭 Built by a working designer</h3><p data-i18n="why1_p">Every tool comes from years of cabinet design, measurement and CNC work — 3&nbsp;mm gaps, plinths and saw-ready lists are defaults, not afterthoughts.</p></div>
+        <div class="why-item"><h3 data-i18n="why2_t">🔐 Signed, secure activation</h3><p data-i18n="why2_p">Your license is a cryptographically signed code tied to your computer. No dongles, no always-online checks, no subscription trap on lifetime plans.</p></div>
+        <div class="why-item"><h3 data-i18n="why3_t">💳 Pay once — or monthly</h3><p data-i18n="why3_p">Lifetime if you hate subscriptions, monthly from $10 if you want to start small. You pay SmartStudio directly — Mastercard or Binance (USDT) — your choice; after confirmation SmartStudio issues your code and delivers your file. Automatic card payment is coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-i18n="inst_kicker">No manual file copying</span>
+        <h2 data-i18n="inst_h2">Install in under a minute</h2>
+        <p data-i18n-html="inst_p">Standard SketchUp <code style="background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px">.rbz</code> packages — the way extensions are supposed to install.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3 data-i18n="is1_t">Get your .rbz</h3><p data-i18n-html="is1_p">After your payment is confirmed, SmartStudio delivers the <code>.rbz</code> file for your extension to you, together with your activation code.</p></div>
+        <div class="step"><div class="step-num">2</div><h3 data-i18n="is2_t">Install Extension</h3><p data-i18n-html="is2_p">In SketchUp: <code>Window → Extension Manager → Install Extension</code>, then pick the <code>.rbz</code> file.</p></div>
+        <div class="step"><div class="step-num">3</div><h3 data-i18n="is3_t">Restart SketchUp</h3><p data-i18n-html="is3_p">Restart SketchUp — the activation window opens and shows your <strong style="color:#fff">Machine ID</strong>.</p></div>
+        <div class="step"><div class="step-num">4</div><h3 data-i18n="is4_t">Enter your code</h3><p data-i18n="is4_p">Paste the activation code that was issued for you with the file. You never create this code yourself.</p></div>
+      </div>
+      <div class="install-note" data-i18n-html="inst_note"><strong>✓ That’s it</strong><span>Four steps, under a minute, and the extension is licensed on your machine.</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker" data-i18n="faq_kicker">Questions</span>
+        <h2 data-i18n="faq_h2">Frequently asked</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq1_q">Which SketchUp versions are supported?</summary>
+          <p data-i18n="faq1_a">SketchUp 2021 and newer on Windows. The suite is tested on SketchUp 2024. Install uses the standard Extension Manager, so if your SketchUp runs .rbz extensions, SmartStudio will install.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2_q">Do I create my own activation code?</summary>
+          <p data-i18n="faq2_a">No — never. SmartStudio issues your code for you. After you send your order summary and your payment (Mastercard or Binance (USDT) — your choice) is confirmed, SmartStudio issues your signed activation code and delivers it together with your .rbz file.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3_q">How does activation work?</summary>
+          <p data-i18n="faq3_a">Activation is a signed code issued for one computer. After installing, SketchUp shows your Machine ID; you paste the activation code SmartStudio delivered together with your .rbz file and the extension unlocks. Lifetime licenses need no subscription and no renewals — ever.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4_q">Lifetime or monthly — what’s the difference?</summary>
+          <p data-i18n="faq4_a">The extension is identical either way. Lifetime is a single payment and the license never expires. Monthly is paid month by month using the same payment methods (Mastercard or Binance (USDT) — your choice) — good for trying a tool on a real project first. The Complete Suite is $228 lifetime or $45/month.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5_q">How many computers does one license cover?</summary>
+          <p data-i18n="faq5_a">The standard license covers one computer. Running a workshop with several machines? Workshop licenses are available on request.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq6_q">How do I pay?</summary>
+          <p data-i18n="faq6_a">You pay SmartStudio directly — no automatic payment gateway is connected yet. Send your order summary, then pay by your choice of Mastercard or Binance (USDT). After your payment is confirmed, SmartStudio issues your signed activation code and delivers the .rbz file. Automatic card payment through an online gateway is coming soon; it is not available yet.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq7_q">How do I receive my file and my code?</summary>
+          <p data-i18n="faq7_a">SmartStudio delivers both to you after your payment is confirmed: the .rbz file and your signed activation code, issued for your Machine ID. You do not download from a portal and you never create a code yourself.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq9_q">Can I try before I buy?</summary>
+          <p data-i18n="faq9_a">Yes — every extension includes a free 7-day trial activation. Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and you will receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq8_q">Do I need to copy files into the Plugins folder?</summary>
+          <p data-i18n="faq8_a">No. Every extension ships as a one-click .rbz installer. Window → Extension Manager → Install Extension, restart, enter your code. See the install steps above — it takes under a minute.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="cta">
+      <h2 data-i18n="cta_h2">Send your order. Pay. File + code delivered to you.</h2>
+      <p data-i18n="cta_p">Send your order summary, pay by your choice of Mastercard or Binance (USDT) — after payment confirmation SmartStudio issues your signed activation code and delivers the .rbz file. No code creation on your side. $228 lifetime, or $45/month for the suite.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#order" data-i18n="cta_btn_order">Place an order →</a>
+        <a class="btn btn-ghost" href="#how-to-buy" data-i18n="cta_btn_how">How buying works →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <a class="logo" href="#" style="font-size:17px"><span class="logo-mark" style="width:32px;height:32px;font-size:13px">S</span><span>Smart<em>Studio</em></span></a>
+      <p data-i18n="foot_tag">Professional SketchUp extensions — designed &amp; built in Karbala, Iraq.</p>
+      <p data-i18n="foot_copy">© SmartStudio. All prices in USD.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#extensions" data-i18n="nav_extensions">Extensions</a>
+      <a href="#bundle" data-i18n="foot_bundle">Bundle — $228</a>
+      <a href="#how-to-buy" data-i18n="nav_how">How to Buy</a>
+      <a href="#payment" data-i18n="nav_payment">Payment</a>
+      <a href="#install" data-i18n="foot_install">Install</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var BUNDLE_LIFE=228, BUNDLE_MONTHLY=45;
+  var SUPA_BASE='https://fweylhfsomythcfpvjlc.supabase.co';
+  var SUPA_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3ZXlsaGZzb215dGhjZnB2amxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2Mjg1MTMsImV4cCI6MjEwNzIwNDUxM30.T86pCnTqOErfi56GVNdmxTqxjfb1q63b-Wfs1KkECj4';
+  var WHATSAPP_NUMBER='9647800015055';
+  var TELEGRAM_URL='https://t.me/Sketchuphu';
+  var PREFIX_KEY={CAB:'cabinet',AI3D:'ai',DEC:'wall',BOQ:'boq',DFM:'deform',STR:'stair',MOT:'motion',ELIA:'elia',BVL:'bevel'};
+  var FALLBACK=[
+    {prefix:'CAB',name:'SmartCabinet & CutList Pro',life:89,monthly:20,description:'',category:'plugin'},
+    {prefix:'AI3D',name:'SmartAI 3D Pro',life:50,monthly:15,description:'',category:'plugin'},
+    {prefix:'DEC',name:'SmartWall & Gypsum Decor Pro',life:49,monthly:15,description:'',category:'plugin'},
+    {prefix:'BOQ',name:'SmartBOQ & Cost Estimator Pro',life:50,monthly:15,description:'',category:'plugin'},
+    {prefix:'DFM',name:'SmartDeform Pro',life:39,monthly:10,description:'',category:'plugin'},
+    {prefix:'STR',name:'SmartStair & Railing Pro',life:34,monthly:10,description:'',category:'plugin'},
+    {prefix:'MOT',name:'SmartMotion Animator Pro',life:25,monthly:10,description:'',category:'plugin'},
+    {prefix:'ELIA',name:'SmartElia CSV Pro',life:25,monthly:10,description:'',category:'plugin'},
+    {prefix:'BVL',name:'SmartBevel Pro',life:19,monthly:10,description:'',category:'plugin'}
+  ];
+  function catOf(item){ return item&&item.category==='digital'?'digital':'plugin'; }
+  function pluginList(){ return catalog.filter(function(i){return catOf(i)==='plugin';}); }
+  function digitalList(){ return catalog.filter(function(i){return catOf(i)==='digital';}); }
+  function keyFor(prefix,idx){
+    if(prefix&&PREFIX_KEY[prefix])return PREFIX_KEY[prefix];
+    if(prefix)return 'x_'+prefix.toLowerCase().replace(/[^a-z0-9]+/g,'');
+    return 'x_'+idx;
+  }
+  FALLBACK.forEach(function(item,idx){item.key=keyFor(item.prefix,idx);});
+  var catalog=FALLBACK.slice();
+  var products={};
+  function rebuildProducts(){
+    products={bundle:{name:'Complete Suite — All 9 Extensions',life:BUNDLE_LIFE,monthly:BUNDLE_MONTHLY,category:'plugin',prefix:'BUNDLE'}};
+    catalog.forEach(function(item){ products[item.key]={name:item.name,life:item.life,monthly:item.monthly,category:catOf(item),prefix:item.prefix||''}; });
+  }
+  rebuildProducts();
+  function separateTotal(){ var s=0; pluginList().forEach(function(i){ s+=Number(i.life)||0; }); return s; }
+  function renderBundleTotals(){
+    var total=separateTotal(), save=total-BUNDLE_LIFE;
+    var sc=document.getElementById('statCount'); if(sc)sc.textContent=String(pluginList().length);
+    var ss=document.getElementById('statSeparate'); if(ss)ss.textContent='$'+total;
+    var bw=document.getElementById('bundleWas'); if(bw)bw.textContent='$'+total;
+    var badge=document.querySelector('.save-badge');
+    if(badge)badge.textContent=t('save_badge').split('{save}').join(String(save));
+  }
+  var I18N={
+  en:{
+    doc_title:"SmartStudio — 9 Professional SketchUp Extensions",
+    nav_extensions:"Extensions",nav_bundle:"Bundle",nav_how:"How to Buy",nav_payment:"Payment",nav_faq:"FAQ",nav_cta:"How to Buy →",
+    hero_pill:"Your choice: Mastercard or Binance (USDT) · Free 7-day trial included",
+    trial_hero:"<strong>Free 7-day trial — no payment to try.</strong> Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.",
+    trial_bundle:"<strong>Try free for 7 days first.</strong> Every extension in the suite includes a free 7-day trial activation — download, install, send your Machine ID, and get your trial code. Buy only if you want to keep it after the trial.",
+    trial_step_t:"Start with your free 7-day trial",trial_step_p:"Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.",
+    faq9_q:"Can I try before I buy?",faq9_a:"Yes — every extension includes a free 7-day trial activation. Download and install the .rbz, open the extension to see your Machine ID, send it to SmartStudio, and you will receive a free 7-day trial activation code. Buy only if you want to keep it after the trial.",
+    hero_h1:"9 Professional<br>SketchUp <span>Extensions</span>",
+    hero_lead:"Built by a <strong>working cabinet designer</strong> — not a software company guessing from the outside. Tools made on the workshop floor for wardrobes, kitchens, gypsum, stairs and costing, then refined in real production.",
+    hero_btn_order:"Order — Complete Suite $228",hero_btn_how:"How buying & delivery works",
+    meta1:"<b>✓</b> You never create a code yourself",meta2:"<b>✓</b> Signed code issued by SmartStudio",meta3:"<b>✓</b> Free 7-day trial on every extension",meta4:"<b>✓</b> SketchUp 2021+ · Windows",
+    stat_extensions:"Extensions",stat_value:"Value separately",stat_bundle:"Bundle lifetime",stat_install_val:"< 1 min",stat_install:"To install",
+    bundle_kicker:"Complete Suite",bundle_h2:"All 9 extensions.<br>One license. <span>Done.</span>",
+    bundle_p:"Every SmartStudio tool in a single purchase — design, deform, animate, quantify and export without switching between separate plugins and subscriptions.",
+    save_badge:"Save ${save} vs. buying separately",lbl_lifetime:"Lifetime",lbl_monthly:"Monthly",per_month:"per month",separate_total:"separate total",
+    bundle_note:"One-time payment for lifetime — <b>no subscription, no renewals.</b><br>Or start monthly and upgrade anytime.",
+    bundle_btn:"Order the Complete Suite →",
+    bundle_delivery:"Send your order summary, pay by your choice of Mastercard or Binance (USDT) — after payment confirmation SmartStudio issues your signed activation codes and delivers <b>all 9 .rbz files</b> to you. You do not create a code yourself.",
+    products_kicker:"The Extensions",products_h2:"Buy one, or take the whole workshop",
+    products_p:"Every extension shows both prices up front — lifetime (pay once, own it) and monthly. The “instead of” price is what the closest alternative costs.",
+    instead_label:"Instead of",instead_present:"For presentations",instead_client:"Client-ready",instead_anim:"animation",instead_format:"Export format",instead_15:"15 columns",
+    desc_cabinet:"Parametric wardrobes and kitchens with 3 mm door gaps and adjustable plinth (عقجة) — plus full cut lists ready for the panel saw and CNC.",
+    desc_wall:"Gypsum walls, partitions and ceiling decor with hidden lighting profiles — built fast, dimensioned in millimetres.",
+    desc_boq:"Quantities and cost estimates straight from the model — boards, hardware and totals without re-measuring in a spreadsheet.",
+    desc_ai:"Generate 3D models from text or a photo via Meshy, Tripo and HuggingFace — and bring them straight into SketchUp.",
+    desc_deform:"Taper, shear, bend, twist and soften any solid — interactively, with live preview while you drag.",
+    desc_stair:"Straight, L, U and spiral stairs with railings — fully parametric, so dimensions update the whole stair at once.",
+    desc_motion:"Animate doors, drawers and mechanisms for client presentations — open everything in one click and show how it really works.",
+    desc_bevel:"Rounded and chamfered edges with a live millimetre offset — see the exact radius before you commit.",
+    desc_elia:"One-click CSV cut-list export for cutting optimizers — 15 columns matched to your cutting software, no retyping.",
+    tg_cab1:"Wardrobes",tg_cab2:"Kitchens",tg_cab3:"Cut list",tg_cab4:"CNC-ready",
+    tg_wall1:"Gypsum",tg_wall2:"Partitions",tg_wall3:"Ceilings",tg_wall4:"Hidden light",
+    tg_boq1:"Quantities",tg_boq2:"Costing",tg_boq3:"From the model",
+    tg_ai1:"Text → 3D",tg_ai2:"Photo → 3D",
+    tg_def1:"Taper",tg_def2:"Bend",tg_def3:"Twist",tg_def4:"Soften",
+    tg_stair1:"Straight · L · U",tg_stair2:"Spiral",tg_stair3:"Railings",
+    tg_motion1:"Doors",tg_motion2:"Drawers",tg_motion3:"One-click open",
+    tg_bevel1:"Round",tg_bevel2:"Chamfer",tg_bevel3:"Live mm offset",
+    tg_elia1:"CSV export",tg_elia2:"15 columns",tg_elia3:"Optimizers",
+    lbl_once:"once",per_mo:"/mo",
+    btn_cabinet:"Order SmartCabinet →",btn_wall:"Order SmartWall →",btn_boq:"Order SmartBOQ →",btn_ai:"Order SmartAI 3D →",btn_deform:"Order SmartDeform →",btn_stair:"Order SmartStair →",btn_motion:"Order SmartMotion →",btn_bevel:"Order SmartBevel →",btn_elia:"Order SmartElia CSV →",btn_order_generic:"Order this extension →",
+    grid_footnote:"All prices in USD. Lifetime = one payment, yours forever. Monthly = paid month by month using the same payment methods, stop anytime. After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file.",
+    how_kicker:"How buying works",how_h2:"Try free for 7 days. Then send your order. Pay. Get your file + code.",
+    how_p:"Start free: download and install the .rbz, send your Machine ID, and get a free 7-day trial activation code — buy only if you want to keep it after the trial. There is no checkout and no automatic payment gateway yet — ordering is direct with SmartStudio. You send the order summary, pay by your choice of Mastercard or Binance (USDT), and after your payment is confirmed SmartStudio issues your signed activation code and delivers the .rbz file to you.",
+    hs1_t:"Build & send your order",hs1_p:"Pick one extension or the Complete Suite in the order box below, copy the order summary and send it to SmartStudio.",
+    hs2_t:"Pay SmartStudio directly",hs2_p:"Pay by your choice of Mastercard or Binance (USDT) — see Payment below for the options. No automatic card gateway is connected yet.",
+    hs3_t:"Code issued for you",hs3_p:"After your payment is confirmed, SmartStudio issues your <strong style=\"color:#fff\">signed activation code</strong> for your Machine ID — you do not generate it yourself.",
+    hs4_t:"Receive & activate",hs4_p:"SmartStudio delivers <strong style=\"color:#fff\">both together</strong>: the .rbz file and your activation code. Install, restart SketchUp, paste the code.",
+    flow_note:"<strong>The order of steps matters:</strong> <b>Download &amp; install the .rbz → Send your Machine ID → Get your free 7-day trial code → If you buy: send order summary → Pay by your choice of Mastercard or Binance (USDT) → SmartStudio confirms payment → SmartStudio issues your signed code and delivers the .rbz file.</b>",
+    pay_kicker:"Payment — how it works today",pay_h2:"You choose: Mastercard or Binance (USDT)",
+    pay_p:"No automatic payment gateway is connected yet, so every order is paid directly to SmartStudio and confirmed by SmartStudio. <strong style=\"color:#fff\">Mastercard or Binance (USDT) — your choice.</strong> Automatic card payment through an online gateway is <strong style=\"color:#fff\">coming soon</strong> — it is not live today.",
+    payA_sub:"Available now · Your choice",payA_h3:"Mastercard",payA_p:"Pay by card — one of two equal options, for every customer:",
+    payA_1:"Send your order summary to SmartStudio first",payA_2:"Pay with your Mastercard — SmartStudio sends you the payment details after you send your order",payA_3:"After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file",
+    payB_sub:"Available now · Your choice",payB_h3:"Binance — USDT",payB_p:"Pay in USDT via Binance — one of two equal options, for every customer:",
+    payB_1:"Send your order summary to SmartStudio first",payB_2:"Pay the order total in USDT via Binance",payB_3:"After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file",
+    payC_sub:"Coming soon · Cards",payC_h3:"Automatic card payment — coming soon",payC_p:"Automatic card payment is not live yet:",
+    payC_1:"An automatic online gateway (Merchant-of-Record, such as Paddle or Lemon Squeezy) is planned for Visa / Mastercard / PayPal",payC_2:"Until it launches, please use Mastercard or Binance (USDT) — your choice",payC_3:"Monthly plans are also paid month by month through the methods above for now",
+    pay_note:"<strong>Stated plainly:</strong> Today you pay SmartStudio directly — Mastercard or Binance (USDT) — your choice — and SmartStudio delivers your order personally after confirming payment. <b>Nothing is charged or delivered automatically</b> — automatic card checkout is coming soon, not live.",
+    order_kicker:"Place an order",order_h2:"Build your order summary, then send it",
+    order_p:"Select what you want and copy the summary — that summary is what you send to SmartStudio to place the order and arrange payment.",
+    lbl_extension:"Extension",opt_bundle:"Complete Suite — All 9 Extensions",lbl_plan:"Plan",plan_life_btn:"Lifetime — pay once",plan_monthly_btn:"Monthly",
+    order_next:"Next step: tap “Send order via WhatsApp” (or Telegram) below — your order opens in WhatsApp addressed to SmartStudio, ready to send. Pay by your choice of Mastercard or Binance (USDT). After payment confirmation, SmartStudio issues your signed activation code and delivers the .rbz file.",
+    summary_label:"Your order",copy_btn:"Copy order summary",see_payment:"See payment methods →",
+    copied_msg:"✓ Order copied — send it to SmartStudio to complete payment.",
+    wa_btn:"Send order via WhatsApp →",tg_btn:"Send via Telegram →",
+    tg_hint:"Telegram: we copy the order for you — just paste it into the chat that opens and send.",
+    wa_msg:"✓ WhatsApp is opening with your order ready to send to SmartStudio.",
+    tg_msg:"✓ Order copied — paste it into the Telegram chat that just opened.",
+    plan_word_life:"Lifetime",plan_word_monthly:"Monthly",
+    note_life:"One payment. Yours forever. After payment confirmation, SmartStudio issues the signed activation code and delivers the .rbz file.",
+    note_life_bundle:"One payment. Yours forever. After payment confirmation, SmartStudio issues the signed activation codes and delivers the .rbz files.",
+    note_monthly:"Per month. After payment confirmation, SmartStudio issues the signed activation code and delivers the .rbz file while subscribed.",
+    note_monthly_bundle:"Per month. After payment confirmation, SmartStudio issues the signed activation codes and delivers the .rbz files while subscribed.",
+    why_kicker:"Why SmartStudio",why_h2:"Made in a workshop, not a boardroom",
+    why1_t:"🏭 Built by a working designer",why1_p:"Every tool comes from years of cabinet design, measurement and CNC work — 3 mm gaps, plinths and saw-ready lists are defaults, not afterthoughts.",
+    why2_t:"🔐 Signed, secure activation",why2_p:"Your license is a cryptographically signed code tied to your computer. No dongles, no always-online checks, no subscription trap on lifetime plans.",
+    why3_t:"💳 Pay once — or monthly",why3_p:"Lifetime if you hate subscriptions, monthly from $10 if you want to start small. You pay SmartStudio directly — Mastercard or Binance (USDT) — your choice; after confirmation SmartStudio issues your code and delivers your file. Automatic card payment is coming soon.",
+    inst_kicker:"No manual file copying",inst_h2:"Install in under a minute",
+    inst_p:"Standard SketchUp <code style=\"background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px\">.rbz</code> packages — the way extensions are supposed to install.",
+    is1_t:"Get your .rbz",is1_p:"After your payment is confirmed, SmartStudio delivers the <code>.rbz</code> file for your extension to you, together with your activation code.",
+    is2_t:"Install Extension",is2_p:"In SketchUp: <code>Window → Extension Manager → Install Extension</code>, then pick the <code>.rbz</code> file.",
+    is3_t:"Restart SketchUp",is3_p:"Restart SketchUp — the activation window opens and shows your <strong style=\"color:#fff\">Machine ID</strong>.",
+    is4_t:"Enter your code",is4_p:"Paste the activation code that was issued for you with the file. You never create this code yourself.",
+    inst_note:"<strong>✓ That’s it</strong><span>Four steps, under a minute, and the extension is licensed on your machine.</span>",
+    faq_kicker:"Questions",faq_h2:"Frequently asked",
+    faq1_q:"Which SketchUp versions are supported?",faq1_a:"SketchUp 2021 and newer on Windows. The suite is tested on SketchUp 2024. Install uses the standard Extension Manager, so if your SketchUp runs .rbz extensions, SmartStudio will install.",
+    faq2_q:"Do I create my own activation code?",faq2_a:"No — never. SmartStudio issues your code for you. After you send your order summary and your payment (Mastercard or Binance (USDT) — your choice) is confirmed, SmartStudio issues your signed activation code and delivers it together with your .rbz file.",
+    faq3_q:"How does activation work?",faq3_a:"Activation is a signed code issued for one computer. After installing, SketchUp shows your Machine ID; you paste the activation code SmartStudio delivered together with your .rbz file and the extension unlocks. Lifetime licenses need no subscription and no renewals — ever.",
+    faq4_q:"Lifetime or monthly — what’s the difference?",faq4_a:"The extension is identical either way. Lifetime is a single payment and the license never expires. Monthly is paid month by month using the same payment methods (Mastercard or Binance (USDT) — your choice) — good for trying a tool on a real project first. The Complete Suite is $228 lifetime or $45/month.",
+    faq5_q:"How many computers does one license cover?",faq5_a:"The standard license covers one computer. Running a workshop with several machines? Workshop licenses are available on request.",
+    faq6_q:"How do I pay?",faq6_a:"You pay SmartStudio directly — no automatic payment gateway is connected yet. Send your order summary, then pay by your choice of Mastercard or Binance (USDT). After your payment is confirmed, SmartStudio issues your signed activation code and delivers the .rbz file. Automatic card payment through an online gateway is coming soon; it is not available yet.",
+    faq7_q:"How do I receive my file and my code?",faq7_a:"SmartStudio delivers both to you after your payment is confirmed: the .rbz file and your signed activation code, issued for your Machine ID. You do not download from a portal and you never create a code yourself.",
+    faq8_q:"Do I need to copy files into the Plugins folder?",faq8_a:"No. Every extension ships as a one-click .rbz installer. Window → Extension Manager → Install Extension, restart, enter your code. See the install steps above — it takes under a minute.",
+    cta_h2:"Send your order. Pay. File + code delivered to you.",
+    cta_p:"Send your order summary, pay by your choice of Mastercard or Binance (USDT) — after payment confirmation SmartStudio issues your signed activation code and delivers the .rbz file. No code creation on your side. $228 lifetime, or $45/month for the suite.",
+    cta_btn_order:"Place an order →",cta_btn_how:"How buying works →",
+    foot_tag:"Professional SketchUp extensions — designed & built in Karbala, Iraq.",foot_copy:"© SmartStudio. All prices in USD.",foot_bundle:"Bundle — $228",foot_install:"Install"
+  },
+  ar:{
+    doc_title:"SmartStudio — 9 إضافات SketchUp احترافية",
+    nav_extensions:"الإضافات",nav_bundle:"الحزمة",nav_how:"طريقة الشراء",nav_payment:"الدفع",nav_faq:"الأسئلة الشائعة",nav_cta:"طريقة الشراء ←",
+    hero_pill:"اختيارك: ماستركارد أو Binance (USDT) · تجربة مجانية 7 أيام مشمولة",
+    trial_hero:"<strong>تجربة مجانية 7 أيام — لا دفع للتجربة.</strong> حمّل ملف .rbz وثبّته، افتح الإضافة لترى معرّف جهازك (Machine ID)، أرسله إلى SmartStudio، واستلم كود تفعيل تجريبي مجاني لمدة 7 أيام. اشترِ فقط إذا أردت الاحتفاظ بها بعد التجربة.",
+    trial_bundle:"<strong>جرّب مجاناً 7 أيام أولاً.</strong> كل إضافة في الحزمة تشمل تفعيل تجربة مجانية لمدة 7 أيام — حمّل، ثبّت، أرسل معرّف جهازك، واستلم كود تجربتك. اشترِ فقط إذا أردت الاحتفاظ بها بعد التجربة.",
+    trial_step_t:"ابدأ بتجربتك المجانية 7 أيام",trial_step_p:"حمّل ملف .rbz وثبّته، افتح الإضافة لترى معرّف جهازك (Machine ID)، أرسله إلى SmartStudio، واستلم كود تفعيل تجريبي مجاني لمدة 7 أيام. اشترِ فقط إذا أردت الاحتفاظ بها بعد التجربة.",
+    faq9_q:"هل يمكنني التجربة قبل الشراء؟",faq9_a:"نعم — كل إضافة تشمل تفعيل تجربة مجانية لمدة 7 أيام. حمّل ملف .rbz وثبّته، افتح الإضافة لترى معرّف جهازك، أرسله إلى SmartStudio، وستستلم كود تفعيل تجريبي مجاني لمدة 7 أيام. اشترِ فقط إذا أردت الاحتفاظ بها بعد التجربة.",
+    hero_h1:"9 إضافات احترافية<br>لبرنامج <span>SketchUp</span>",
+    hero_lead:"صُنعت بيد <strong>مصمم خزائن يعمل فعلياً</strong> — لا شركة برمجيات تتخيّل من الخارج. أدوات وُلدت على أرض الورشة للخزائن والمطابخ والجبس والسلالم وحساب الكلف، ثم صُقلت في إنتاج حقيقي.",
+    hero_btn_order:"اطلب — الحزمة الكاملة $228",hero_btn_how:"كيف تتم عملية الشراء والتسليم",
+    meta1:"<b>✓</b> لن تنشئ أي كود بنفسك أبداً",meta2:"<b>✓</b> كود موقّع يصدره SmartStudio",meta3:"<b>✓</b> تجربة مجانية 7 أيام لكل إضافة",meta4:"<b>✓</b> SketchUp 2021+ · Windows",
+    stat_extensions:"إضافات",stat_value:"القيمة منفصلة",stat_bundle:"الحزمة مدى الحياة",stat_install_val:"أقل من دقيقة",stat_install:"للتثبيت",
+    bundle_kicker:"الحزمة الكاملة",bundle_h2:"كل الإضافات التسع.<br>ترخيص واحد. <span>وانتهى.</span>",
+    bundle_p:"كل أدوات SmartStudio في عملية شراء واحدة — صمّم، شوّه، حرّك، احسب الكميات وصدّر دون التنقل بين إضافات واشتراكات منفصلة.",
+    save_badge:"وفّر ${save} مقارنة بالشراء منفصلاً",lbl_lifetime:"مدى الحياة",lbl_monthly:"شهري",per_month:"شهرياً",separate_total:"المجموع منفصلاً",
+    bundle_note:"دفعة واحدة لمدى الحياة — <b>بدون اشتراك وبدون تجديد.</b><br>أو ابدأ شهرياً ورقِّ في أي وقت.",
+    bundle_btn:"اطلب الحزمة الكاملة ←",
+    bundle_delivery:"أرسل ملخص طلبك، وادفع حسب اختيارك بماستركارد أو Binance (USDT) — بعد تأكيد الدفع يصدر SmartStudio أكواد التفعيل الموقعة ويُسلّمك <b>ملفات .rbz التسعة كلها</b>. أنت لا تنشئ الكود بنفسك.",
+    products_kicker:"الإضافات",products_h2:"اشترِ واحدة، أو خذ الورشة كاملة",
+    products_p:"كل إضافة تعرض سعريها بوضوح منذ البداية — مدى الحياة (ادفع مرة وامتلكها) وشهري. سعر «بدلاً من» هو كلفة أقرب بديل.",
+    instead_label:"بدلاً من",instead_present:"للعروض التقديمية",instead_client:"جاهز للعميل",instead_anim:"تحريك",instead_format:"صيغة التصدير",instead_15:"15 عموداً",
+    desc_cabinet:"خزائن ملابس ومطابخ بارامترية بفجوات أبواب 3 مم وقاعدة (عقجة) قابلة للتعديل — مع قوائم تقطيع كاملة جاهزة للمنشار الإلكتروني وCNC.",
+    desc_wall:"جدران وقواطع جبس وديكورات أسقف ببروفايلات إضاءة مخفية — تُبنى بسرعة وبأبعاد بالمليمتر.",
+    desc_boq:"كميات وكلف تقديرية مباشرة من النموذج — ألواح وإكسسوارات ومجاميع دون إعادة قياس في جدول بيانات.",
+    desc_ai:"ولّد مجسمات ثلاثية الأبعاد من نص أو صورة عبر Meshy وTripo وHuggingFace — وأدخلها مباشرة إلى SketchUp.",
+    desc_deform:"دبّب، امِل، اثنِ، الْوِ ونعّم أي مجسّم — تفاعلياً، مع معاينة حية أثناء السحب.",
+    desc_stair:"سلالم مستقيمة وL وU وحلزونية مع محجرات — بارامترية بالكامل، فتحديث الأبعاد يحدّث السلم كله دفعة واحدة.",
+    desc_motion:"حرّك الأبواب والجرارات والآليات لعروض العملاء — افتح كل شيء بنقرة واحدة وأرِهم كيف يعمل فعلاً.",
+    desc_bevel:"حواف مدوّرة ومشطوفة بإزاحة مليمترية حية — شاهد نصف القطر الدقيق قبل التنفيذ.",
+    desc_elia:"تصدير قوائم تقطيع CSV بنقرة واحدة لبرامج تحسين التقطيع — 15 عموداً مطابقاً لبرنامج التقطيع لديك، دون إعادة كتابة.",
+    tg_cab1:"خزائن",tg_cab2:"مطابخ",tg_cab3:"قائمة تقطيع",tg_cab4:"جاهز لـ CNC",
+    tg_wall1:"جبس",tg_wall2:"قواطع",tg_wall3:"أسقف",tg_wall4:"إضاءة مخفية",
+    tg_boq1:"كميات",tg_boq2:"حساب كلف",tg_boq3:"من النموذج",
+    tg_ai1:"نص ← ثلاثي الأبعاد",tg_ai2:"صورة ← ثلاثي الأبعاد",
+    tg_def1:"تدبيب",tg_def2:"انحناء",tg_def3:"التواء",tg_def4:"تنعيم",
+    tg_stair1:"مستقيم · L · U",tg_stair2:"حلزوني",tg_stair3:"محجرات",
+    tg_motion1:"أبواب",tg_motion2:"جرارات",tg_motion3:"فتح بنقرة واحدة",
+    tg_bevel1:"تدوير",tg_bevel2:"شطف",tg_bevel3:"إزاحة مم حية",
+    tg_elia1:"تصدير CSV",tg_elia2:"15 عموداً",tg_elia3:"برامج التحسين",
+    lbl_once:"مرة واحدة",per_mo:"/شهر",
+    btn_cabinet:"اطلب SmartCabinet ←",btn_wall:"اطلب SmartWall ←",btn_boq:"اطلب SmartBOQ ←",btn_ai:"اطلب SmartAI 3D ←",btn_deform:"اطلب SmartDeform ←",btn_stair:"اطلب SmartStair ←",btn_motion:"اطلب SmartMotion ←",btn_bevel:"اطلب SmartBevel ←",btn_elia:"اطلب SmartElia CSV ←",btn_order_generic:"اطلب هذه الإضافة ←",
+    grid_footnote:"جميع الأسعار بالدولار الأمريكي. مدى الحياة = دفعة واحدة، ملكك للأبد. الشهري = يُدفع شهراً بشهر بنفس طرق الدفع، وأوقف في أي وقت. بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz.",
+    how_kicker:"كيف تتم عملية الشراء",how_h2:"جرّب مجاناً 7 أيام. ثم أرسل طلبك. ادفع. استلم ملفك + كودك.",
+    how_p:"ابدأ مجاناً: حمّل ملف .rbz وثبّته، أرسل معرّف جهازك، واستلم كود تفعيل تجريبي مجاني لمدة 7 أيام — اشترِ فقط إذا أردت الاحتفاظ بها بعد التجربة. لا توجد صفحة دفع ولا بوابة دفع تلقائية بعد — الطلب يتم مباشرة مع SmartStudio. ترسل ملخص الطلب، وتدفع حسب اختيارك بماستركارد أو Binance (USDT)، وبعد تأكيد دفعتك يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz.",
+    hs1_t:"كوّن طلبك وأرسله",hs1_p:"اختر إضافة واحدة أو الحزمة الكاملة في صندوق الطلب أدناه، انسخ ملخص الطلب وأرسله إلى SmartStudio.",
+    hs2_t:"ادفع لـ SmartStudio مباشرة",hs2_p:"ادفع حسب اختيارك بماستركارد أو عبر Binance (USDT) — راجع قسم الدفع أدناه للخيارات. لا توجد بوابة بطاقات تلقائية مربوطة بعد.",
+    hs3_t:"الكود يُصدَر لك",hs3_p:"بعد تأكيد دفعتك، يصدر SmartStudio <strong style=\"color:#fff\">كود التفعيل الموقّع</strong> الخاص بمعرّف جهازك — أنت لا تولّده بنفسك.",
+    hs4_t:"استلم وفعّل",hs4_p:"يُسلّمك SmartStudio <strong style=\"color:#fff\">الاثنين معاً</strong>: ملف .rbz وكود التفعيل. ثبّت، أعد تشغيل SketchUp، والصق الكود.",
+    flow_note:"<strong>ترتيب الخطوات مهم:</strong> <b>حمّل ملف .rbz وثبّته ← أرسل معرّف جهازك ← استلم كود تجربتك المجانية 7 أيام ← إذا اشتريت: أرسل ملخص الطلب ← ادفع حسب اختيارك بماستركارد أو Binance (USDT) ← SmartStudio يؤكد الدفع ← SmartStudio يصدر كودك الموقّع ويُسلّمك ملف .rbz.</b>",
+    pay_kicker:"الدفع — كيف يعمل اليوم",pay_h2:"أنت تختار: ماستركارد أو Binance (USDT)",
+    pay_p:"لا توجد بوابة دفع تلقائية مربوطة بعد، لذا كل طلب يُدفع مباشرة إلى SmartStudio ويؤكده SmartStudio. <strong style=\"color:#fff\">ماستركارد أو Binance (USDT)، حسب اختيارك.</strong> الدفع التلقائي بالبطاقة عبر بوابة إلكترونية <strong style=\"color:#fff\">قادم قريباً</strong> — وهو غير متاح اليوم.",
+    payA_sub:"متاح الآن · اختيارك",payA_h3:"ماستركارد",payA_p:"الدفع بالبطاقة — أحد خيارين متساويين، لكل عميل:",
+    payA_1:"أرسل ملخص طلبك إلى SmartStudio أولاً",payA_2:"ادفع ببطاقة ماستركارد — يرسل لك SmartStudio تفاصيل الدفع بعد أن ترسل طلبك",payA_3:"بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz",
+    payB_sub:"متاح الآن · اختيارك",payB_h3:"Binance — USDT",payB_p:"الدفع بـ USDT عبر Binance — أحد خيارين متساويين، لكل عميل:",
+    payB_1:"أرسل ملخص طلبك إلى SmartStudio أولاً",payB_2:"ادفع مبلغ الطلب بـ USDT عبر Binance",payB_3:"بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz",
+    payC_sub:"قادم قريباً · البطاقات",payC_h3:"الدفع التلقائي بالبطاقة — قادم قريباً",payC_p:"الدفع التلقائي بالبطاقة غير متاح بعد:",
+    payC_1:"بوابة إلكترونية تلقائية (وسيط تحصيل مثل Paddle أو Lemon Squeezy) مخطط لها للدفع بـ Visa / Mastercard / PayPal",payC_2:"إلى أن تُطلق، استخدم ماستركارد أو Binance (USDT) حسب اختيارك",payC_3:"الخطط الشهرية تُدفع أيضاً شهراً بشهر بنفس الطرق حالياً",
+    pay_note:"<strong>بصراحة:</strong> اليوم تدفع لـ SmartStudio مباشرة — بماستركارد أو Binance (USDT) حسب اختيارك — وSmartStudio يُسلّم طلبك شخصياً بعد تأكيد الدفع. <b>لا شيء يُخصم أو يُسلَّم تلقائياً</b> — الدفع التلقائي بالبطاقة قادم قريباً، وغير متاح حالياً.",
+    order_kicker:"قدّم طلباً",order_h2:"كوّن ملخص طلبك ثم أرسله",
+    order_p:"اختر ما تريد وانسخ الملخص — هذا الملخص هو ما ترسله إلى SmartStudio لتقديم الطلب وترتيب الدفع.",
+    lbl_extension:"الإضافة",opt_bundle:"الحزمة الكاملة — كل الإضافات التسع",lbl_plan:"الخطة",plan_life_btn:"مدى الحياة — دفعة واحدة",plan_monthly_btn:"شهري",
+    order_next:"الخطوة التالية: اضغط «أرسل الطلب عبر واتساب» (أو تيليجرام) أدناه — ينفتح طلبك في واتساب موجّهاً إلى SmartStudio وجاهزاً للإرسال. ادفع حسب اختيارك بماستركارد أو Binance (USDT). بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz.",
+    summary_label:"طلبك",copy_btn:"انسخ ملخص الطلب",see_payment:"راجع طرق الدفع ←",
+    copied_msg:"✓ تم نسخ الطلب — أرسله إلى SmartStudio لإتمام الدفع.",
+    wa_btn:"أرسل الطلب عبر واتساب ←",tg_btn:"أرسل عبر تيليجرام ←",
+    tg_hint:"تيليجرام: ننسخ الطلب لك — الصقه فقط في المحادثة التي تنفتح وأرسله.",
+    wa_msg:"✓ ينفتح واتساب الآن وطلبك جاهز للإرسال إلى SmartStudio.",
+    tg_msg:"✓ تم نسخ الطلب — الصقه في محادثة تيليجرام التي انفتحت للتو.",
+    plan_word_life:"مدى الحياة",plan_word_monthly:"شهري",
+    note_life:"دفعة واحدة. ملكك للأبد. بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz.",
+    note_life_bundle:"دفعة واحدة. ملكك للأبد. بعد تأكيد الدفع، يصدر SmartStudio أكواد التفعيل الموقعة ويُسلّمك ملفات .rbz.",
+    note_monthly:"شهرياً. بعد تأكيد الدفع، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz طوال فترة الاشتراك.",
+    note_monthly_bundle:"شهرياً. بعد تأكيد الدفع، يصدر SmartStudio أكواد التفعيل الموقعة ويُسلّمك ملفات .rbz طوال فترة الاشتراك.",
+    why_kicker:"لماذا SmartStudio",why_h2:"صُنع في ورشة، لا في قاعة اجتماعات",
+    why1_t:"🏭 صُنع بيد مصمم يعمل فعلياً",why1_p:"كل أداة جاءت من سنوات في تصميم الخزائن والقياس وشغل CNC — فجوات 3 مم والقواعد وقوائم المنشار الجاهزة إعدادات افتراضية، لا أفكار لاحقة.",
+    why2_t:"🔐 تفعيل موقّع وآمن",why2_p:"ترخيصك كود موقّع تشفيرياً مرتبط بحاسوبك. لا دونغل، لا فحوص اتصال دائمة، لا فخ اشتراك في خطط مدى الحياة.",
+    why3_t:"💳 ادفع مرة — أو شهرياً",why3_p:"مدى الحياة إن كنت تكره الاشتراكات، أو شهري يبدأ من $10 إن أردت البدء صغيراً. تدفع لـ SmartStudio مباشرة: ماستركارد أو Binance (USDT) حسب اختيارك؛ وبعد التأكيد يصدر SmartStudio كودك ويُسلّمك ملفك. الدفع التلقائي بالبطاقة قادم قريباً.",
+    inst_kicker:"بدون نسخ ملفات يدوياً",inst_h2:"التثبيت في أقل من دقيقة",
+    inst_p:"حزم <code style=\"background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px\">.rbz</code> قياسية لـ SketchUp — الطريقة الصحيحة لتثبيت الإضافات.",
+    is1_t:"استلم ملف .rbz",is1_p:"بعد تأكيد دفعتك، يُسلّمك SmartStudio ملف <code>.rbz</code> الخاص بإضافتك، مع كود التفعيل.",
+    is2_t:"تثبيت الإضافة",is2_p:"في SketchUp: <code>Window ← Extension Manager ← Install Extension</code>، ثم اختر ملف <code>.rbz</code>.",
+    is3_t:"أعد تشغيل SketchUp",is3_p:"أعد تشغيل SketchUp — تنفتح نافذة التفعيل وتعرض <strong style=\"color:#fff\">معرّف جهازك (Machine ID)</strong>.",
+    is4_t:"أدخل كودك",is4_p:"الصق كود التفعيل الذي أُصدر لك مع الملف. أنت لا تنشئ هذا الكود بنفسك أبداً.",
+    inst_note:"<strong>✓ هذا كل شيء</strong><span>أربع خطوات، أقل من دقيقة، والإضافة مرخّصة على جهازك.</span>",
+    faq_kicker:"الأسئلة",faq_h2:"الأسئلة الشائعة",
+    faq1_q:"ما إصدارات SketchUp المدعومة؟",faq1_a:"SketchUp 2021 فأحدث على Windows. الحزمة مختبرة على SketchUp 2024. التثبيت يستخدم مدير الإضافات القياسي، فإذا كان SketchUp لديك يشغّل إضافات .rbz، ستثبّت SmartStudio.",
+    faq2_q:"هل أنشئ كود التفعيل بنفسي؟",faq2_a:"لا — أبداً. SmartStudio يصدر كودك لك. بعد أن ترسل ملخص طلبك ويُؤكَّد دفعك (ماستركارد أو Binance (USDT) حسب اختيارك)، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمه لك مع ملف .rbz.",
+    faq3_q:"كيف يعمل التفعيل؟",faq3_a:"التفعيل كود موقّع يُصدر لحاسوب واحد. بعد التثبيت، يعرض SketchUp معرّف جهازك؛ تلصق كود التفعيل الذي سلّمه SmartStudio مع ملف .rbz فتُفتح الإضافة. تراخيص مدى الحياة لا تحتاج اشتراكاً ولا تجديداً — أبداً.",
+    faq4_q:"مدى الحياة أم الشهري — ما الفرق؟",faq4_a:"الإضافة نفسها في الحالتين. مدى الحياة دفعة واحدة والترخيص لا ينتهي أبداً. الشهري يُدفع شهراً بشهر بنفس طرق الدفع (ماستركارد أو Binance (USDT) حسب اختيارك) — مناسب لتجربة أداة على مشروع حقيقي أولاً. الحزمة الكاملة $228 مدى الحياة أو $45/شهر.",
+    faq5_q:"كم حاسوباً يغطي الترخيص الواحد؟",faq5_a:"الترخيص القياسي يغطي حاسوباً واحداً. تدير ورشة بعدة أجهزة؟ تراخيص الورش متوفرة عند الطلب.",
+    faq6_q:"كيف أدفع؟",faq6_a:"تدفع لـ SmartStudio مباشرة — لا توجد بوابة دفع تلقائية مربوطة بعد. أرسل ملخص طلبك، ثم ادفع حسب اختيارك بماستركارد أو عبر Binance (USDT). بعد تأكيد دفعك، يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz. الدفع التلقائي بالبطاقة عبر بوابة إلكترونية قادم قريباً؛ غير متاح بعد.",
+    faq7_q:"كيف أستلم ملفي وكودي؟",faq7_a:"يُسلّمك SmartStudio الاثنين بعد تأكيد دفعك: ملف .rbz وكود التفعيل الموقّع، المُصدر لمعرّف جهازك. لا تُحمّل من بوابة ولا تنشئ كوداً بنفسك أبداً.",
+    faq8_q:"هل أحتاج لنسخ ملفات إلى مجلد Plugins؟",faq8_a:"لا. كل إضافة تأتي كمثبّت .rbz بنقرة واحدة. Window ← Extension Manager ← Install Extension، أعد التشغيل، أدخل كودك. راجع خطوات التثبيت أعلاه — تستغرق أقل من دقيقة.",
+    cta_h2:"أرسل طلبك. ادفع. يُسلَّمك الملف + الكود.",
+    cta_p:"أرسل ملخص طلبك، وادفع حسب اختيارك بماستركارد أو Binance (USDT) — بعد تأكيد الدفع يصدر SmartStudio كود التفعيل الموقّع ويُسلّمك ملف .rbz. لا إنشاء كود من طرفك. $228 مدى الحياة، أو $45/شهر للحزمة.",
+    cta_btn_order:"قدّم طلباً ←",cta_btn_how:"كيف تتم عملية الشراء ←",
+    foot_tag:"إضافات SketchUp احترافية — صُممت وبُنيت في كربلاء، العراق.",foot_copy:"© SmartStudio. جميع الأسعار بالدولار الأمريكي.",foot_bundle:"الحزمة — $228",foot_install:"التثبيت"
+  },
+  tr:{
+    doc_title:"SmartStudio — 9 Profesyonel SketchUp Eklentisi",
+    nav_extensions:"Eklentiler",nav_bundle:"Paket",nav_how:"Nasıl Satın Alınır",nav_payment:"Ödeme",nav_faq:"SSS",nav_cta:"Nasıl Satın Alınır →",
+    hero_pill:"Seçiminiz: Mastercard veya Binance (USDT) · Ücretsiz 7 günlük deneme dahil",
+    trial_hero:"<strong>Ücretsiz 7 günlük deneme — denemek için ödeme yok.</strong> .rbz dosyasını indirip kurun, Makine Kimliğinizi görmek için eklentiyi açın, SmartStudio'ya gönderin ve ücretsiz 7 günlük deneme aktivasyon kodunuzu alın. Yalnızca denemeden sonra tutmak isterseniz satın alın.",
+    trial_bundle:"<strong>Önce 7 gün ücretsiz deneyin.</strong> Paketteki her eklenti ücretsiz 7 günlük deneme aktivasyonu içerir — indirin, kurun, Makine Kimliğinizi gönderin ve deneme kodunuzu alın. Yalnızca denemeden sonra tutmak isterseniz satın alın.",
+    trial_step_t:"Ücretsiz 7 günlük denemenizle başlayın",trial_step_p:".rbz dosyasını indirip kurun, Makine Kimliğinizi görmek için eklentiyi açın, SmartStudio'ya gönderin ve ücretsiz 7 günlük deneme aktivasyon kodunuzu alın. Yalnızca denemeden sonra tutmak isterseniz satın alın.",
+    faq9_q:"Satın almadan önce deneyebilir miyim?",faq9_a:"Evet — her eklenti ücretsiz 7 günlük deneme aktivasyonu içerir. .rbz dosyasını indirip kurun, Makine Kimliğinizi görmek için eklentiyi açın, SmartStudio'ya gönderin ve ücretsiz 7 günlük deneme aktivasyon kodunuzu alın. Yalnızca denemeden sonra tutmak isterseniz satın alın.",
+    hero_h1:"9 Profesyonel<br>SketchUp <span>Eklentisi</span>",
+    hero_lead:"Dışarıdan tahmin yürüten bir yazılım şirketi değil, <strong>fiilen çalışan bir dolap tasarımcısı</strong> tarafından yapıldı. Gardıroplar, mutfaklar, alçıpan, merdivenler ve maliyet hesabı için atölye zemininde doğan, gerçek üretimde olgunlaşan araçlar.",
+    hero_btn_order:"Sipariş Ver — Komple Paket $228",hero_btn_how:"Satın alma ve teslimat nasıl çalışır",
+    meta1:"<b>✓</b> Kodu asla kendiniz oluşturmazsınız",meta2:"<b>✓</b> İmzalı kod SmartStudio tarafından verilir",meta3:"<b>✓</b> Her eklentide ücretsiz 7 günlük deneme",meta4:"<b>✓</b> SketchUp 2021+ · Windows",
+    stat_extensions:"Eklenti",stat_value:"Ayrı ayrı değeri",stat_bundle:"Paket ömür boyu",stat_install_val:"< 1 dk",stat_install:"Kurulum süresi",
+    bundle_kicker:"Komple Paket",bundle_h2:"9 eklentinin tamamı.<br>Tek lisans. <span>Bitti.</span>",
+    bundle_p:"Tüm SmartStudio araçları tek satın almada — ayrı eklentiler ve abonelikler arasında geçiş yapmadan tasarlayın, deforme edin, canlandırın, miktar çıkarın ve dışa aktarın.",
+    save_badge:"Ayrı almaya göre ${save} tasarruf",lbl_lifetime:"Ömür Boyu",lbl_monthly:"Aylık",per_month:"aylık",separate_total:"ayrı toplam",
+    bundle_note:"Ömür boyu için tek ödeme — <b>abonelik yok, yenileme yok.</b><br>Ya da aylık başlayıp istediğinizde yükseltin.",
+    bundle_btn:"Komple Paketi Sipariş Et →",
+    bundle_delivery:"Sipariş özetinizi gönderin, Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin — ödeme onayından sonra SmartStudio imzalı aktivasyon kodlarınızı verir ve <b>9 .rbz dosyasının tamamını</b> size teslim eder. Kodu kendiniz oluşturmazsınız.",
+    products_kicker:"Eklentiler",products_h2:"Birini alın ya da tüm atölyeyi",
+    products_p:"Her eklenti iki fiyatı da açıkça gösterir — ömür boyu (bir kez öde, senin olsun) ve aylık. “Yerine” fiyatı, en yakın alternatifin maliyetidir.",
+    instead_label:"yerine",instead_present:"Sunumlar için",instead_client:"Müşteriye hazır",instead_anim:"canlandırma",instead_format:"Dışa aktarım biçimi",instead_15:"15 sütun",
+    desc_cabinet:"3 mm kapak aralığı ve ayarlanabilir süpürgelik (عقجة) ile parametrik gardırop ve mutfaklar — ayrıca panel testere ve CNC'ye hazır tam kesim listeleri.",
+    desc_wall:"Gizli aydınlatma profilleriyle alçıpan duvarlar, bölmeler ve tavan dekoru — hızlı kurulur, milimetre hassasiyetinde ölçülendirilir.",
+    desc_boq:"Miktar ve maliyet tahminleri doğrudan modelden — yeniden elektronik tabloda ölçüm yapmadan levhalar, aksesuarlar ve toplamlar.",
+    desc_ai:"Meshy, Tripo ve HuggingFace ile metinden veya fotoğraftan 3D modeller üretin — ve doğrudan SketchUp'a alın.",
+    desc_deform:"Herhangi bir katıyı etkileşimli olarak daraltın, kesin, bükün, döndürün ve yumuşatın — sürüklerken canlı önizleme.",
+    desc_stair:"Korkuluklu düz, L, U ve spiral merdivenler — tamamen parametrik, boyutlar tüm merdiveni aynı anda günceller.",
+    desc_motion:"Müşteri sunumları için kapıları, çekmeceleri ve mekanizmaları canlandırın — her şeyi tek tıkla açın ve nasıl çalıştığını gösterin.",
+    desc_bevel:"Canlı milimetre ofsetiyle yuvarlatılmış ve pah kırılmış kenarlar — uygulamadan önce tam yarıçapı görün.",
+    desc_elia:"Kesim optimize ediciler için tek tıkla CSV kesim listesi dışa aktarımı — kesim yazılımınıza uygun 15 sütun, yeniden yazma yok.",
+    tg_cab1:"Gardıroplar",tg_cab2:"Mutfaklar",tg_cab3:"Kesim listesi",tg_cab4:"CNC'ye hazır",
+    tg_wall1:"Alçıpan",tg_wall2:"Bölmeler",tg_wall3:"Tavanlar",tg_wall4:"Gizli ışık",
+    tg_boq1:"Miktarlar",tg_boq2:"Maliyet",tg_boq3:"Modelden",
+    tg_ai1:"Metin → 3D",tg_ai2:"Fotoğraf → 3D",
+    tg_def1:"Daralt",tg_def2:"Bük",tg_def3:"Döndür",tg_def4:"Yumuşat",
+    tg_stair1:"Düz · L · U",tg_stair2:"Spiral",tg_stair3:"Korkuluklar",
+    tg_motion1:"Kapılar",tg_motion2:"Çekmeceler",tg_motion3:"Tek tıkla aç",
+    tg_bevel1:"Yuvarlak",tg_bevel2:"Pah",tg_bevel3:"Canlı mm ofset",
+    tg_elia1:"CSV dışa aktarım",tg_elia2:"15 sütun",tg_elia3:"Optimize ediciler",
+    lbl_once:"tek seferlik",per_mo:"/ay",
+    btn_cabinet:"Sipariş Et: SmartCabinet →",btn_wall:"Sipariş Et: SmartWall →",btn_boq:"Sipariş Et: SmartBOQ →",btn_ai:"Sipariş Et: SmartAI 3D →",btn_deform:"Sipariş Et: SmartDeform →",btn_stair:"Sipariş Et: SmartStair →",btn_motion:"Sipariş Et: SmartMotion →",btn_bevel:"Sipariş Et: SmartBevel →",btn_elia:"Sipariş Et: SmartElia CSV →",btn_order_generic:"Bu eklentiyi sipariş et →",
+    grid_footnote:"Tüm fiyatlar USD'dir. Ömür boyu = tek ödeme, sonsuza dek sizin. Aylık = aynı ödeme yöntemleriyle aydan aya ödenir, istediğinizde durdurun. Ödeme onayından sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder.",
+    how_kicker:"Satın alma nasıl çalışır",how_h2:"7 gün ücretsiz deneyin. Sonra siparişinizi gönderin. Ödeyin. Dosyanızı + kodunuzu alın.",
+    how_p:"Ücretsiz başlayın: .rbz dosyasını indirip kurun, Makine Kimliğinizi gönderin ve ücretsiz 7 günlük deneme aktivasyon kodunuzu alın — yalnızca denemeden sonra tutmak isterseniz satın alın. Henüz bir ödeme sayfası veya otomatik ödeme ağ geçidi yok — sipariş doğrudan SmartStudio ile yapılır. Sipariş özetini gönderir, tercihinize göre Mastercard veya Binance (USDT) ile ödersiniz; ödemeniz onaylandıktan sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını size teslim eder.",
+    hs1_t:"Siparişinizi oluşturun ve gönderin",hs1_p:"Aşağıdaki sipariş kutusunda bir eklenti veya Komple Paketi seçin, sipariş özetini kopyalayıp SmartStudio'ya gönderin.",
+    hs2_t:"Doğrudan SmartStudio'ya ödeyin",hs2_p:"Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin — seçenekler için aşağıdaki Ödeme bölümüne bakın. Henüz otomatik kart ağ geçidi bağlı değil.",
+    hs3_t:"Kod sizin için verilir",hs3_p:"Ödemeniz onaylandıktan sonra SmartStudio, Makine Kimliğiniz için <strong style=\"color:#fff\">imzalı aktivasyon kodunuzu</strong> verir — kodu kendiniz üretmezsiniz.",
+    hs4_t:"Teslim alın ve etkinleştirin",hs4_p:"SmartStudio <strong style=\"color:#fff\">ikisini birlikte</strong> teslim eder: .rbz dosyası ve aktivasyon kodunuz. Kurun, SketchUp'ı yeniden başlatın, kodu yapıştırın.",
+    flow_note:"<strong>Adım sırası önemlidir:</strong> <b>.rbz dosyasını indirip kurun → Makine Kimliğinizi gönderin → Ücretsiz 7 günlük deneme kodunuzu alın → Satın alırsanız: sipariş özetini gönderin → Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin → SmartStudio ödemeyi onaylar → SmartStudio imzalı kodunuzu verir ve .rbz dosyasını teslim eder.</b>",
+    pay_kicker:"Ödeme — bugün nasıl çalışıyor",pay_h2:"Siz seçin: Mastercard veya Binance (USDT)",
+    pay_p:"Henüz otomatik bir ödeme ağ geçidi bağlı değil, bu yüzden her sipariş doğrudan SmartStudio'ya ödenir ve SmartStudio tarafından onaylanır. <strong style=\"color:#fff\">Mastercard veya Binance (USDT) — seçiminiz.</strong> Çevrimiçi bir ağ geçidi üzerinden otomatik kart ödemesi <strong style=\"color:#fff\">çok yakında</strong> — bugün aktif değil.",
+    payA_sub:"Şimdi mevcut · Seçiminiz",payA_h3:"Mastercard",payA_p:"Kartla ödeme — her müşteri için iki eşit seçenekten biri:",
+    payA_1:"Önce sipariş özetinizi SmartStudio'ya gönderin",payA_2:"Mastercard'ınızla ödeyin — ödeme ayrıntılarını siparişinizi gönderdikten sonra SmartStudio size gönderir",payA_3:"Ödeme onayından sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder",
+    payB_sub:"Şimdi mevcut · Seçiminiz",payB_h3:"Binance — USDT",payB_p:"Binance üzerinden USDT ile ödeme — her müşteri için iki eşit seçenekten biri:",
+    payB_1:"Önce sipariş özetinizi SmartStudio'ya gönderin",payB_2:"Sipariş toplamını Binance üzerinden USDT ile ödeyin",payB_3:"Ödeme onayından sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder",
+    payC_sub:"Çok yakında · Kartlar",payC_h3:"Otomatik kart ödemesi — çok yakında",payC_p:"Otomatik kart ödemesi henüz aktif değil:",
+    payC_1:"Visa / Mastercard / PayPal için otomatik bir çevrimiçi ağ geçidi (Paddle veya Lemon Squeezy gibi bir Merchant-of-Record) planlanıyor",payC_2:"Başlayana kadar lütfen Mastercard veya Binance (USDT) kullanın — seçim sizin",payC_3:"Aylık planlar da şimdilik yukarıdaki yöntemlerle aydan aya ödenir",
+    pay_note:"<strong>Açıkça söylemek gerekirse:</strong> Bugün doğrudan SmartStudio'ya ödersiniz — Mastercard veya Binance (USDT) ile, seçiminize göre — ve SmartStudio ödemeyi onayladıktan sonra siparişinizi bizzat teslim eder. <b>Hiçbir şey otomatik olarak tahsil edilmez veya teslim edilmez</b> — otomatik kart ödemesi çok yakında, henüz aktif değil.",
+    order_kicker:"Sipariş verin",order_h2:"Sipariş özetinizi oluşturun, sonra gönderin",
+    order_p:"İstediğinizi seçin ve özeti kopyalayın — bu özet, siparişi vermek ve ödemeyi düzenlemek için SmartStudio'ya göndereceğiniz şeydir.",
+    lbl_extension:"Eklenti",opt_bundle:"Komple Paket — 9 Eklentinin Tümü",lbl_plan:"Plan",plan_life_btn:"Ömür Boyu — tek ödeme",plan_monthly_btn:"Aylık",
+    order_next:"Sonraki adım: aşağıdaki “Siparişi WhatsApp ile gönder” (veya Telegram) düğmesine dokunun — siparişiniz SmartStudio'ya adreslenmiş olarak WhatsApp'ta açılır ve gönderilmeye hazır olur. Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin. Ödeme onayından sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder.",
+    summary_label:"Siparişiniz",copy_btn:"Sipariş özetini kopyala",see_payment:"Ödeme yöntemlerini gör →",
+    copied_msg:"✓ Sipariş kopyalandı — ödemeyi tamamlamak için SmartStudio'ya gönderin.",
+    wa_btn:"Siparişi WhatsApp ile gönder →",tg_btn:"Telegram ile gönder →",
+    tg_hint:"Telegram: siparişi sizin için kopyalıyoruz — açılan sohbete yapıştırıp gönderin.",
+    wa_msg:"✓ WhatsApp, siparişiniz SmartStudio'ya gönderilmeye hazır şekilde açılıyor.",
+    tg_msg:"✓ Sipariş kopyalandı — az önce açılan Telegram sohbetine yapıştırın.",
+    plan_word_life:"Ömür Boyu",plan_word_monthly:"Aylık",
+    note_life:"Tek ödeme. Sonsuza dek sizin. Ödeme onayından sonra SmartStudio imzalı aktivasyon kodunu verir ve .rbz dosyasını teslim eder.",
+    note_life_bundle:"Tek ödeme. Sonsuza dek sizin. Ödeme onayından sonra SmartStudio imzalı aktivasyon kodlarını verir ve .rbz dosyalarını teslim eder.",
+    note_monthly:"Aylık. Ödeme onayından sonra SmartStudio, aboneliğiniz sürdükçe imzalı aktivasyon kodunu verir ve .rbz dosyasını teslim eder.",
+    note_monthly_bundle:"Aylık. Ödeme onayından sonra SmartStudio, aboneliğiniz sürdükçe imzalı aktivasyon kodlarını verir ve .rbz dosyalarını teslim eder.",
+    why_kicker:"Neden SmartStudio",why_h2:"Bir atölyede yapıldı, toplantı odasında değil",
+    why1_t:"🏭 Çalışan bir tasarımcı tarafından yapıldı",why1_p:"Her araç yıllarca süren dolap tasarımı, ölçüm ve CNC çalışmasından gelir — 3 mm aralıklar, süpürgelikler ve testereye hazır listeler sonradan eklenmiş değil, varsayılandır.",
+    why2_t:"🔐 İmzalı, güvenli aktivasyon",why2_p:"Lisansınız, bilgisayarınıza bağlı kriptografik olarak imzalı bir koddur. Dongle yok, sürekli çevrimiçi denetim yok, ömür boyu planlarda abonelik tuzağı yok.",
+    why3_t:"💳 Bir kez ödeyin — ya da aylık",why3_p:"Abonelikten nefret ediyorsanız ömür boyu, küçük başlamak isterseniz $10'dan başlayan aylık. Doğrudan SmartStudio'ya ödersiniz: Mastercard veya Binance (USDT) — seçiminiz; onaydan sonra SmartStudio kodunuzu verir ve dosyanızı teslim eder. Otomatik kart ödemesi çok yakında.",
+    inst_kicker:"Manuel dosya kopyalama yok",inst_h2:"Bir dakikadan kısa sürede kurun",
+    inst_p:"Standart SketchUp <code style=\"background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px\">.rbz</code> paketleri — eklentilerin kurulması gereken şekilde.",
+    is1_t:".rbz dosyanızı alın",is1_p:"Ödemeniz onaylandıktan sonra SmartStudio, eklentinizin <code>.rbz</code> dosyasını aktivasyon kodunuzla birlikte size teslim eder.",
+    is2_t:"Eklentiyi Kurun",is2_p:"SketchUp'ta: <code>Window → Extension Manager → Install Extension</code>, ardından <code>.rbz</code> dosyasını seçin.",
+    is3_t:"SketchUp'ı Yeniden Başlatın",is3_p:"SketchUp'ı yeniden başlatın — aktivasyon penceresi açılır ve <strong style=\"color:#fff\">Makine Kimliğinizi</strong> gösterir.",
+    is4_t:"Kodunuzu girin",is4_p:"Dosyayla birlikte sizin için verilen aktivasyon kodunu yapıştırın. Bu kodu asla kendiniz oluşturmazsınız.",
+    inst_note:"<strong>✓ İşte bu kadar</strong><span>Dört adım, bir dakikadan kısa süre ve eklenti makinenizde lisanslı.</span>",
+    faq_kicker:"Sorular",faq_h2:"Sık sorulanlar",
+    faq1_q:"Hangi SketchUp sürümleri destekleniyor?",faq1_a:"Windows'ta SketchUp 2021 ve üzeri. Paket SketchUp 2024'te test edilmiştir. Kurulum standart Extension Manager'ı kullanır; SketchUp'ınız .rbz eklentileri çalıştırıyorsa SmartStudio kurulur.",
+    faq2_q:"Aktivasyon kodumu kendim mi oluşturuyorum?",faq2_a:"Hayır — asla. SmartStudio kodunuzu sizin için verir. Sipariş özetinizi gönderip ödemeniz (Mastercard veya Binance (USDT) — seçiminiz) onaylandıktan sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyanızla birlikte teslim eder.",
+    faq3_q:"Aktivasyon nasıl çalışır?",faq3_a:"Aktivasyon, tek bir bilgisayar için verilen imzalı bir koddur. Kurulumdan sonra SketchUp Makine Kimliğinizi gösterir; SmartStudio'nun .rbz dosyanızla birlikte teslim ettiği aktivasyon kodunu yapıştırırsınız ve eklenti açılır. Ömür boyu lisanslar abonelik ve yenileme gerektirmez — hiç.",
+    faq4_q:"Ömür boyu mu aylık mı — fark nedir?",faq4_a:"Eklenti her iki durumda da aynıdır. Ömür boyu tek ödemedir ve lisans asla sona ermez. Aylık, aynı ödeme yöntemleriyle (Mastercard veya Binance (USDT) — seçiminiz) aydan aya ödenir — bir aracı önce gerçek bir projede denemek için iyidir. Komple Paket ömür boyu $228 veya aylık $45'tir.",
+    faq5_q:"Bir lisans kaç bilgisayarı kapsar?",faq5_a:"Standart lisans bir bilgisayarı kapsar. Birkaç makineli bir atölye mi işletiyorsunuz? Atölye lisansları istek üzerine mevcuttur.",
+    faq6_q:"Nasıl öderim?",faq6_a:"Doğrudan SmartStudio'ya ödersiniz — henüz otomatik bir ödeme ağ geçidi bağlı değil. Sipariş özetinizi gönderin, ardından Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin. Ödemeniz onaylandıktan sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder. Çevrimiçi bir ağ geçidi üzerinden otomatik kart ödemesi çok yakında; henüz mevcut değil.",
+    faq7_q:"Dosyamı ve kodumu nasıl alırım?",faq7_a:"SmartStudio ikisini de ödemeniz onaylandıktan sonra size teslim eder: .rbz dosyası ve Makine Kimliğiniz için verilen imzalı aktivasyon kodunuz. Bir portaldan indirmezsiniz ve kodu asla kendiniz oluşturmazsınız.",
+    faq8_q:"Dosyaları Plugins klasörüne kopyalamam gerekir mi?",faq8_a:"Hayır. Her eklenti tek tıkla kurulan bir .rbz yükleyicisi olarak gelir. Window → Extension Manager → Install Extension, yeniden başlatın, kodunuzu girin. Yukarıdaki kurulum adımlarına bakın — bir dakikadan kısa sürer.",
+    cta_h2:"Siparişinizi gönderin. Ödeyin. Dosya + kod size teslim edilir.",
+    cta_p:"Sipariş özetinizi gönderin, Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin — ödeme onayından sonra SmartStudio imzalı aktivasyon kodunuzu verir ve .rbz dosyasını teslim eder. Sizin tarafınızda kod oluşturma yok. Paket ömür boyu $228 veya aylık $45.",
+    cta_btn_order:"Sipariş ver →",cta_btn_how:"Satın alma nasıl çalışır →",
+    foot_tag:"Profesyonel SketchUp eklentileri — Kerbela, Irak'ta tasarlandı ve geliştirildi.",foot_copy:"© SmartStudio. Tüm fiyatlar USD'dir.",foot_bundle:"Paket — $228",foot_install:"Kurulum"
+  },
+  fa:{
+    doc_title:"SmartStudio — 9 افزونه حرفه‌ای SketchUp",
+    nav_extensions:"افزونه‌ها",nav_bundle:"بسته کامل",nav_how:"روش خرید",nav_payment:"پرداخت",nav_faq:"پرسش‌های متداول",nav_cta:"روش خرید ←",
+    hero_pill:"انتخاب شما: مسترکارت یا Binance (USDT) · آزمایش رایگان ۷ روزه شامل است",
+    trial_hero:"<strong>آزمایش رایگان ۷ روزه — برای امتحان نیازی به پرداخت نیست.</strong> فایل .rbz را دانلود و نصب کنید، افزونه را باز کنید تا شناسه دستگاه (Machine ID) را ببینید، آن را برای SmartStudio بفرستید و کد فعال‌سازی آزمایشی رایگان ۷ روزه دریافت کنید. فقط اگر پس از دوره آزمایشی خواستید نگهش دارید، بخرید.",
+    trial_bundle:"<strong>ابتدا ۷ روز رایگان امتحان کنید.</strong> هر افزونه در این بسته شامل فعال‌سازی آزمایشی رایگان ۷ روزه است — دانلود کنید، نصب کنید، شناسه دستگاه‌تان را بفرستید و کد آزمایشی‌تان را بگیرید. فقط اگر پس از دوره آزمایشی خواستید نگهش دارید، بخرید.",
+    trial_step_t:"با آزمایش رایگان ۷ روزه شروع کنید",trial_step_p:"فایل .rbz را دانلود و نصب کنید، افزونه را باز کنید تا شناسه دستگاه (Machine ID) را ببینید، آن را برای SmartStudio بفرستید و کد فعال‌سازی آزمایشی رایگان ۷ روزه دریافت کنید. فقط اگر پس از دوره آزمایشی خواستید نگهش دارید، بخرید.",
+    faq9_q:"آیا می‌توانم قبل از خرید امتحان کنم؟",faq9_a:"بله — هر افزونه شامل فعال‌سازی آزمایشی رایگان ۷ روزه است. فایل .rbz را دانلود و نصب کنید، افزونه را باز کنید تا شناسه دستگاه‌تان را ببینید، آن را برای SmartStudio بفرستید و کد فعال‌سازی آزمایشی رایگان ۷ روزه دریافت خواهید کرد. فقط اگر پس از دوره آزمایشی خواستید نگهش دارید، بخرید.",
+    hero_h1:"9 افزونه حرفه‌ای<br><span>SketchUp</span>",
+    hero_lead:"ساخته‌ی دست یک <strong>طراح کابینتِ شاغل</strong> — نه یک شرکت نرم‌افزاری که از بیرون حدس بزند. ابزارهایی که روی کف کارگاه برای کمد، آشپزخانه، گچ‌بری، پله و برآورد هزینه ساخته شدند و در تولید واقعی پخته شدند.",
+    hero_btn_order:"سفارش — بسته کامل $228",hero_btn_how:"خرید و تحویل چگونه انجام می‌شود",
+    meta1:"<b>✓</b> شما هرگز کدی را خودتان ایجاد نمی‌کنید",meta2:"<b>✓</b> کد امضاشده توسط SmartStudio صادر می‌شود",meta3:"<b>✓</b> آزمایش رایگان ۷ روزه برای هر افزونه",meta4:"<b>✓</b> SketchUp 2021+ · Windows",
+    stat_extensions:"افزونه‌ها",stat_value:"ارزش جداگانه",stat_bundle:"بسته مادام‌العمر",stat_install_val:"کمتر از یک دقیقه",stat_install:"برای نصب",
+    bundle_kicker:"بسته کامل",bundle_h2:"هر 9 افزونه.<br>یک مجوز. <span>تمام.</span>",
+    bundle_p:"همه ابزارهای SmartStudio در یک خرید — بدون جابه‌جایی میان افزونه‌ها و اشتراک‌های جداگانه، طراحی کنید، تغییر شکل دهید، متحرک کنید، مقدار برآورد کنید و خروجی بگیرید.",
+    save_badge:"صرفه‌جویی ${save} نسبت به خرید جداگانه",lbl_lifetime:"مادام‌العمر",lbl_monthly:"ماهانه",per_month:"در ماه",separate_total:"مجموع جداگانه",
+    bundle_note:"یک پرداخت برای همیشه — <b>بدون اشتراک، بدون تمدید.</b><br>یا ماهانه شروع کنید و هر وقت خواستید ارتقا دهید.",
+    bundle_btn:"سفارش بسته کامل ←",
+    bundle_delivery:"خلاصه سفارش خود را بفرستید و به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت کنید — پس از تأیید پرداخت، SmartStudio کدهای فعال‌سازی امضاشده را صادر می‌کند و <b>هر 9 فایل .rbz</b> را به شما تحویل می‌دهد. شما کد را خودتان ایجاد نمی‌کنید.",
+    products_kicker:"افزونه‌ها",products_h2:"یکی بخرید، یا کل کارگاه را بردارید",
+    products_p:"هر افزونه هر دو قیمت را از ابتدا نشان می‌دهد — مادام‌العمر (یک بار بپردازید، مال شما شود) و ماهانه. قیمت «به‌جای» هزینه نزدیک‌ترین جایگزین است.",
+    instead_label:"به‌جای",instead_present:"برای ارائه‌ها",instead_client:"آماده برای مشتری",instead_anim:"انیمیشن",instead_format:"قالب خروجی",instead_15:"15 ستون",
+    desc_cabinet:"کمد و آشپزخانه پارامتریک با فاصله درِ 3 میلی‌متری و پایه (عقجة) قابل تنظیم — به‌همراه لیست برش کامل آماده برای اره پانل و CNC.",
+    desc_wall:"دیوارها، پارتیشن‌ها و دکور سقف گچی با پروفیل‌های نور مخفی — سریع ساخته می‌شوند و با دقت میلی‌متری اندازه‌گذاری شده‌اند.",
+    desc_boq:"مقادیر و برآورد هزینه مستقیماً از مدل — ورق‌ها، یراق‌آلات و مجموع‌ها بدون اندازه‌گیری دوباره در صفحه‌گسترده.",
+    desc_ai:"از متن یا عکس با Meshy و Tripo و HuggingFace مدل سه‌بعدی بسازید — و مستقیم وارد SketchUp کنید.",
+    desc_deform:"هر حجم را به‌صورت تعاملی باریک، برش، خم، پیچ و نرم کنید — با پیش‌نمایش زنده هنگام کشیدن.",
+    desc_stair:"پله‌های مستقیم، L، U و مارپیچ با نرده — کاملاً پارامتریک، به‌طوری‌که ابعاد کل پله را یکجا به‌روز می‌کند.",
+    desc_motion:"درها، کشوها و مکانیزم‌ها را برای ارائه به مشتری متحرک کنید — همه‌چیز را با یک کلیک باز کنید و نشان دهید واقعاً چطور کار می‌کند.",
+    desc_bevel:"لبه‌های گرد و پخ‌دار با آفست میلی‌متری زنده — پیش از اجرا شعاع دقیق را ببینید.",
+    desc_elia:"خروجی لیست برش CSV با یک کلیک برای بهینه‌سازهای برش — 15 ستون منطبق با نرم‌افزار برش شما، بدون تایپ دوباره.",
+    tg_cab1:"کمدها",tg_cab2:"آشپزخانه‌ها",tg_cab3:"لیست برش",tg_cab4:"آماده CNC",
+    tg_wall1:"گچ",tg_wall2:"پارتیشن",tg_wall3:"سقف",tg_wall4:"نور مخفی",
+    tg_boq1:"مقادیر",tg_boq2:"هزینه‌یابی",tg_boq3:"از مدل",
+    tg_ai1:"متن به سه‌بعدی",tg_ai2:"عکس به سه‌بعدی",
+    tg_def1:"باریک‌کردن",tg_def2:"خم‌کردن",tg_def3:"پیچاندن",tg_def4:"نرم‌کردن",
+    tg_stair1:"مستقیم · L · U",tg_stair2:"مارپیچ",tg_stair3:"نرده‌ها",
+    tg_motion1:"درها",tg_motion2:"کشوها",tg_motion3:"باز شدن با یک کلیک",
+    tg_bevel1:"گرد",tg_bevel2:"پخ",tg_bevel3:"آفست زنده میلی‌متری",
+    tg_elia1:"خروجی CSV",tg_elia2:"15 ستون",tg_elia3:"بهینه‌سازها",
+    lbl_once:"یک بار",per_mo:"/ماه",
+    btn_cabinet:"سفارش SmartCabinet ←",btn_wall:"سفارش SmartWall ←",btn_boq:"سفارش SmartBOQ ←",btn_ai:"سفارش SmartAI 3D ←",btn_deform:"سفارش SmartDeform ←",btn_stair:"سفارش SmartStair ←",btn_motion:"سفارش SmartMotion ←",btn_bevel:"سفارش SmartBevel ←",btn_elia:"سفارش SmartElia CSV ←",btn_order_generic:"سفارش این افزونه ←",
+    grid_footnote:"همه قیمت‌ها به دلار آمریکا هستند. مادام‌العمر = یک پرداخت، برای همیشه مال شما. ماهانه = ماه‌به‌ماه با همان روش‌های پرداخت، هر وقت خواستید متوقف کنید. پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده شما را صادر می‌کند و فایل .rbz را تحویل می‌دهد.",
+    how_kicker:"خرید چگونه انجام می‌شود",how_h2:"۷ روز رایگان امتحان کنید. سپس سفارشتان را بفرستید. پرداخت کنید. فایل + کدتان را بگیرید.",
+    how_p:"رایگان شروع کنید: فایل .rbz را دانلود و نصب کنید، شناسه دستگاه‌تان را بفرستید و کد فعال‌سازی آزمایشی رایگان ۷ روزه بگیرید — فقط اگر پس از دوره آزمایشی خواستید نگهش دارید، بخرید. هنوز صفحه پرداخت یا درگاه پرداخت خودکاری وجود ندارد — سفارش مستقیماً با SmartStudio انجام می‌شود. خلاصه سفارش را می‌فرستید، به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت می‌کنید و پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده را صادر و فایل .rbz را به شما تحویل می‌دهد.",
+    hs1_t:"سفارشتان را بسازید و بفرستید",hs1_p:"در کادر سفارش زیر یک افزونه یا بسته کامل را انتخاب کنید، خلاصه سفارش را کپی و برای SmartStudio ارسال کنید.",
+    hs2_t:"مستقیم به SmartStudio پرداخت کنید",hs2_p:"به انتخاب خودتان با مسترکارت یا از طریق Binance (USDT) پرداخت کنید — گزینه‌ها را در بخش پرداخت زیر ببینید. هنوز درگاه کارت خودکار متصل نیست.",
+    hs3_t:"کد برای شما صادر می‌شود",hs3_p:"پس از تأیید پرداخت، SmartStudio <strong style=\"color:#fff\">کد فعال‌سازی امضاشده</strong> شما را برای شناسه دستگاه‌تان صادر می‌کند — شما خودتان آن را تولید نمی‌کنید.",
+    hs4_t:"دریافت و فعال‌سازی",hs4_p:"SmartStudio <strong style=\"color:#fff\">هر دو را با هم</strong> تحویل می‌دهد: فایل .rbz و کد فعال‌سازی‌تان. نصب کنید، SketchUp را دوباره راه‌اندازی کنید و کد را بچسبانید.",
+    flow_note:"<strong>ترتیب مراحل مهم است:</strong> <b>فایل .rbz را دانلود و نصب کنید ← شناسه دستگاه‌تان را بفرستید ← کد آزمایشی رایگان ۷ روزه‌تان را بگیرید ← اگر خریدید: خلاصه سفارش را بفرستید ← به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت کنید ← SmartStudio پرداخت را تأیید می‌کند ← SmartStudio کد امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد.</b>",
+    pay_kicker:"پرداخت — امروز چگونه کار می‌کند",pay_h2:"شما انتخاب می‌کنید: مسترکارت یا Binance (USDT)",
+    pay_p:"هنوز هیچ درگاه پرداخت خودکاری متصل نیست، بنابراین هر سفارش مستقیماً به SmartStudio پرداخت و توسط SmartStudio تأیید می‌شود. <strong style=\"color:#fff\">مسترکارت یا Binance (USDT) به انتخاب شما.</strong> پرداخت خودکار با کارت از طریق یک درگاه آنلاین <strong style=\"color:#fff\">به‌زودی</strong> — امروز فعال نیست.",
+    payA_sub:"اکنون موجود · انتخاب شما",payA_h3:"مسترکارت",payA_p:"پرداخت با کارت — یکی از دو گزینه برابر، برای هر مشتری:",
+    payA_1:"ابتدا خلاصه سفارشتان را برای SmartStudio بفرستید",payA_2:"با مسترکارت خود پرداخت کنید — جزئیات پرداخت را SmartStudio پس از ارسال سفارش برایتان می‌فرستد",payA_3:"پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد",
+    payB_sub:"اکنون موجود · انتخاب شما",payB_h3:"Binance — USDT",payB_p:"پرداخت با USDT از طریق Binance — یکی از دو گزینه برابر، برای هر مشتری:",
+    payB_1:"ابتدا خلاصه سفارشتان را برای SmartStudio بفرستید",payB_2:"مبلغ سفارش را از طریق Binance به USDT پرداخت کنید",payB_3:"پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد",
+    payC_sub:"به‌زودی · کارت‌ها",payC_h3:"پرداخت خودکار با کارت — به‌زودی",payC_p:"پرداخت خودکار با کارت هنوز فعال نیست:",
+    payC_1:"یک درگاه آنلاین خودکار (واسط تحصیل مانند Paddle یا Lemon Squeezy) برای Visa / Mastercard / PayPal برنامه‌ریزی شده است",payC_2:"تا زمان راه‌اندازی، لطفاً از مسترکارت یا Binance (USDT) به انتخاب شما استفاده کنید",payC_3:"طرح‌های ماهانه نیز فعلاً ماه‌به‌ماه با همین روش‌ها پرداخت می‌شوند",
+    pay_note:"<strong>صریح بگوییم:</strong> امروز مستقیماً به SmartStudio پرداخت می‌کنید — با مسترکارت یا Binance (USDT) به انتخاب خودتان — و SmartStudio پس از تأیید پرداخت، سفارشتان را شخصاً تحویل می‌دهد. <b>هیچ‌چیز به‌طور خودکار برداشت یا تحویل نمی‌شود</b> — پرداخت خودکار با کارت به‌زودی می‌آید و هنوز فعال نیست.",
+    order_kicker:"ثبت سفارش",order_h2:"خلاصه سفارشتان را بسازید، سپس بفرستید",
+    order_p:"آنچه می‌خواهید انتخاب کنید و خلاصه را کپی کنید — این خلاصه همان چیزی است که برای ثبت سفارش و هماهنگی پرداخت برای SmartStudio می‌فرستید.",
+    lbl_extension:"افزونه",opt_bundle:"بسته کامل — هر 9 افزونه",lbl_plan:"طرح",plan_life_btn:"مادام‌العمر — یک پرداخت",plan_monthly_btn:"ماهانه",
+    order_next:"گام بعدی: روی «ارسال سفارش از طریق واتس‌اپ» (یا تلگرام) در زیر بزنید — سفارش شما در واتس‌اپ خطاب به SmartStudio و آماده ارسال باز می‌شود. به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت کنید. پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد.",
+    summary_label:"سفارش شما",copy_btn:"کپی خلاصه سفارش",see_payment:"مشاهده روش‌های پرداخت ←",
+    copied_msg:"✓ سفارش کپی شد — برای تکمیل پرداخت آن را برای SmartStudio بفرستید.",
+    wa_btn:"ارسال سفارش از طریق واتس‌اپ ←",tg_btn:"ارسال از طریق تلگرام ←",
+    tg_hint:"تلگرام: سفارش را برایتان کپی می‌کنیم — کافی است آن را در گفت‌وگویی که باز می‌شود بچسبانید و بفرستید.",
+    wa_msg:"✓ واتس‌اپ با سفارش آماده ارسال به SmartStudio باز می‌شود.",
+    tg_msg:"✓ سفارش کپی شد — آن را در گفت‌وگوی تلگرامی که هم‌اکنون باز شد بچسبانید.",
+    plan_word_life:"مادام‌العمر",plan_word_monthly:"ماهانه",
+    note_life:"یک پرداخت. برای همیشه مال شما. پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده را صادر و فایل .rbz را تحویل می‌دهد.",
+    note_life_bundle:"یک پرداخت. برای همیشه مال شما. پس از تأیید پرداخت، SmartStudio کدهای فعال‌سازی امضاشده را صادر و فایل‌های .rbz را تحویل می‌دهد.",
+    note_monthly:"ماهانه. پس از تأیید پرداخت، SmartStudio تا زمانی که اشتراک دارید کد فعال‌سازی امضاشده را صادر و فایل .rbz را تحویل می‌دهد.",
+    note_monthly_bundle:"ماهانه. پس از تأیید پرداخت، SmartStudio تا زمانی که اشتراک دارید کدهای فعال‌سازی امضاشده را صادر و فایل‌های .rbz را تحویل می‌دهد.",
+    why_kicker:"چرا SmartStudio",why_h2:"در کارگاه ساخته شده، نه در اتاق جلسه",
+    why1_t:"🏭 ساخته‌ی یک طراح شاغل",why1_p:"هر ابزار از سال‌ها طراحی کابینت، اندازه‌گیری و کار CNC آمده است — فاصله‌های 3 میلی‌متری، پایه‌ها و لیست‌های آماده اره پیش‌فرض‌اند، نه فکرهای بعدی.",
+    why2_t:"🔐 فعال‌سازی امضاشده و امن",why2_p:"مجوز شما کدی با امضای رمزنگاری است که به رایانه‌تان گره خورده است. بدون دانگل، بدون بررسی دائمی آنلاین، بدون دام اشتراک در طرح‌های مادام‌العمر.",
+    why3_t:"💳 یک بار بپردازید — یا ماهانه",why3_p:"اگر از اشتراک بدتان می‌آید مادام‌العمر، اگر می‌خواهید کوچک شروع کنید ماهانه از $10. مستقیم به SmartStudio پرداخت می‌کنید: مسترکارت یا Binance (USDT) به انتخاب شما؛ پس از تأیید، SmartStudio کدتان را صادر و فایل‌تان را تحویل می‌دهد. پرداخت خودکار با کارت به‌زودی.",
+    inst_kicker:"بدون کپی دستی فایل",inst_h2:"در کمتر از یک دقیقه نصب کنید",
+    inst_p:"بسته‌های استاندارد <code style=\"background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px\">.rbz</code> برای SketchUp — همان روشی که افزونه‌ها باید نصب شوند.",
+    is1_t:"فایل .rbz را بگیرید",is1_p:"پس از تأیید پرداخت، SmartStudio فایل <code>.rbz</code> افزونه‌تان را همراه کد فعال‌سازی به شما تحویل می‌دهد.",
+    is2_t:"نصب افزونه",is2_p:"در SketchUp: <code>Window ← Extension Manager ← Install Extension</code>، سپس فایل <code>.rbz</code> را انتخاب کنید.",
+    is3_t:"SketchUp را دوباره راه‌اندازی کنید",is3_p:"SketchUp را دوباره راه‌اندازی کنید — پنجره فعال‌سازی باز می‌شود و <strong style=\"color:#fff\">شناسه دستگاه (Machine ID)</strong> شما را نشان می‌دهد.",
+    is4_t:"کدتان را وارد کنید",is4_p:"کد فعال‌سازی را که همراه فایل برایتان صادر شد بچسبانید. شما هرگز این کد را خودتان ایجاد نمی‌کنید.",
+    inst_note:"<strong>✓ همین</strong><span>چهار گام، کمتر از یک دقیقه، و افزونه روی دستگاه شما مجوزدار است.</span>",
+    faq_kicker:"پرسش‌ها",faq_h2:"پرسش‌های متداول",
+    faq1_q:"کدام نسخه‌های SketchUp پشتیبانی می‌شوند؟",faq1_a:"SketchUp 2021 و جدیدتر روی Windows. بسته روی SketchUp 2024 آزمایش شده است. نصب از مدیر افزونه استاندارد استفاده می‌کند؛ اگر SketchUp شما افزونه‌های .rbz را اجرا می‌کند، SmartStudio نصب می‌شود.",
+    faq2_q:"آیا کد فعال‌سازی را خودم ایجاد می‌کنم؟",faq2_a:"نه — هرگز. SmartStudio کد شما را برایتان صادر می‌کند. پس از اینکه خلاصه سفارش را فرستادید و پرداخت‌تان (مسترکارت یا Binance (USDT) به انتخاب شما) تأیید شد، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر می‌کند و همراه فایل .rbz تحویل می‌دهد.",
+    faq3_q:"فعال‌سازی چگونه کار می‌کند؟",faq3_a:"فعال‌سازی کدی امضاشده است که برای یک رایانه صادر می‌شود. پس از نصب، SketchUp شناسه دستگاه شما را نشان می‌دهد؛ کد فعال‌سازی را که SmartStudio همراه فایل .rbz تحویل داد می‌چسبانید و افزونه باز می‌شود. مجوزهای مادام‌العمر به اشتراک و تمدید نیاز ندارند — هرگز.",
+    faq4_q:"مادام‌العمر یا ماهانه — تفاوتش چیست؟",faq4_a:"افزونه در هر دو حالت یکسان است. مادام‌العمر یک پرداخت است و مجوز هرگز منقضی نمی‌شود. ماهانه ماه‌به‌ماه با همان روش‌های پرداخت (مسترکارت یا Binance (USDT) به انتخاب شما) پرداخت می‌شود — برای امتحان یک ابزار روی پروژه واقعی خوب است. بسته کامل $228 مادام‌العمر یا $45 در ماه است.",
+    faq5_q:"یک مجوز چند رایانه را پوشش می‌دهد؟",faq5_a:"مجوز استاندارد یک رایانه را پوشش می‌دهد. کارگاهی با چند دستگاه دارید؟ مجوزهای کارگاهی در صورت درخواست موجود است.",
+    faq6_q:"چگونه پرداخت کنم؟",faq6_a:"مستقیم به SmartStudio پرداخت می‌کنید — هنوز هیچ درگاه پرداخت خودکاری متصل نیست. خلاصه سفارشتان را بفرستید، سپس به انتخاب خودتان با مسترکارت یا از طریق Binance (USDT) پرداخت کنید. پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد. پرداخت خودکار با کارت از طریق درگاه واسط به‌زودی می‌آید؛ هنوز موجود نیست.",
+    faq7_q:"فایل و کدم را چگونه دریافت می‌کنم؟",faq7_a:"SmartStudio هر دو را پس از تأیید پرداخت به شما تحویل می‌دهد: فایل .rbz و کد فعال‌سازی امضاشده‌تان که برای شناسه دستگاه شما صادر شده است. از هیچ پورتالی دانلود نمی‌کنید و هرگز کد را خودتان ایجاد نمی‌کنید.",
+    faq8_q:"آیا باید فایل‌ها را در پوشه Plugins کپی کنم؟",faq8_a:"نه. هر افزونه به‌صورت نصب‌کننده .rbz با یک کلیک عرضه می‌شود. Window ← Extension Manager ← Install Extension، دوباره راه‌اندازی کنید، کدتان را وارد کنید. مراحل نصب بالا را ببینید — کمتر از یک دقیقه طول می‌کشد.",
+    cta_h2:"سفارشتان را بفرستید. پرداخت کنید. فایل + کد به شما تحویل داده می‌شود.",
+    cta_p:"خلاصه سفارشتان را بفرستید و به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت کنید — پس از تأیید پرداخت، SmartStudio کد فعال‌سازی امضاشده‌تان را صادر و فایل .rbz را تحویل می‌دهد. از طرف شما هیچ ایجاد کدی نیست. بسته $228 مادام‌العمر یا $45 در ماه.",
+    cta_btn_order:"ثبت سفارش ←",cta_btn_how:"خرید چگونه انجام می‌شود ←",
+    foot_tag:"افزونه‌های حرفه‌ای SketchUp — در کربلا، عراق طراحی و ساخته شده‌اند.",foot_copy:"© SmartStudio. همه قیمت‌ها به دلار آمریکا هستند.",foot_bundle:"بسته — $228",foot_install:"نصب"
+  }
+  };
+  I18N.en.sec_plugin="SketchUp Extensions";
+  I18N.en.sec_digital="Subscriptions & AI Tools";
+  I18N.en.digital_kicker="Digital Subscriptions";
+  I18N.en.digital_p="Subscriptions and AI tools activated manually on your own account after payment confirmation — no download, no Machine ID, no activation code.";
+  I18N.en.note_digital_life="One payment. After payment confirmation, delivery is manual activation on your account by SmartStudio — no Machine ID step and no activation code.";
+  I18N.en.note_digital_monthly="Per month. After payment confirmation, delivery is manual activation on your account by SmartStudio for the paid period — no Machine ID step and no activation code.";
+  I18N.en.order_next_digital="Next step: tap “Send order via WhatsApp” (or Telegram) below — your order opens in WhatsApp addressed to SmartStudio, ready to send. Pay by your choice of Mastercard or Binance (USDT). After payment confirmation, SmartStudio manually activates this on your account — no Machine ID or .rbz file is involved.";
+  I18N.ar.sec_plugin="إضافات SketchUp";
+  I18N.ar.sec_digital="الاشتراكات وأدوات الذكاء الاصطناعي";
+  I18N.ar.digital_kicker="اشتراكات رقمية";
+  I18N.ar.digital_p="اشتراكات وأدوات ذكاء اصطناعي تُفعَّل يدوياً على حسابك الخاص بعد تأكيد الدفع — بدون تنزيل، وبدون معرّف جهاز، وبدون كود تفعيل.";
+  I18N.ar.note_digital_life="دفعة واحدة. بعد تأكيد الدفع، التسليم تفعيل يدوي على حسابك من قبل SmartStudio — بدون خطوة معرّف الجهاز وبدون كود تفعيل.";
+  I18N.ar.note_digital_monthly="شهرياً. بعد تأكيد الدفع، التسليم تفعيل يدوي على حسابك من قبل SmartStudio طوال الفترة المدفوعة — بدون خطوة معرّف الجهاز وبدون كود تفعيل.";
+  I18N.ar.order_next_digital="الخطوة التالية: اضغط «أرسل الطلب عبر واتساب» (أو تيليجرام) أدناه — ينفتح طلبك في واتساب موجّهاً إلى SmartStudio وجاهزاً للإرسال. ادفع حسب اختيارك بماستركارد أو Binance (USDT). بعد تأكيد الدفع، يُفعَّل الاشتراك يدوياً على حسابك من قبل SmartStudio — لا معرّف جهاز ولا ملف .rbz.";
+  I18N.tr.sec_plugin="SketchUp Eklentileri";
+  I18N.tr.sec_digital="Abonelikler ve Yapay Zekâ Araçları";
+  I18N.tr.digital_kicker="Dijital Abonelikler";
+  I18N.tr.digital_p="Ödeme onayından sonra kendi hesabınızda manuel olarak etkinleştirilen abonelikler ve yapay zekâ araçları — indirme yok, Makine Kimliği yok, aktivasyon kodu yok.";
+  I18N.tr.note_digital_life="Tek ödeme. Ödeme onayından sonra teslimat, SmartStudio tarafından hesabınızda manuel aktivasyondur — Makine Kimliği adımı ve aktivasyon kodu yoktur.";
+  I18N.tr.note_digital_monthly="Aylık. Ödeme onayından sonra teslimat, ödenen dönem için SmartStudio tarafından hesabınızda manuel aktivasyondur — Makine Kimliği adımı ve aktivasyon kodu yoktur.";
+  I18N.tr.order_next_digital="Sonraki adım: aşağıdaki “Siparişi WhatsApp ile gönder” (veya Telegram) düğmesine dokunun — siparişiniz SmartStudio'ya adreslenmiş olarak WhatsApp'ta açılır ve gönderilmeye hazır olur. Tercihinize göre Mastercard veya Binance (USDT) ile ödeyin. Ödeme onayından sonra SmartStudio aboneliği hesabınızda manuel olarak etkinleştirir — Makine Kimliği veya .rbz dosyası söz konusu değildir.";
+  I18N.fa.sec_plugin="افزونه‌های SketchUp";
+  I18N.fa.sec_digital="اشتراک‌ها و ابزارهای هوش مصنوعی";
+  I18N.fa.digital_kicker="اشتراک‌های دیجیتال";
+  I18N.fa.digital_p="اشتراک‌ها و ابزارهای هوش مصنوعی که پس از تأیید پرداخت به‌صورت دستی روی حساب خودتان فعال می‌شوند — بدون دانلود، بدون شناسه دستگاه، بدون کد فعال‌سازی.";
+  I18N.fa.note_digital_life="یک پرداخت. پس از تأیید پرداخت، تحویل فعال‌سازی دستی روی حساب شما توسط SmartStudio است — بدون مرحله شناسه دستگاه و بدون کد فعال‌سازی.";
+  I18N.fa.note_digital_monthly="ماهانه. پس از تأیید پرداخت، تحویل فعال‌سازی دستی روی حساب شما توسط SmartStudio برای دوره پرداخت‌شده است — بدون مرحله شناسه دستگاه و بدون کد فعال‌سازی.";
+  I18N.fa.order_next_digital="گام بعدی: روی «ارسال سفارش از طریق واتس‌اپ» (یا تلگرام) در زیر بزنید — سفارش شما در واتس‌اپ خطاب به SmartStudio و آماده ارسال باز می‌شود. به انتخاب خودتان با مسترکارت یا Binance (USDT) پرداخت کنید. پس از تأیید پرداخت، SmartStudio اشتراک را به‌صورت دستی روی حساب شما فعال می‌کند — نه شناسه دستگاهی در کار است و نه فایل .rbz.";
+  var curLang='en';
+  function t(k){var d=I18N[curLang]||I18N.en; return (d&&d[k])||I18N.en[k]||k;}
+  var sel=document.getElementById('productSelect');
+  var bLife=document.getElementById('planLife'), bMon=document.getElementById('planMonthly');
+  var plan='life';
+  function render(){
+    if(!sel) return;
+    var p=products[sel.value]||products.bundle;
+    var isLife=plan==='life';
+    var isBundle=sel.value==='bundle';
+    document.getElementById('orderName').textContent=p.name+' · '+(isLife?t('plan_word_life'):t('plan_word_monthly'));
+    document.getElementById('orderPrice').textContent='$'+(isLife?p.life:p.monthly)+(isLife?'':' /mo');
+    var isDigital=p.category==='digital';
+    document.getElementById('orderNote').textContent=isDigital?(isLife?t('note_digital_life'):t('note_digital_monthly')):(isLife?(isBundle?t('note_life_bundle'):t('note_life')):(isBundle?t('note_monthly_bundle'):t('note_monthly')));
+    var on=document.getElementById('orderNext'); if(on)on.textContent=isDigital?t('order_next_digital'):t('order_next');
+    bLife.classList.toggle('active',isLife); bMon.classList.toggle('active',!isLife);
+    document.getElementById('copyOk').textContent='';
+  }
+  function updateCard(card,item){
+    card.setAttribute('data-key',item.key);
+    var h=card.querySelector('h3'); if(h)h.textContent=item.name;
+    if(item.description){
+      var p=card.querySelector('p');
+      if(p){ p.textContent=item.description; p.removeAttribute('data-i18n'); }
+    }
+    var life=card.querySelector('.pbox.life strong'); if(life)life.textContent='$'+item.life;
+    var mon=card.querySelector('.pbox:not(.life) strong'); if(mon)mon.textContent='$'+item.monthly;
+  }
+  function buildCard(item){
+    var card=document.createElement('article');
+    card.className='card';
+    card.setAttribute('data-prefix',item.prefix);
+    card.setAttribute('data-key',item.key);
+    var top=document.createElement('div'); top.className='card-top';
+    var icon=document.createElement('div'); icon.className='icon'; icon.textContent=item.category==='digital'?'✦':'◆';
+    top.appendChild(icon); card.appendChild(top);
+    var h=document.createElement('h3'); h.textContent=item.name; card.appendChild(h);
+    var p=document.createElement('p'); p.textContent=item.description||''; card.appendChild(p);
+    var prices=document.createElement('div'); prices.className='prices';
+    prices.innerHTML='<div class="pbox life"><label data-i18n="lbl_lifetime">'+t('lbl_lifetime')+'</label><strong>$'+item.life+'</strong> <span data-i18n="lbl_once">'+t('lbl_once')+'</span></div>'
+      +'<div class="pbox"><label data-i18n="lbl_monthly">'+t('lbl_monthly')+'</label><strong>$'+item.monthly+'</strong> <span data-i18n="per_mo">'+t('per_mo')+'</span></div>';
+    card.appendChild(prices);
+    var a=document.createElement('a');
+    a.className='btn btn-primary btn-sm'; a.href='#order';
+    a.setAttribute('data-i18n','btn_order_generic');
+    a.textContent=t('btn_order_generic');
+    card.appendChild(a);
+    return card;
+  }
+  function rebuildSelect(){
+    if(!sel)return;
+    var cur=sel.value;
+    sel.innerHTML='';
+    if(pluginList().length){
+      var ob=document.createElement('option');
+      ob.value='bundle'; ob.setAttribute('data-i18n','opt_bundle'); ob.textContent=t('opt_bundle');
+      sel.appendChild(ob);
+    }
+    catalog.forEach(function(item){
+      var o=document.createElement('option');
+      o.value=item.key; o.textContent=item.name;
+      sel.appendChild(o);
+    });
+    var hasCur=false;
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===cur){hasCur=true;break;} }
+    if(hasCur&&products[cur]){ sel.value=cur; }
+    else if(sel.options.length){ sel.value=sel.options[0].value; }
+  }
+  function applyCatalog(list){
+    catalog=list;
+    rebuildProducts();
+    var plugins=pluginList(), digitals=digitalList();
+    var grid=document.getElementById('productGrid');
+    if(grid){
+      var byPrefix={}, seen={};
+      grid.querySelectorAll('.card').forEach(function(c){ byPrefix[c.getAttribute('data-prefix')]=c; });
+      plugins.forEach(function(item){
+        var card=byPrefix[item.prefix];
+        if(card){ updateCard(card,item); } else { card=buildCard(item); }
+        seen[item.prefix]=true;
+        grid.appendChild(card);
+      });
+      Object.keys(byPrefix).forEach(function(px){ if(!seen[px]&&byPrefix[px].parentNode)byPrefix[px].parentNode.removeChild(byPrefix[px]); });
+    }
+    var dgrid=document.getElementById('digitalGrid');
+    if(dgrid){
+      dgrid.innerHTML='';
+      digitals.forEach(function(item){ dgrid.appendChild(buildCard(item)); });
+    }
+    var ps=document.getElementById('pluginSection'); if(ps)ps.style.display=plugins.length?'':'none';
+    var ds=document.getElementById('digitalSection'); if(ds)ds.style.display=digitals.length?'':'none';
+    var bundleEl=document.getElementById('bundle'); if(bundleEl)bundleEl.style.display=plugins.length?'':'none';
+    document.querySelectorAll('.checklist li[data-prefix]').forEach(function(li){
+      var px=li.getAttribute('data-prefix');
+      for(var i=0;i<plugins.length;i++){ if(plugins[i].prefix===px){ li.textContent=plugins[i].name; break; } }
+    });
+    rebuildSelect();
+    renderBundleTotals();
+    render();
+  }
+  function loadLiveCatalog(){
+    if(typeof fetch!=='function')return;
+    var url=SUPA_BASE+'/rest/v1/products?select=prefix,name,price_lifetime,price_monthly,description,category,active,sort&active=eq.true&order=sort.asc';
+    var opts={headers:{'apikey':SUPA_ANON,'Authorization':'Bearer '+SUPA_ANON}};
+    var ctrl=null, timer=null;
+    if(typeof AbortController!=='undefined'){
+      ctrl=new AbortController(); opts.signal=ctrl.signal;
+      timer=setTimeout(function(){ try{ctrl.abort();}catch(e){} },9000);
+    }
+    fetch(url,opts).then(function(r){
+      if(timer)clearTimeout(timer);
+      if(!r.ok)throw new Error('catalog request failed');
+      return r.json();
+    }).then(function(rows){
+      if(!rows||!rows.length)return;
+      var list=[];
+      rows.forEach(function(row,idx){
+        var name=(row&&row.name!=null?String(row.name):'').trim();
+        var life=Number(row?row.price_lifetime:NaN), mon=Number(row?row.price_monthly:NaN);
+        if(!name||!isFinite(life)||!isFinite(mon))return;
+        var prefix=(row.prefix!=null?String(row.prefix):'').trim().toUpperCase();
+        list.push({prefix:prefix,key:keyFor(prefix,idx),name:name,life:life,monthly:mon,
+          description:(row.description!=null?String(row.description):'').trim(),
+          category:(row.category!=null?String(row.category):'').trim().toLowerCase()==='digital'?'digital':'plugin',
+          sort:(row.sort!=null&&isFinite(Number(row.sort)))?Number(row.sort):idx});
+      });
+      if(!list.length)return;
+      list.sort(function(a,b){return a.sort-b.sort;});
+      applyCatalog(list);
+    }).catch(function(){ /* Live catalog unavailable — the built-in catalog stays. */ });
+  }
+  function applyLang(l){
+    curLang=I18N[l]?l:'en';
+    var rtl=(curLang==='ar'||curLang==='fa');
+    document.documentElement.lang=curLang;
+    document.documentElement.dir=rtl?'rtl':'ltr';
+    document.title=t('doc_title');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-i18n-html'));});
+    var ls=document.getElementById('langSelect'); if(ls) ls.value=curLang;
+    render();
+    renderBundleTotals();
+  }
+  if(sel){
+    sel.addEventListener('change',render);
+    bLife.addEventListener('click',function(){plan='life';render();});
+    bMon.addEventListener('click',function(){plan='monthly';render();});
+    function buildOrderText(){
+      var p=products[sel.value]||products.bundle; var isLife=plan==='life';
+      var delivery=p.category==='digital'
+        ? 'Delivery: After payment confirmation, SmartStudio manually activates this on your account. No Machine ID or activation code is needed.'
+        : 'Delivery: After payment confirmation, SmartStudio issues the signed activation code and delivers the .rbz file.';
+      return 'SmartStudio Order\nProduct: '+p.name+'\nPlan: '+(isLife?'Lifetime':'Monthly')+'\nPrice: $'+(isLife?p.life:p.monthly)+(isLife?' (one payment)':' / month')+'\nPayment: Mastercard or Binance (USDT) — your choice.\n'+delivery;
+    }
+    function copyText(text,done){
+      var fallback=function(){
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          try{document.execCommand('copy');}catch(e){}
+          document.body.removeChild(ta);
+        }catch(e){}
+        done();
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+    }
+    function recordOrder(){
+      // Best-effort: log the order in the owner's Supabase orders table.
+      // Any failure is swallowed — it must never block opening WhatsApp/Telegram.
+      // v2 draft (automatic payments): the page generates the order id and a
+      // random tracking token itself and sends both with the insert — anon
+      // has no SELECT on orders, so an insert could never return them — then
+      // shows both to the customer for the "Track your order" section below.
+      try{
+        var uuid=function(){
+          if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();
+          return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+            var r=Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16);
+          });
+        };
+        var orderId=uuid(), orderToken=uuid();
+        try{ localStorage.setItem('ss_last_order',JSON.stringify({id:orderId,token:orderToken})); }catch(e){}
+        var info=document.getElementById('orderTrackInfo');
+        if(info){
+          info.style.display='block';
+          var idEl=document.getElementById('orderTrackId'); if(idEl)idEl.textContent=orderId;
+          var tkEl=document.getElementById('orderTrackToken'); if(tkEl)tkEl.textContent=orderToken;
+        }
+        if(typeof fetch!=='function')return;
+        var p=products[sel.value]||products.bundle;
+        var payload={id:orderId,order_lookup_token:orderToken,product_prefix:p.prefix||sel.value,plan:plan==='life'?'lifetime':'monthly',status:'pending'};
+        var mid=document.getElementById('machineId');
+        if(mid&&mid.value&&String(mid.value).trim())payload.machine_id=String(mid.value).trim();
+        var pm=document.getElementById('paymentMethod');
+        if(pm&&pm.value)payload.payment_method=pm.value;
+        fetch(SUPA_BASE+'/rest/v1/orders',{
+          method:'POST',
+          headers:{'apikey':SUPA_ANON,'Authorization':'Bearer '+SUPA_ANON,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify(payload)
+        }).catch(function(){});
+      }catch(e){}
+    }
+    var okEl=document.getElementById('copyOk');
+    document.getElementById('sendWhatsApp').addEventListener('click',function(){
+      recordOrder();
+      window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(buildOrderText()),'_blank');
+      if(okEl)okEl.textContent=t('wa_msg');
+    });
+    document.getElementById('sendTelegram').addEventListener('click',function(){
+      recordOrder();
+      window.open(TELEGRAM_URL,'_blank');
+      copyText(buildOrderText(),function(){ if(okEl)okEl.textContent=t('tg_msg'); });
+    });
+    document.getElementById('copyOrder').addEventListener('click',function(){
+      copyText(buildOrderText(),function(){ if(okEl)okEl.textContent=t('copied_msg'); });
+    });
+  }
+  // Product-card Order buttons preselect that product in the order box
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href="#order"]'):null;
+    if(!a||!sel)return;
+    var card=a.closest?a.closest('.card'):null;
+    if(card){
+      var k=card.getAttribute('data-key');
+      if(k&&products[k]){ sel.value=k; render(); }
+    }
+  });
+  var langSel=document.getElementById('langSelect');
+  if(langSel){ langSel.addEventListener('change',function(){ applyLang(langSel.value); }); }
+  var navLang=((navigator.language||'en').slice(0,2)).toLowerCase();
+  applyLang(I18N[navLang]?navLang:'en');
+  loadLiveCatalog();
+})();
+</script>
+
+<script>
+/* SMARTSTUDIO TRACKING (v2 draft) — order tracking via the track_order RPC.
+   Self-contained: carries its own translations and follows <html lang>. */
+(function(){
+  var SUPA_BASE='https://fweylhfsomythcfpvjlc.supabase.co';
+  var SUPA_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3ZXlsaGZzb215dGhjZnB2amxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2Mjg1MTMsImV4cCI6MjEwNzIwNDUxM30.T86pCnTqOErfi56GVNdmxTqxjfb1q63b-Wfs1KkECj4';
+  var T={
+    en:{track_kicker:"After you order",track_h2:"Track your order",track_p:"Paid with the automatic payment link? Enter the Order ID and Tracking code you were shown when you ordered — once your payment is confirmed, your activation code and download link appear here.",track_id_lbl:"Order ID",track_token_lbl:"Tracking code",track_id_ph:"Order ID",track_token_ph:"Tracking code",track_btn:"Track order",track_hint:"Keep both codes private — anyone with them can see your activation code.",trk_save_title:"Save these — you need them to track your order:",trk_save_id:"Order ID",trk_save_token:"Tracking code",trk_pending:"Order received — payment not confirmed yet. If you already paid, wait a few minutes and check again.",trk_paid:"Payment confirmed — your delivery is ready below.",trk_issued:"Delivered — your activation code and download link are below.",trk_notfound:"No order matches this ID and tracking code. Check both codes and try again.",trk_error:"Could not check right now. Please try again in a moment.",trk_product:"Product",trk_plan:"Plan",plan_lifetime:"Lifetime",plan_monthly:"Monthly",plan_trial7:"Free trial (7 days)",trk_license:"Your activation code",trk_copy:"Copy code",trk_copied:"Copied \u2713",trk_download:"Download your .rbz file",trk_expires:"Link expires",trk_expired:"This download link has expired — contact SmartStudio on WhatsApp and you will get a fresh one."},
+    ar:{track_kicker:"بعد إرسال الطلب",track_h2:"تتبّع طلبك",track_p:"دفعت عبر رابط الدفع التلقائي؟ أدخل رقم الطلب ورمز التتبّع اللذين ظهرا لك عند إرسال الطلب — فور تأكيد الدفع يظهر لك هنا كود التفعيل ورابط التحميل.",track_id_lbl:"رقم الطلب",track_token_lbl:"رمز التتبّع",track_id_ph:"رقم الطلب",track_token_ph:"رمز التتبّع",track_btn:"تتبّع الطلب",track_hint:"احتفظ بالرمزين سرّيين — من يملكهما يستطيع رؤية كود التفعيل الخاص بك.",trk_save_title:"احتفظ بهذين الرمزين — تحتاجهما لتتبّع طلبك:",trk_save_id:"رقم الطلب",trk_save_token:"رمز التتبّع",trk_pending:"وصل الطلب — الدفع لم يُؤكَّد بعد. إذا دفعت بالفعل، انتظر بضع دقائق ثم حاول مجدداً.",trk_paid:"تم تأكيد الدفع — التسليم جاهز بالأسفل.",trk_issued:"تم التسليم — كود التفعيل ورابط التحميل بالأسفل.",trk_notfound:"لا يوجد طلب يطابق رقم الطلب ورمز التتبّع. تأكد من الرمزين وحاول مجدداً.",trk_error:"تعذّر التحقق الآن. حاول بعد قليل.",trk_product:"المنتج",trk_plan:"الخطة",plan_lifetime:"مدى الحياة",plan_monthly:"شهري",plan_trial7:"تجربة مجانية (7 أيام)",trk_license:"كود التفعيل الخاص بك",trk_copy:"نسخ الكود",trk_copied:"تم النسخ \u2713",trk_download:"حمّل ملف .rbz",trk_expires:"ينتهي الرابط في",trk_expired:"انتهت صلاحية رابط التحميل — راسل SmartStudio على واتساب وستحصل على رابط جديد."},
+    tr:{track_kicker:"Siparişten sonra",track_h2:"Siparişinizi takip edin",track_p:"Otomatik ödeme bağlantısıyla mı ödediniz? Sipariş verirken size gösterilen Sipariş Kimliği ve Takip kodunu girin — ödemeniz onaylandığında aktivasyon kodunuz ve indirme bağlantınız burada görünür.",track_id_lbl:"Sipariş Kimliği",track_token_lbl:"Takip kodu",track_id_ph:"Sipariş Kimliği",track_token_ph:"Takip kodu",track_btn:"Siparişi takip et",track_hint:"Her iki kodu da gizli tutun — bunlara sahip olan herkes aktivasyon kodunuzu görebilir.",trk_save_title:"Bunları saklayın — siparişinizi takip etmek için gereklidir:",trk_save_id:"Sipariş Kimliği",trk_save_token:"Takip kodu",trk_pending:"Sipariş alındı — ödeme henüz onaylanmadı. Ödeme yaptıysanız birkaç dakika bekleyip tekrar deneyin.",trk_paid:"Ödeme onaylandı — teslimatınız aşağıda hazır.",trk_issued:"Teslim edildi — aktivasyon kodunuz ve indirme bağlantınız aşağıda.",trk_notfound:"Bu kimlik ve takip koduyla eşleşen sipariş yok. İki kodu da kontrol edip tekrar deneyin.",trk_error:"Şu anda kontrol edilemedi. Lütfen birazdan tekrar deneyin.",trk_product:"Ürün",trk_plan:"Plan",plan_lifetime:"Ömür Boyu",plan_monthly:"Aylık",plan_trial7:"Ücretsiz deneme (7 gün)",trk_license:"Aktivasyon kodunuz",trk_copy:"Kodu kopyala",trk_copied:"Kopyalandı \u2713",trk_download:".rbz dosyanızı indirin",trk_expires:"Bağlantı bitişi",trk_expired:"Bu indirme bağlantısının süresi doldu — WhatsApp üzerinden SmartStudio ile iletişime geçin, yeni bir bağlantı alırsınız."},
+    fa:{track_kicker:"پس از ثبت سفارش",track_h2:"پیگیری سفارش",track_p:"با پیوند پرداخت خودکار پرداخت کردید؟ شناسه سفارش و کد پیگیری را که هنگام سفارش به شما نشان داده شد وارد کنید — به‌محض تأیید پرداخت، کد فعال‌سازی و پیوند دانلود شما اینجا نمایش داده می‌شود.",track_id_lbl:"شناسه سفارش",track_token_lbl:"کد پیگیری",track_id_ph:"شناسه سفارش",track_token_ph:"کد پیگیری",track_btn:"پیگیری سفارش",track_hint:"هر دو کد را محرمانه نگه دارید — هرکس آن‌ها را داشته باشد می‌تواند کد فعال‌سازی شما را ببیند.",trk_save_title:"این دو کد را نگه دارید — برای پیگیری سفارش لازم است:",trk_save_id:"شناسه سفارش",trk_save_token:"کد پیگیری",trk_pending:"سفارش دریافت شد — پرداخت هنوز تأیید نشده است. اگر پرداخت کرده‌اید، چند دقیقه صبر کنید و دوباره تلاش کنید.",trk_paid:"پرداخت تأیید شد — تحویل شما در زیر آماده است.",trk_issued:"تحویل داده شد — کد فعال‌سازی و پیوند دانلود شما در زیر است.",trk_notfound:"سفارشی با این شناسه و کد پیگیری یافت نشد. هر دو کد را بررسی و دوباره تلاش کنید.",trk_error:"در حال حاضر بررسی ممکن نیست. لطفاً کمی بعد دوباره تلاش کنید.",trk_product:"محصول",trk_plan:"طرح",plan_lifetime:"مادام‌العمر",plan_monthly:"ماهانه",plan_trial7:"آزمایشی رایگان (۷ روز)",trk_license:"کد فعال‌سازی شما",trk_copy:"کپی کد",trk_copied:"کپی شد \u2713",trk_download:"دانلود فایل .rbz",trk_expires:"انقضای پیوند",trk_expired:"مهلت این پیوند دانلود تمام شده است — در واتساپ با SmartStudio تماس بگیرید تا پیوند تازه دریافت کنید."}
+  };
+  function lang(){ var l=(document.documentElement.lang||'en').slice(0,2); return T[l]?l:'en'; }
+  function t(k){ var d=T[lang()]; return (d&&d[k])||T.en[k]||k; }
+  function applyTrack(){
+    document.querySelectorAll('[data-tk]').forEach(function(el){ el.textContent=t(el.getAttribute('data-tk')); });
+    document.querySelectorAll('[data-tk-ph]').forEach(function(el){ el.setAttribute('placeholder',t(el.getAttribute('data-tk-ph'))); });
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function renderResult(row){
+    var box=document.getElementById('trackResult'); if(!box)return;
+    box.style.display='block';
+    if(!row){ box.innerHTML='<p class="ss-status">'+esc(t('trk_notfound'))+'</p>'; return; }
+    var st=row.status||'pending';
+    var msg=t(st==='paid'?'trk_paid':(st==='issued'?'trk_issued':'trk_pending'));
+    var planLbl=T[lang()]['plan_'+(row.plan||'')]||row.plan||'';
+    var html='<p class="ss-status">'+esc(msg)+'</p>';
+    html+='<p class="ss-line">'+esc(t('trk_product'))+': <b>'+esc(row.product_prefix||'')+'</b> &middot; '+esc(t('trk_plan'))+': <b>'+esc(planLbl)+'</b></p>';
+    if((st==='paid'||st==='issued')&&row.license_code){
+      html+='<label>'+esc(t('trk_license'))+'</label><div class="ss-code" id="ssCode">'+esc(row.license_code)+'</div>'
+           +'<button type="button" class="btn btn-ghost btn-sm" id="ssCopyCode">'+esc(t('trk_copy'))+'</button>';
+    }
+    if((st==='paid'||st==='issued')&&row.download_url){
+      var exp=row.download_url_expires?new Date(row.download_url_expires):null;
+      if(exp&&exp.getTime()<Date.now()){
+        html+='<p class="ss-line">'+esc(t('trk_expired'))+'</p>';
+      }else{
+        var dlLines=String(row.download_url).split('\n');
+        for(var di=0;di<dlLines.length;di++){
+          var dlm=dlLines[di].match(/^(\S+):\s+(https?:\/\/.*)$/);
+          var dlUrl=dlm?dlm[2]:dlLines[di];
+          var dlLbl=dlm?(t('trk_download')+' \u00b7 '+dlm[1]):t('trk_download');
+          html+='<p class="ss-line"><a class="btn btn-primary btn-sm" href="'+esc(dlUrl)+'" target="_blank" rel="noopener">'+esc(dlLbl)+'</a>'
+              +(di===0&&exp?' <span>'+esc(t('trk_expires'))+': '+esc(exp.toLocaleString())+'</span>':'')+'</p>';
+        }
+      }
+    }
+    box.innerHTML=html;
+    var cb=document.getElementById('ssCopyCode');
+    if(cb)cb.addEventListener('click',function(){
+      var codeEl=document.getElementById('ssCode'); var code=codeEl?codeEl.textContent:'';
+      function done(){ cb.textContent=t('trk_copied'); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done,done); }else{ done(); }
+    });
+  }
+  function doTrack(){
+    var idEl=document.getElementById('trackOrderId'), tkEl=document.getElementById('trackToken');
+    var box=document.getElementById('trackResult'); if(!box)return;
+    var id=idEl?(idEl.value||'').trim():'', token=tkEl?(tkEl.value||'').trim():'';
+    if(!id||!token){ renderResult(null); return; }
+    box.style.display='block'; box.innerHTML='<p class="ss-status">\u2026</p>';
+    fetch(SUPA_BASE+'/rest/v1/rpc/track_order',{
+      method:'POST',
+      headers:{'apikey':SUPA_ANON,'Authorization':'Bearer '+SUPA_ANON,'Content-Type':'application/json'},
+      body:JSON.stringify({p_id:id,p_token:token})
+    }).then(function(r){ if(!r.ok)throw new Error('rpc'); return r.json(); })
+      .then(function(rows){ renderResult(rows&&rows.length?rows[0]:null); })
+      .catch(function(){ box.style.display='block'; box.innerHTML='<p class="ss-status">'+esc(t('trk_error'))+'</p>'; });
+  }
+  try{
+    var last=JSON.parse(localStorage.getItem('ss_last_order')||'null');
+    if(last){
+      var i1=document.getElementById('trackOrderId'), i2=document.getElementById('trackToken');
+      if(i1&&!i1.value)i1.value=last.id||'';
+      if(i2&&!i2.value)i2.value=last.token||'';
+    }
+  }catch(e){}
+  if(window.MutationObserver){
+    new MutationObserver(function(){ applyTrack(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+  applyTrack();
+  var btn=document.getElementById('trackBtn');
+  if(btn)btn.addEventListener('click',doTrack);
+})();
+</script>
+</body>
+</html>

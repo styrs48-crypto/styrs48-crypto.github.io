@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStudio — لوحة تحكم المتجر</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+ body{background:#0d1426;color:#f5f7fa;font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:20px}
+ .wrap{max-width:980px;margin:0 auto}
+ h1{font-size:22px} h2{font-size:18px;color:#ff9124;margin-top:34px}
+ .card{background:#131e38;border:1px solid #24365e;border-radius:12px;padding:16px;margin-bottom:14px}
+ input,select,textarea{background:#0d1426;border:1px solid #24365e;color:#f5f7fa;border-radius:8px;padding:8px;width:100%;box-sizing:border-box}
+ textarea{min-height:56px;resize:vertical}
+ button{background:#ff9124;color:#141414;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+ button.ghost{background:transparent;color:#f5f7fa;border:1px solid #24365e}
+ table{width:100%;border-collapse:collapse;font-size:14px}
+ td,th{border-bottom:1px solid #24365e;padding:7px;text-align:right;vertical-align:top}
+ .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .msg{color:#8be08b;min-height:20px}
+ .hidden{display:none}
+ label{font-size:13px;color:#aab6c8;display:block;margin:6px 0 3px}
+</style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<div class="wrap">
+<h1>SmartStudio — لوحة تحكم المتجر</h1>
+
+<div id="loginBox" class="card">
+  <label>الإيميل</label><input id="email" type="email">
+  <label>كلمة المرور</label><input id="pass" type="password">
+  <br><button onclick="login()">دخول</button>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div id="panel" class="hidden">
+  <button class="ghost" onclick="logout()">خروج</button>
+
+  <h2>المنتجات والأسعار والملفات والأوصاف</h2>
+  <div class="card"><table id="prodTable"><thead><tr>
+    <th>الإضافة</th><th>دائمي $</th><th>شهري $</th><th>وصف المنتج</th><th>الملف</th><th>رفع RBZ جديد</th><th>رابط تحميل</th><th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="msg" id="prodMsg"></div></div>
+
+  <div class="card">
+    <b>إضافة منتج جديد</b>
+    <div class="row">
+      <div><label>اسم المنتج</label><input id="nName"></div>
+      <div><label>البادئة Prefix (للإضافات: لازم تطابق بادئة التفعيل — للاشتراكات والخدمات: أي رمز داخلي)</label><input id="nPrefix" placeholder="مثال: MESHY"></div>
+      <div><label>القسم</label><select id="nCat"><option value="plugin">إضافة SketchUp</option><option value="digital">اشتراك / خدمة رقمية</option></select></div>
+      <div><label>سعر دائمي $</label><input id="nLt" type="number"></div>
+      <div><label>سعر شهري $</label><input id="nMo" type="number"></div>
+    </div>
+    <label>وصف المنتج (يظهر للزبون)</label><textarea id="nDesc"></textarea>
+    <label>ملف RBZ</label><input id="nFile" type="file" accept=".rbz">
+    <br><button onclick="addProduct()">إضافة المنتج</button>
+    <div class="msg" id="addMsg"></div>
+  </div>
+
+  <h2>طرق الدفع</h2>
+  <div class="card">
+    <label>رقم الماستر كارد (يظهر للزبون عند اختياره الدفع بالبطاقة)</label><input id="mc" type="text">
+    <label>عنوان محفظة Binance (USDT)</label><input id="baddr" type="text">
+    <label>Binance ID</label><input id="bid" type="text">
+    <label>ملاحظات للزبون</label><input id="pnotes" type="text">
+    <br><button onclick="savePay()">حفظ طرق الدفع</button>
+    <div class="msg" id="payMsg"></div>
+  </div>
+
+  <h2>الطلبات والتجارب</h2>
+  <div class="card">
+    <div class="row">
+      <div><label>اسم الزبون</label><input id="oName"></div>
+      <div><label>تواصل (واتساب/إيميل)</label><input id="oContact"></div>
+      <div><label>الإضافة</label><select id="oProd"></select></div>
+      <div><label>الخطة</label><select id="oPlan"><option value="trial7">تجربة 7 أيام</option><option value="lifetime">دائمي</option><option value="monthly">شهري</option><option value="subscription">اشتراك</option><option value="service">خدمة</option></select></div>
+      <div><label>Machine ID</label><input id="oMid"></div>
+      <div><label>طريقة الدفع</label><select id="oPay"><option value="free-trial">تجربة مجانية</option><option value="mastercard">Mastercard</option><option value="binance">Binance</option></select></div>
+    </div>
+    <br><button onclick="addOrder()">إضافة طلب</button>
+    <div class="msg" id="ordMsg"></div>
+    <table id="ordTable"><thead><tr><th>التاريخ</th><th>الزبون</th><th>الإضافة</th><th>الخطة</th><th>Machine ID</th><th>الدفع</th><th>الحالة</th><th></th></tr></thead><tbody></tbody></table>
+    <p style="color:#aab6c8;font-size:13px">إصدار الكود نفسه يبقى من مولّد الأكواد بمنصتك (اختر عدد الأيام: 7 للتجربة، 30 للشهري، 0 للدائمي)، وبعد الإصدار غيّر حالة الطلب هنا إلى "تم الإصدار".</p>
+  </div>
+</div>
+</div>
+<script>
+const sb = supabase.createClient("https://fweylhfsomythcfpvjlc.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3ZXlsaGZzb215dGhjZnB2amxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2Mjg1MTMsImV4cCI6MjEwNzIwNDUxM30.T86pCnTqOErfi56GVNdmxTqxjfb1q63b-Wfs1KkECj4");
+const $ = id => document.getElementById(id);
+
+async function login(){
+  const {error} = await sb.auth.signInWithPassword({email:$('email').value, password:$('pass').value});
+  $('loginMsg').textContent = error ? ('خطأ: ' + error.message) : '';
+  if(!error) init();
+}
+async function logout(){ await sb.auth.signOut(); location.reload(); }
+
+async function init(){
+  const {data:{session}} = await sb.auth.getSession();
+  if(!session) return;
+  $('loginBox').classList.add('hidden'); $('panel').classList.remove('hidden');
+  loadProducts(); loadPay(); loadOrders();
+}
+
+async function loadProducts(){
+  const {data} = await sb.from('products').select('*').order('sort');
+  const tb = $('prodTable').querySelector('tbody'); tb.innerHTML='';
+  $('oProd').innerHTML = data.map(p=>`<option value="${p.prefix}">${p.name}</option>`).join('');
+  for(const p of data){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.name}<br><small style="color:#aab6c8">${p.prefix} — ${p.category === 'digital' ? 'اشتراك/خدمة' : 'إضافة'}</small></td>
+      <td><input type="number" id="lt_${p.prefix}" value="${p.price_lifetime}" style="width:80px"></td>
+      <td><input type="number" id="mo_${p.prefix}" value="${p.price_monthly}" style="width:80px"></td>
+      <td><textarea id="ds_${p.prefix}" style="width:220px">${p.description || ''}</textarea></td>
+      <td>${p.file_path || '—'}</td>
+      <td><input type="file" id="f_${p.prefix}" accept=".rbz" style="width:150px"></td>
+      <td><button class="ghost" onclick="signLink('${p.prefix}')">رابط 7 أيام</button></td>
+      <td><button onclick="saveProduct('${p.prefix}')">حفظ</button>
+      <button class="ghost" style="color:#e5484d;border-color:#e5484d" onclick="delProduct('${p.prefix}')">حذف</button></td>`;
+    tb.appendChild(tr);
+  }
+}
+async function delProduct(prefix){
+  if(!confirm('تحذف المنتج ' + prefix + ' نهائياً؟ يختفي من صفحة المتجر وينمسح ملفه.')) return;
+  const {data:prod} = await sb.from('products').select('file_path').eq('prefix',prefix).single();
+  if(prod && prod.file_path){
+    await sb.storage.from('plugins').remove([prod.file_path]);
+  }
+  const {error} = await sb.from('products').delete().eq('prefix', prefix);
+  $('prodMsg').textContent = error ? ('خطأ: ' + error.message) : 'انحذف ' + prefix;
+  if(!error) loadProducts();
+}
+async function saveProduct(prefix){
+  const f = $('f_'+prefix).files[0];
+  let file_path = null;
+  if(f){
+    const path = prefix.toLowerCase() + '.rbz';
+    const {error} = await sb.storage.from('plugins').upload(path, f, {upsert:true});
+    if(error){ $('prodMsg').textContent = 'خطأ بالرفع: ' + error.message; return; }
+    file_path = path;
+  }
+  const upd = {price_lifetime:+$('lt_'+prefix).value, price_monthly:+$('mo_'+prefix).value, description:$('ds_'+prefix).value};
+  if(file_path) upd.file_path = file_path;
+  const {error} = await sb.from('products').update(upd).eq('prefix', prefix);
+  $('prodMsg').textContent = error ? ('خطأ: ' + error.message) : 'انحفظت ' + prefix;
+  if(!error) loadProducts();
+}
+async function addProduct(){
+  const prefix = $('nPrefix').value.trim().toUpperCase();
+  const name = $('nName').value.trim();
+  if(!prefix || !name){ $('addMsg').textContent = 'الاسم والبادئة مطلوبة'; return; }
+  let file_path = null;
+  const f = $('nFile').files[0];
+  if(f){
+    file_path = prefix.toLowerCase() + '.rbz';
+    const {error} = await sb.storage.from('plugins').upload(file_path, f, {upsert:true});
+    if(error){ $('addMsg').textContent = 'خطأ بالرفع: ' + error.message; return; }
+  }
+  const {data:maxRows} = await sb.from('products').select('sort').order('sort',{ascending:false}).limit(1);
+  const sort = maxRows && maxRows.length ? (maxRows[0].sort + 1) : 1;
+  const {error} = await sb.from('products').insert({
+    prefix, name, price_lifetime:+$('nLt').value || 0, price_monthly:+$('nMo').value || 0,
+    description:$('nDesc').value, file_path, sort, active:true, category:$('nCat').value});
+  $('addMsg').textContent = error ? ('خطأ: ' + error.message) : 'انضاف المنتج ' + name;
+  if(!error){ $('nName').value=''; $('nPrefix').value=''; $('nDesc').value=''; loadProducts(); }
+}
+async function signLink(prefix){
+  const {data:prod} = await sb.from('products').select('file_path').eq('prefix',prefix).single();
+  if(!prod || !prod.file_path){ $('prodMsg').textContent = 'ارفع الملف أولاً'; return; }
+  const {data, error} = await sb.storage.from('plugins').createSignedUrl(prod.file_path, 7*24*3600);
+  if(error){ $('prodMsg').textContent = 'خطأ: ' + error.message; return; }
+  await navigator.clipboard.writeText(data.signedUrl);
+  $('prodMsg').textContent = 'انسخ الرابط — صالح 7 أيام، ابعثه للزبون مع كود التفعيل';
+}
+async function loadPay(){
+  const {data} = await sb.from('payment_settings').select('*').eq('id',1).single();
+  if(!data) return;
+  $('mc').value = data.mastercard_number||''; $('baddr').value = data.binance_address||'';
+  $('bid').value = data.binance_id||''; $('pnotes').value = data.notes||'';
+}
+async function savePay(){
+  const {error} = await sb.from('payment_settings').update({
+    mastercard_number:$('mc').value, binance_address:$('baddr').value,
+    binance_id:$('bid').value, notes:$('pnotes').value}).eq('id',1);
+  $('payMsg').textContent = error ? ('خطأ: ' + error.message) : 'انحفظت طرق الدفع';
+}
+const STATUS_AR = {pending:'قيد الانتظار', paid:'مدفوع', issued:'تم الإصدار'};
+const PLAN_AR = {monthly:'شهري', lifetime:'مدى الحياة', trial7:'تجربة 7 أيام'};
+async function loadOrders(){
+  const {data} = await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(50);
+  const tb = $('ordTable').querySelector('tbody'); tb.innerHTML='';
+  for(const o of (data||[])){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${new Date(o.created_at).toLocaleDateString('ar-IQ')}</td><td>${o.customer_name||''}</td>
+      <td>${o.product_prefix}</td><td>${PLAN_AR[o.plan]||o.plan}</td><td>${o.machine_id||''}</td><td>${o.payment_method||''}</td>
+      <td>${STATUS_AR[o.status]||o.status}</td>
+      <td><button class="ghost" onclick="cycleStatus('${o.id}','${o.status}')">تبديل الحالة</button>
+      <button class="ghost" style="color:#e5484d;border-color:#e5484d" onclick="delOrder('${o.id}')">حذف</button></td>`;
+    tb.appendChild(tr);
+  }
+}
+async function delOrder(id){
+  if(!confirm('تحذف هذا الطلب نهائياً؟')) return;
+  const {error} = await sb.from('orders').delete().eq('id', id);
+  if(error){ $('ordMsg').textContent = 'خطأ: ' + error.message; return; }
+  loadOrders();
+}
+async function cycleStatus(id, cur){
+  const nxt = cur==='pending' ? 'paid' : (cur==='paid' ? 'issued' : 'pending');
+  await sb.from('orders').update({status:nxt}).eq('id', id); loadOrders();
+}
+async function addOrder(){
+  const {error} = await sb.from('orders').insert({
+    customer_name:$('oName').value, contact:$('oContact').value, product_prefix:$('oProd').value,
+    plan:$('oPlan').value, machine_id:$('oMid').value, payment_method:$('oPay').value});
+  $('ordMsg').textContent = error ? ('خطأ: ' + error.message) : 'انضاف الطلب';
+  if(!error) loadOrders();
+}
+init();
+</script>
+</body>
+</html>

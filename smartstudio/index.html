@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة إدارة التراخيص وأرباح البيجات (Netlify + Supabase) | SmartStudio v7.0 (9 إضافات شاملة)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .mono-code {
+      font-family: 'Inter', monospace;
+      letter-spacing: 0.02em;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      max-width: 100%;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Header & Financial Summary Cards -->
+    <header class="bg-gradient-to-l from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-6 shadow-2xl space-y-5">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+              🔒 الإصدار السابع v7.0 (يدعم الإضافات الـ 9 كاملة) (أكواد خصم وتتبع البيجات + كشف حساب فوري للبيج)
+            </span>
+            <span id="supabaseStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold">
+              ☁️ حالة Supabase: متصل بالسحابة بنجاح
+            </span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white">
+            منصة التراخيص وإدارة أرباح البيجات — SmartStudio v7.0 (9 إضافات شاملة)
+          </h1>
+          <p class="text-slate-300 text-sm mt-1">
+            توليد أكواد التفعيل، إصدار <span class="text-sky-400 font-bold">أكواد الخصم والتتبع للبيجات</span>، وتصدير <span class="text-amber-400 font-bold">كشف حساب شفاف لكل بيج</span> بضغطة زر.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Top KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-xs text-slate-400">إجمالي التفعيلات المسجلة</div>
+          <div id="statTotalCount" class="text-2xl font-extrabold text-white mono-code mt-1">0</div>
+          <div id="statPartnerCount" class="text-xs text-sky-400 mt-0.5">منها 0 عن طريق البيجات</div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-xs text-slate-400">إجمالي المبيعات الكلي</div>
+          <div id="statGrossTotal" class="text-2xl font-extrabold text-slate-200 mono-code mt-1">$0</div>
+          <div class="text-xs text-slate-400 mt-0.5">مجموع مبالغ الاشتراكات</div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-4">
+          <div class="text-xs text-amber-300 font-semibold">مستحقات البيجات المتعاونة</div>
+          <div id="statPartnerShare" class="text-2xl font-extrabold text-amber-400 mono-code mt-1">$0</div>
+          <div class="text-xs text-amber-200/70 mt-0.5">مجموع نسب البيجات (40%)</div>
+        </div>
+
+        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-4">
+          <div class="text-xs text-emerald-300 font-bold">💰 صافي ربحك الخاص</div>
+          <div id="statMyNetProfit" class="text-2xl font-extrabold text-emerald-400 mono-code mt-1">$0</div>
+          <div class="text-xs text-emerald-200/80 mt-0.5">ربحك الصافي بعد خصم نسب البيجات</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+      <button id="tabBtnKeygen" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow transition">
+        🔑 1. توليد كود وتسجيل مبيعات
+      </button>
+      <button id="tabBtnPartners" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        🤝 2. فرع البيجات وكشوفات الحساب (<span id="badgePartnerCount">0</span>)
+      </button>
+      <button id="tabBtnPricing" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        💲 3. التحكم بأسعار الإضافات
+      </button>
+      <button id="tabBtnClients" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        📋 4. السجل الشامل (<span id="badgeClientCount">0</span>)
+      </button>
+      <button id="tabBtnCloud" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+        ☁️ 5. الربط السحابي (Supabase + Netlify)
+      </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="hidden fixed bottom-5 left-5 z-50 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl border border-emerald-400 text-sm font-bold flex items-center gap-2">
+      <span id="toastText">تم الحفظ بنجاح!</span>
+    </div>
+
+    <!-- TAB 1: KEYGEN & SALE ENTRY -->
+    <section id="sectionKeygen" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Input Card -->
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
+        <h2 class="text-lg font-bold text-emerald-400">
+          1. بيانات الحاسبة، الباقة، وكود تتبع البيج
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputMachineId" class="block text-xs font-bold text-slate-300 mb-1">
+              رقم الحاسبة (Machine ID):
+            </label>
+            <input
+              id="inputMachineId"
+              type="text"
+              dir="ltr"
+              placeholder="IQ-XXXX-XXXX"
+              value=""
+              class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-amber-300 mono-code outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="inputClientName" class="block text-xs font-bold text-slate-300 mb-1">
+              اسم الزبون / المهندس / المعمل:
+            </label>
+            <input
+              id="inputClientName"
+              type="text"
+              placeholder="اسم الزبون المشتري..."
+              value=""
+              class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="selectPluginTarget" class="block text-xs font-bold text-slate-300 mb-1">
+              الإضافة المطلوبة:
+            </label>
+            <select
+              id="selectPluginTarget"
+              class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none"
+            >
+              <option value="all7" selected>👑 الموسوعة الشاملة (جميع الإضافات الـ 9 معاً)</option>
+              <option value="ai3d">3️⃣ SmartAI 3D Pro (+ هدية Deform &amp; Bevel)</option>
+              <option value="cab">4️⃣ SmartCabinet &amp; CutList Pro (كاونترات وتقطيع MDF)</option>
+              <option value="dec">5️⃣ SmartWall &amp; Gypsum Decor Pro (بديل خشب وجبس بورد)</option>
+              <option value="boq">6️⃣ SmartBOQ Estimator Pro (حاسب الكميات والتكلفة)</option>
+              <option value="str">7️⃣ SmartStair &amp; Railing Pro (صانع السلالم والمحجرات)</option>
+              <option value="deform">1️⃣ SmartDeform Pro (التمديد التفاعلي)</option>
+              <option value="bevel">2️⃣ SmartBevel Pro (شطف وتنعيم الحواف)</option>
+              <option value="mot">8️⃣ SmartMotion Pro (فتح وغلق الأبواب والجرارات)</option>
+              <option value="elia">9️⃣ SmartElia CSV Pro (تصدير قطع إيليا CSV)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="selectLicenseTier" class="block text-xs font-bold text-slate-300 mb-1">
+              نوع ومدة التفعيل:
+            </label>
+            <select
+              id="selectLicenseTier"
+              class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none font-semibold"
+            >
+              <option value="LIFE">✅ مدى الحياة (Lifetime - LIFE)</option>
+              <option value="7DAY">⏳ تجريبي مجاني 7 أيام (7DAY)</option>
+              <option value="M01">📅 اشتراك شهري — الشهر 1 (M01)</option>
+              <option value="M02">📅 اشتراك شهري — الشهر 2 (M02)</option>
+              <option value="M03">📅 اشتراك شهري — الشهر 3 (M03)</option>
+              <option value="M04">📅 اشتراك شهري — الشهر 4 (M04)</option>
+              <option value="M05">📅 اشتراك شهري — الشهر 5 (M05)</option>
+              <option value="M06">📅 اشتراك شهري — الشهر 6 (M06)</option>
+              <option value="M07">📅 اشتراك شهري — الشهر 7 (M07)</option>
+              <option value="M08">📅 اشتراك شهري — الشهر 8 (M08)</option>
+              <option value="M09">📅 اشتراك شهري — الشهر 9 (M09)</option>
+              <option value="M10">📅 اشتراك شهري — الشهر 10 (M10)</option>
+              <option value="M11">📅 اشتراك شهري — الشهر 11 (M11)</option>
+              <option value="M12">📅 اشتراك شهري — الشهر 12 (M12)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Partner / Page Attribution & Promo Code Box -->
+        <div class="bg-slate-950/90 border border-sky-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-400">🤝 تتبع البيج الوسيط وكود الخصم وتقسيم الأرباح (40% للبيج):</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label for="inputPartnerPage" class="block text-xs text-slate-400 mb-1">
+                اسم البيج الوسيط:
+              </label>
+              <input
+                id="inputPartnerPage"
+                type="text"
+                list="savedPartnersList"
+                placeholder="اكتب اسم البيج أو اتركه مباشر..."
+                value="مباشر (زبون خاص بي)"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg px-3 py-2 text-xs text-white outline-none"
+              />
+              <datalist id="savedPartnersList"></datalist>
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="inputPromoCode" class="block text-xs text-slate-400 mb-1">
+                كود خصم/تتبع البيج:
+              </label>
+              <div class="flex gap-1">
+                <input
+                  id="inputPromoCode"
+                  type="text"
+                  dir="ltr"
+                  placeholder="PRO-40"
+                  value="DIRECT"
+                  class="w-full bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg px-2.5 py-2 text-xs text-sky-300 font-bold mono-code outline-none"
+                />
+                <button id="btnAutoPromo" type="button" title="توليد ونسخ رسالة كود الخصم لإرسالها لصاحب البيج" class="px-2.5 bg-sky-800 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shrink-0">نسخ كود البيج</button>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <label for="inputPartnerPct" class="block text-xs text-slate-400 mb-1">
+                نسبة البيج (%):
+              </label>
+              <input
+                id="inputPartnerPct"
+                type="number"
+                min="0"
+                max="90"
+                step="5"
+                value="0"
+                class="w-full bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-lg px-2.5 py-2 text-xs text-amber-300 font-bold mono-code outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Price & Profit Live Split -->
+          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-800/80 text-center">
+            <div class="bg-slate-900 rounded-lg p-2">
+              <label for="inputSalePrice" class="block text-[11px] text-slate-400">السعر الكلي ($):</label>
+              <input
+                id="inputSalePrice"
+                type="number"
+                step="1"
+                value="40"
+                class="w-full bg-transparent text-center text-sm font-extrabold text-white mono-code outline-none mt-0.5"
+              />
+            </div>
+            <div class="bg-slate-900 rounded-lg p-2">
+              <div class="text-[11px] text-amber-300">حصة البيج ($):</div>
+              <div id="livePartnerCut" class="text-sm font-extrabold text-amber-400 mono-code mt-1">$0.00</div>
+            </div>
+            <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-lg p-2">
+              <div class="text-[11px] text-emerald-300 font-bold">صافي ربحك ($):</div>
+              <div id="liveMyNet" class="text-sm font-extrabold text-emerald-400 mono-code mt-1">$40.00</div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="btnGenerateSave"
+          type="button"
+          class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 rounded-xl shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2"
+        >
+          <span>⚡ توليد الكود وحفظ العملية وتقسيم الأرباح</span>
+        </button>
+      </div>
+
+      <!-- Output Serial Card -->
+      <div class="lg:col-span-6 bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-lg space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-emerald-400">2. أكواد التفعيل المستخرجة لهذه الحاسبة</span>
+            <span id="badgeCurrentTier" class="px-3 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 font-bold">مدى الحياة (LIFE)</span>
+          </div>
+
+          <!-- 1. Deform Serial Box -->
+          <div id="boxDeformKey" class="bg-slate-950 border border-emerald-500/50 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">1️⃣ كود <strong class="text-emerald-300">SmartDeform Pro</strong>:</div>
+              <div id="outputDeformKey" dir="ltr" class="text-xs font-bold leading-relaxed text-emerald-400 mono-code select-all mt-0.5">
+                أدخل رقم الحاسبة أولاً
+              </div>
+            </div>
+            <button id="btnCopyDeform" type="button" class="shrink-0 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-emerald-300 font-bold rounded-lg text-xs shrink-0 transition">
+              نسخ DFM
+            </button>
+          </div>
+
+          <!-- 2. Bevel Serial Box -->
+          <div id="boxBevelKey" class="bg-slate-950 border border-amber-500/50 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">2️⃣ كود <strong class="text-amber-300">SmartBevel Pro</strong>:</div>
+              <div id="outputBevelKey" dir="ltr" class="text-xs font-bold leading-relaxed text-amber-400 mono-code select-all mt-0.5">
+                أدخل رقم الحاسبة أولاً
+              </div>
+            </div>
+            <button id="btnCopyBevel" type="button" class="shrink-0 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold rounded-lg text-xs shrink-0 transition">
+              نسخ BVL
+            </button>
+          </div>
+
+          <!-- 3. AI 3D Serial Box -->
+          <div id="boxAi3dKey" class="bg-slate-950 border border-sky-500/50 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">3️⃣ كود <strong class="text-sky-300">SmartAI 3D Pro</strong>:</div>
+              <div id="outputAi3dKey" dir="ltr" class="text-xs font-bold leading-relaxed text-sky-400 mono-code select-all mt-0.5">
+                أدخل رقم الحاسبة أولاً
+              </div>
+            </div>
+            <button id="btnCopyAi3d" type="button" class="shrink-0 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 font-bold rounded-lg text-xs shrink-0 transition">
+              نسخ AI3D
+            </button>
+          </div>
+
+          <!-- 4. Cabinet & CutList Serial Box -->
+          <div id="boxCabKey" class="bg-slate-950 border border-orange-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">4️⃣ كود <strong class="text-orange-300">SmartCabinet &amp; CutList Pro</strong> (كاونترات و MDF):</div>
+              <div id="outputCabKey" dir="ltr" class="text-sm md:text-base font-extrabold text-orange-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyCab" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-orange-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ CAB</button>
+          </div>
+
+          <!-- 5. Wall & Gypsum Decor Serial Box -->
+          <div id="boxDecKey" class="bg-slate-950 border border-purple-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">5️⃣ كود <strong class="text-purple-300">SmartWall &amp; Gypsum Pro</strong> (بديل خشب وجبس):</div>
+              <div id="outputDecKey" dir="ltr" class="text-sm md:text-base font-extrabold text-purple-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyDec" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-purple-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ DEC</button>
+          </div>
+
+          <!-- 6. BOQ Estimator Serial Box -->
+          <div id="boxBoqKey" class="bg-slate-950 border border-teal-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">6️⃣ كود <strong class="text-teal-300">SmartBOQ Estimator Pro</strong> (جدول الكميات):</div>
+              <div id="outputBoqKey" dir="ltr" class="text-sm md:text-base font-extrabold text-teal-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyBoq" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-teal-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ BOQ</button>
+          </div>
+
+          <!-- 7. Stair & Railing Serial Box -->
+          <div id="boxStrKey" class="bg-slate-950 border border-pink-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">7️⃣ كود <strong class="text-pink-300">SmartStair &amp; Railing Pro</strong> (صانع السلالم):</div>
+              <div id="outputStrKey" dir="ltr" class="text-sm md:text-base font-extrabold text-pink-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyStr" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-pink-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ STR</button>
+          </div>
+
+          <!-- 8. SmartMotion Pro Serial Box -->
+          <div id="boxMotKey" class="bg-slate-950 border border-lime-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">8️⃣ كود <strong class="text-lime-300">SmartMotion Pro</strong> (فتح وغلق الأبواب والجرارات):</div>
+              <div id="outputMotKey" dir="ltr" class="text-sm md:text-base font-extrabold text-lime-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyMot" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-lime-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ MOT</button>
+          </div>
+
+          <!-- 9. SmartElia CSV Pro Serial Box -->
+          <div id="boxEliaKey" class="bg-slate-950 border border-cyan-500/50 rounded-xl p-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-slate-400">9️⃣ كود <strong class="text-cyan-300">SmartElia CSV Pro</strong> (تصدير قطع إيليا CSV):</div>
+              <div id="outputEliaKey" dir="ltr" class="text-sm md:text-base font-extrabold text-cyan-400 mono-code select-all mt-0.5">أدخل رقم الحاسبة أولاً</div>
+            </div>
+            <button id="btnCopyElia" type="button" class="shrink-0 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-bold rounded-lg text-xs shrink-0 transition">نسخ ELIA</button>
+          </div>
+
+          <button
+            id="btnCopyWhatsapp"
+            type="button"
+            class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition"
+          >
+            💬 نسخ رسالة التفعيل الجاهزة (بدون ذكر أسعار)
+          </button>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+            <div class="font-bold text-amber-400">معاينة رسالة التفعيل للزبون أو البيج:</div>
+            <pre id="whatsappPreview" style="word-break:break-all;overflow-wrap:anywhere;" class="whitespace-pre-wrap font-sans text-slate-300 leading-relaxed select-all"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PARTNER PAGES BRANCH, PROMO CODES & ACCOUNT STATEMENTS -->
+    <section id="sectionPartners" class="hidden space-y-6">
+      <!-- Quick Promo Code Generator for Any New Partner Page -->
+      <div class="bg-gradient-to-l from-sky-950/60 to-slate-900 border border-sky-500/40 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-sky-400">🎁 توليد كود تتبع وخصم لبيج جديد</h2>
+        <p class="text-xs text-slate-300">
+          اكتب اسم البيج الجديد هنا واضغط الزر لتوليد ونسخ **"رسالة كود التتبع والخصم الخاصة بمتابعين البيج"** وإرسالها لصاحب البيج مباشرة:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <input id="quickPartnerName" type="text" placeholder="مثال: دروس اسكتش اب SketchUp tutorials" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div class="md:col-span-3">
+            <input id="quickPartnerCode" type="text" dir="ltr" placeholder="كود التتبع (مثال: SKETCH40)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-amber-300 font-bold mono-code outline-none" />
+          </div>
+          <div class="md:col-span-4">
+            <button id="btnCopyPartnerWelcome" type="button" class="shrink-0 w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow transition">
+              📋 توليد ونسخ بطاقة كود التتبع لإرسالها للبيج
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🤝 ملخص حسابات البيجات المتعاونة وكشوفات الأرباح</h2>
+            <p class="text-xs text-slate-400">اضغط على زر **"📄 نسخ كشف حساب البيج"** بجانب أي بيج لنسخ تقرير كامل وشفاف بجميع مبيعاته وعمولته وإرساله له بالماسنجر أو الواتساب!</p>
+          </div>
+        </div>
+
+        <div id="emptyPartnersBox" class="bg-slate-950 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">
+          لم يتم تسجيل مبيعات عن طريق البيجات بعد. عند تسجيل عملية في التبويب الأول، اكتب اسم البيج وحدد نسبته (مثلاً 40%) ليظهر حسابه وكشفه هنا تلقائياً!
+        </div>
+
+        <!-- Partner Summary Table -->
+        <div id="partnersSummaryContainer" class="hidden overflow-x-auto">
+          <table class="w-full text-right text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-xs">
+                <th class="py-3 px-3">اسم البيج الشريك</th>
+                <th class="py-3 px-3">كود التتبع والخصم</th>
+                <th class="py-3 px-3">عدد العملاء</th>
+                <th class="py-3 px-3">إجمالي المبيعات ($)</th>
+                <th class="py-3 px-3 text-amber-300">نسبة البيج المستحقة ($)</th>
+                <th class="py-3 px-3 text-emerald-300">صافي ربحك ($)</th>
+                <th class="py-3 px-3">إرسال كشف حساب للبيج</th>
+              </tr>
+            </thead>
+            <tbody id="partnersSummaryBody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Partner Clients List -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h3 class="text-base font-bold text-white">📋 قائمة الزبائن القادمين عن طريق البيجات بالتفصيل</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2.5 px-3">البيج الوسيط (وكود التتبع)</th>
+                <th class="py-2.5 px-3">اسم الزبون</th>
+                <th class="py-2.5 px-3">الإضافة والباقة</th>
+                <th class="py-2.5 px-3">رقم الحاسبة</th>
+                <th class="py-2.5 px-3">المبلغ الكلي</th>
+                <th class="py-2.5 px-3 text-amber-300">حصة البيج</th>
+                <th class="py-2.5 px-3 text-emerald-300">صافي ربحك</th>
+                <th class="py-2.5 px-3">الانتهاء</th>
+              </tr>
+            </thead>
+            <tbody id="partnerClientsDetailBody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EDITABLE PRICING SETTINGS -->
+    <section id="sectionPricing" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-amber-400">💲 التحكم بتسعيرة جميع الإضافات الـ 9 والباقات (قابلة للتعديل من قِبلك في أي وقت)</h2>
+          <p class="text-xs text-slate-300 mt-1">
+            عدّل الأسعار الافتراضية (بالدولار `$`) لكل إضافة من الإضافات الـ 9 أو للموسوعة الشاملة في حالة الاشتراك الشهري أو التفعيل مدى الحياة:
+          </p>
+        </div>
+        <button
+          id="btnResetPricing"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold shrink-0 transition"
+        >
+          🔄 استعادة الأسعار التنافسية الافتراضية
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 1. SmartDeform Pro -->
+        <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-emerald-400 text-sm">1️⃣ تسعيرة إضافة SmartDeform Pro (التمديد التفاعلي)</div>
+            <span class="text-[11px] text-slate-400">بديل حزمة FredoScale ($40+)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceDeformLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="25" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceDeformMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SmartBevel Pro -->
+        <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-amber-400 text-sm">2️⃣ تسعيرة إضافة SmartBevel Pro (شطف وتنعيم الحواف)</div>
+            <span class="text-[11px] text-slate-400">بديل Bevel ($49) و FredoCorner ($30)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceBevelLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="20" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceBevelMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SmartAI 3D Pro -->
+        <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-sky-400 text-sm">3️⃣ تسعيرة إضافة SmartAI 3D Pro (تحويل الصور لـ 3D + هدايا)</div>
+            <span class="text-[11px] text-slate-400">بديل SUAPP AI ($190)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceAi3dLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="50" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceAi3dMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SmartCabinet & CutList Pro -->
+        <div class="bg-slate-950 border border-orange-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-orange-400 text-sm">4️⃣ تسعيرة إضافة SmartCabinet &amp; CutList Pro (المطابخ وMDF)</div>
+            <span class="text-[11px] text-slate-400">بديل CabMaker + CutMaster ($197+)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceCabLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="65" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceCabMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="20" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SmartWall & Gypsum Decor Pro -->
+        <div class="bg-slate-950 border border-purple-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-purple-400 text-sm">5️⃣ تسعيرة إضافة SmartWall &amp; Gypsum Pro (بديل خشب وجبس)</div>
+            <span class="text-[11px] text-slate-400">بديل Profile Builder ($119)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceDecLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="45" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceDecMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="13" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SmartBOQ Estimator Pro -->
+        <div class="bg-slate-950 border border-teal-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-teal-400 text-sm">6️⃣ تسعيرة إضافة SmartBOQ Estimator Pro (حاسب الكميات والتكلفة)</div>
+            <span class="text-[11px] text-slate-400">بديل Quantifier Pro ($79–$149)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceBoqLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="50" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceBoqMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SmartStair & Railing Pro -->
+        <div class="bg-slate-950 border border-pink-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-pink-400 text-sm">7️⃣ تسعيرة إضافة SmartStair &amp; Railing Pro (صانع السلالم والمحجرات)</div>
+            <span class="text-[11px] text-slate-400">بديل Instant Stair ($118/سنوياً)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceStrLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="30" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceStrMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. SmartMotion Pro -->
+        <div class="bg-slate-950 border border-lime-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-lime-400 text-sm">8️⃣ تسعيرة إضافة SmartMotion Pro (فتح وغلق الأبواب والجرارات)</div>
+            <span class="text-[11px] text-slate-400">تحديد اتجاه الأبواب والجرارات + فتح الكل بنقرة</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceMotLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="25" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceMotMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. SmartElia CSV Pro -->
+        <div class="bg-slate-950 border border-cyan-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-cyan-400 text-sm">9️⃣ تسعيرة إضافة SmartElia CSV Pro (تصدير قطع إيليا CSV)</div>
+            <span class="text-[11px] text-slate-400">تصدير الـ 15 عمود مطابقة لملف إيليا</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر مدى الحياة ($):</label>
+              <input id="priceEliaLife" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="25" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">سعر الاشتراك الشهري ($):</label>
+              <input id="priceEliaMonth" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white mono-code" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Full 7-Plugins Bundle -->
+        <div class="bg-gradient-to-l from-emerald-950/60 to-slate-950 border-2 border-emerald-500/60 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-white text-sm">👑 تسعيرة الموسوعة الشاملة (جميع الإضافات الـ 9 معاً)</div>
+            <span class="text-[11px] text-emerald-300 font-bold">توفير ضخم (بدل $380)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-emerald-300 font-bold mb-1">سعر البكج الشامل مدى الحياة ($):</label>
+              <input id="priceAll7Life" type="number" class="w-full bg-slate-900 border border-emerald-500/50 rounded-lg px-3 py-2 text-sm text-emerald-300 font-extrabold mono-code" value="228" />
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-300 font-bold mb-1">سعر البكج الشامل الشهري ($):</label>
+              <input id="priceAll7Month" type="number" class="w-full bg-slate-900 border border-emerald-500/50 rounded-lg px-3 py-2 text-sm text-emerald-300 font-extrabold mono-code" value="45" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          id="btnSavePricing"
+          type="button"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow transition"
+        >
+          💾 حفظ التسعيرة الجديدة وتطبيقها على الحاسبة
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: ALL CLIENTS LOG -->
+    <section id="sectionClients" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">📋 السجل الشامل لجميع التراخيص والمبيعات</h2>
+          <p class="text-xs text-slate-400">يعرض جميع العمليات (المباشرة وعن طريق البيجات) مع صافي ربحك في كل عملية.</p>
+        </div>
+        <div class="flex gap-2">
+          <button
+            id="btnSyncFromSupabase"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-sky-900/60 hover:bg-sky-800 text-sky-200 border border-sky-500/40 text-xs font-semibold transition"
+          >
+            🔄 جلب البيانات من Supabase
+          </button>
+          <button
+            id="btnClearHistory"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-700/40 text-xs font-semibold transition"
+          >
+            تصفير السجل المحلي
+          </button>
+        </div>
+      </div>
+
+      <div id="emptyStateBox" class="bg-slate-950 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">
+        لا توجد عمليات مسجلة بعد (العداد = 0).
+      </div>
+
+      <div id="tableContainer" class="hidden overflow-x-auto">
+        <table class="w-full text-right text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-3 px-2.5">الزبون</th>
+              <th class="py-3 px-2.5">البيج الوسيط</th>
+              <th class="py-3 px-2.5">الإضافة والباقة</th>
+              <th class="py-3 px-2.5">رقم الحاسبة</th>
+              <th class="py-3 px-2.5">الكود</th>
+              <th class="py-3 px-2.5">السعر الكلي</th>
+              <th class="py-3 px-2.5 text-amber-300">حصة البيج</th>
+              <th class="py-3 px-2.5 text-emerald-300">صافي ربحك</th>
+              <th class="py-3 px-2.5">الانتهاء</th>
+              <th class="py-3 px-2.5">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTableBody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUPABASE + NETLIFY CLOUD SETUP -->
+    <section id="sectionCloud" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-emerald-400">☁️ إعدادات ربط قاعدة بيانات Supabase (مُثبتة وجاهزة!)</h2>
+        <div>
+          <label for="inputSbUrl" class="block text-xs font-bold text-slate-300 mb-1">Supabase Project URL:</label>
+          <input
+            id="inputSbUrl"
+            type="text"
+            dir="ltr"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-emerald-300 mono-code outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="inputSbKey" class="block text-xs font-bold text-slate-300 mb-1">Supabase Anon / Public API Key:</label>
+          <input
+            id="inputSbKey"
+            type="password"
+            dir="ltr"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-amber-300 mono-code outline-none"
+          />
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button
+            id="btnSaveSupabase"
+            type="button"
+            class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition"
+          >
+            💾 حفظ واختبار الاتصال بـ Supabase
+          </button>
+          <button
+            id="btnDisconnectSupabase"
+            type="button"
+            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition"
+          >
+            إلغاء الربط
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-amber-400">🛠️ كود SQL المحدث لجدول Supabase (انسخه وشغله في SQL Editor)</h2>
+        <pre id="sqlSchemaCode" dir="ltr" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-emerald-300 mono-code overflow-x-auto select-all">create table if not exists public.sketchup_licenses_v5 (
+  id bigint generated by default as identity primary key,
+  client_name text not null,
+  partner_page text default 'مباشر',
+  partner_pct numeric default 0,
+  plugin_label text not null,
+  tier_code text not null,
+  machine_id text not null,
+  serial_key text not null,
+  gross_price numeric default 0,
+  partner_share numeric default 0,
+  my_net_profit numeric default 0,
+  created_date text not null,
+  expires_date text not null,
+  created_at timestamptz default now()
+);
+alter table public.sketchup_licenses_v5 enable row level security;
+create policy "Allow public access v5" on public.sketchup_licenses_v5
+  for all using (true) with check (true);</pre>
+        <button
+          id="btnCopySql"
+          type="button"
+          class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold py-2 px-4 rounded-xl text-xs transition"
+        >
+          📋 نسخ كود SQL لوضعه في Supabase
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const SALTS = {
+      deform: "IRAQ_SMART_DEFORM_PRO_2026_V3_SALT",
+      bevel:  "IRAQ_SMART_BEVEL_PRO_2026_V3_SALT",
+      ai3d:   "IRAQ_SMART_AI3D_PRO_2026_V3_SALT",
+      cab:    "IRAQ_SMART_CABINET_PRO_2026_V3_SALT",
+      dec:    "IRAQ_SMART_DECOR_PRO_2026_V3_SALT",
+      boq:    "IRAQ_SMART_BOQ_PRO_2026_V3_SALT",
+      str:    "IRAQ_SMART_STAIR_PRO_2026_V3_SALT",
+      mot:    "IRAQ_SMART_MOTION_PRO_2026_V3_SALT",
+      elia:   "IRAQ_SMART_ELIA_CSV_2026_V3_SALT"
+    };
+
+    const DEFAULT_SB_URL = "https://fweylhfsomythcfpvjlc.supabase.co";
+    const DEFAULT_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3ZXlsaGZzb215dGhjZnB2amxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2Mjg1MTMsImV4cCI6MjEwNzIwNDUxM30.T86pCnTqOErfi56GVNdmxTqxjfb1q63b-Wfs1KkECj4";
+
+    const STORAGE_KEY_LICENSES = "smart_studio_v50_licenses";
+    const STORAGE_KEY_PRICING  = "smart_studio_v76_pricing";
+    const STORAGE_KEY_SUPABASE = "smart_studio_v35_supabase_cfg";
+
+    const DEFAULT_PRICING_CFG = {
+      deform: { life: 25, month: 10 },
+      bevel:  { life: 20, month: 10 },
+      ai3d:   { life: 50, month: 15 },
+      cab:    { life: 65, month: 20 },
+      dec:    { life: 45, month: 13 },
+      boq:    { life: 50, month: 15 },
+      str:    { life: 30, month: 10 },
+      mot:    { life: 25, month: 10 },
+      elia:   { life: 25, month: 10 },
+      all7:   { life: 228, month: 45 }
+    };
+
+    let pricingCfg = JSON.parse(JSON.stringify(DEFAULT_PRICING_CFG));
+
+    let licenses = [];
+    let supabaseCfg = { url: DEFAULT_SB_URL, key: DEFAULT_SB_KEY };
+
+    try {
+      const savedPr = localStorage.getItem(STORAGE_KEY_PRICING);
+      if (savedPr) {
+        const p = JSON.parse(savedPr);
+        if (p && typeof p === "object") {
+          Object.keys(DEFAULT_PRICING_CFG).forEach((k) => {
+            if (p[k] && typeof p[k].life !== "undefined" && typeof p[k].month !== "undefined") {
+              pricingCfg[k] = {
+                life: Number(p[k].life) || DEFAULT_PRICING_CFG[k].life,
+                month: Number(p[k].month) || DEFAULT_PRICING_CFG[k].month
+              };
+            }
+          });
+        }
+      }
+      const savedLic = localStorage.getItem(STORAGE_KEY_LICENSES);
+      if (savedLic) {
+        const parsed = JSON.parse(savedLic);
+        if (Array.isArray(parsed)) licenses = parsed;
+      }
+      const savedSb = localStorage.getItem(STORAGE_KEY_SUPABASE);
+      if (savedSb) {
+        const parsedSb = JSON.parse(savedSb);
+        if (parsedSb && parsedSb.url && parsedSb.key) supabaseCfg = parsedSb;
+      }
+    } catch (e) {}
+
+    function fnv1a32(str, initVal) {
+      let h = (initVal !== undefined ? initVal : 0x811c9dc5) >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i) & 0xff;
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function toHex8(num) {
+      return (num >>> 0).toString(16).toUpperCase().padStart(8, "0");
+    }
+
+    
+    // =========================================================================
+    // توقيع RSA-2048 غير متماثل (<payload>.<sig> JSON RSA-2048) — المفتاح الخاص محفوظ هنا في البوابة فقط
+    // =========================================================================
+    const RSA_PRIV_PKCS8_B64 = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCoSbvgCEi0QT9J6FmSr614QAOT+KgD/pvwc5wBr5HLWUZQavFdK54wR4syXRw79j1+3SmSSaFowg8pbePGWGb4z47JI34q5sZMsDXWzLjV/mfkAO742Oj5zEAb4dULdduSOR8eiFWrab+Te07cc3CSYFiPPdlExMErEKdNOZJIS20RJREmf+cZuXkEEvEAdNLHoeSgSzloRfiU6peeeSySKAMjMRTewpbBTRp1+jXmJLuToeRGVmIFgFBzI1IlNn13YIRn2Xbm3OnXbOGBAaVA1mbkIE0WwqkOF7YHvvXylRX/eSK7l6EWcmA/nSAVgTn9i6LRQo32A6W+SZPdIRnrAgMBAAECggEAObo5UUtmLTcoj6C9gTz0I4jJ8WtdrykasuvlewqP15KDNTjKHOzGccdI73jTI5p/U9Jn3T+Wt8nBy7Nfa/2NLRJ9529eazcIlOvpPAqz6OxBFQxg7Uny+SVgZHAeVbUTIeCoVR/tS0SWK/AjiCmtVvjnyBMuQZHAtZYb3bi+/j8aFppkQ4TFps4mlvgYuj5+8oS9zNcrik5SVtgnyBZCyJ7aQ+QmIpm4lVetuUTDStTJLeYd5OGVNlAP2v48CQp4YTPAXU+m0nXomNDFPQQz1Xsoh755g3cBhcWKYv+0Pjjkttkdw8r9I202M+F001a88iRBVtr5kDNmagO/CqpbqQKBgQDoXmVdIatJPpHVlZzQl1xo0odRoean9Syf+7rYbZHs5hyqcrUGEfNxeHMv0X9ow6kYPAs8UjZ+mRgDbCbeSbZOXrXtfKKnGPADHViscdBMcG/DjpNyWvg86RaJJ9O5zp3H71d0c741lm5YCgeFIyaVssOFRwzKvL0IfDwtAxa0JwKBgQC5ZwdR7cseGxAqG9xgoa1Bn4UK7jYxwYOg8Muk/0yh1S4Czv+DemZ1kKJm+2fP6A2okpJjXgtvgECl57/fDiJ71A5KhSMn0+JSXRjADmnUge40bveBfcH2NTVIPmv9S1eTHn41MCqUIw50rFYFemSRfi6ehgzPCraUXBfvOPMynQKBgBuqmZEEIDvBSmXOwXQIgYUtg9URXMAkreKCe1WnfhdhsooMzEbjvkOFXtmTrQLRQQHUrFXLSBe8rKJDr0EKL72XAzw6ebdBfdoxFUy65F0lifkTsbSM5j+CVR+RcWEPG7QhaB1CZqREu/CZiRmt/LsYJLVqpzhATpWDDTsiwgJDAoGBAI7c+SMEnXOBXx9TgKlla+AZT6dwj4ofl5I4enOV1jMN1fqMDw/9DV6iKMI6D3CBW6T97JdtLFqq9SXiQlNazO+mI60AkmpqNwdIfX3gnWQHCsqUh1vcz80sivY0Q3pWyBCxeob5qpWjvcvh0BdAjKYgGURF/zC7DJ2dqUPJGn1xAoGAH4f/olvAaQMj4OzdtvMzMIOUAcjdPbiLMgB4M+bIwHxWbqOqcfXRkqGtbjmxpx2qZKh2mdJlkM8ewP5l/SzrAL1zsg0zZ+2bk6d2RiztzhE8ZYIFjUxQkP+mhKsj6s8y9uM8PAnQsHYCxxUyqXJN4qhuabuOWOcpmufVDmWBxdI=";
+    let _rsaKeyPromise = null;
+
+    function getRsaPrivateKey() {
+      if (_rsaKeyPromise) return _rsaKeyPromise;
+      const binStr = atob(RSA_PRIV_PKCS8_B64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      _rsaKeyPromise = window.crypto.subtle.importKey(
+        "pkcs8",
+        bytes.buffer,
+        { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      return _rsaKeyPromise;
+    }
+
+    function toB64Url(uint8Arr) {
+      let bin = "";
+      for (let i = 0; i < uint8Arr.length; i++) bin += String.fromCharCode(uint8Arr[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function signRsaLicenseKey(prefix, mid, tier) {
+      const cleanMid = (mid || "").trim().toUpperCase();
+      if (!cleanMid) return "";
+      const cleanPrefix = (prefix || "").trim().toUpperCase();
+      const cleanTier = (tier || "LIFE").trim().toUpperCase();
+      const clientEl = document.getElementById("inputClientName");
+      const cleanName = (clientEl && clientEl.value.trim()) ? clientEl.value.trim() : "SmartStudio Client";
+      const iat = Math.floor(Date.now() / 1000);
+      let exp = 0;
+      if (cleanTier === "LIFE") {
+        exp = 0;
+      } else if (cleanTier === "7DAY") {
+        exp = iat + 7 * 86400;
+      } else if (/^M(\d+)$/.test(cleanTier)) {
+        const months = parseInt(cleanTier.slice(1), 10) || 1;
+        exp = iat + months * 30 * 86400;
+      } else {
+        exp = iat + 30 * 86400;
+      }
+      const payloadObj = { v: 1, p: cleanPrefix, m: cleanMid, n: cleanName, iat: iat, exp: exp };
+      const payloadBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+      const dataB64 = toB64Url(payloadBytes);
+      const dataB64Bytes = new TextEncoder().encode(dataB64);
+      const privKey = await getRsaPrivateKey();
+      const sigBuf = await window.crypto.subtle.sign("RSASSA-PKCS1-v1_5", privKey, dataB64Bytes);
+      return dataB64 + "." + toB64Url(new Uint8Array(sigBuf));
+    }
+
+    function generateKeyForPlugin(prefix, salt, machineId, tierCode) {
+      const cleanMid = (machineId || "").trim().toUpperCase();
+      const cleanTier = (tierCode || "LIFE").trim().toUpperCase();
+      if (!cleanMid) return "";
+      const payload = cleanMid + "|" + salt + "|" + cleanTier;
+      const p1 = toHex8(fnv1a32(payload, 0x811c9dc5));
+      return prefix + "-" + p1.slice(0, 4) + "-" + p1.slice(4, 8) + "-" + cleanTier;
+    }
+
+    function getTierHumanLabel(tierCode) {
+      if (tierCode === "LIFE") return "✅ مدى الحياة (LIFE)";
+      if (tierCode === "7DAY") return "⏳ تجريبي 7 أيام (7DAY)";
+      return "📅 اشتراك شهري 30 يوم (" + tierCode + ")";
+    }
+
+    function computeExpiryDate(tierCode) {
+      const cleanTier = (tierCode || "LIFE").trim().toUpperCase();
+      if (cleanTier === "LIFE") return "مدى الحياة";
+      let days = 30;
+      if (cleanTier === "7DAY") days = 7;
+      else if (/^M(\d+)$/.test(cleanTier)) days = (parseInt(cleanTier.slice(1), 10) || 1) * 30;
+      const d = new Date(Date.now() + days * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getAutoPrice(pluginKey, tierCode) {
+      if (tierCode === "7DAY") return 0;
+      const item = pricingCfg[pluginKey] || pricingCfg.ai3d;
+      return (tierCode === "LIFE") ? Number(item.life) : Number(item.month);
+    }
+
+    function saveLocalLicenses() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LICENSES, JSON.stringify(licenses));
+      } catch (e) {}
+    }
+
+    function saveLocalPricing() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRICING, JSON.stringify(pricingCfg));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const txt = document.getElementById("toastText");
+      txt.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2800);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function updateLiveProfitSplit() {
+      const gross = Number(document.getElementById("inputSalePrice").value) || 0;
+      const pct = Math.max(0, Math.min(95, Number(document.getElementById("inputPartnerPct").value) || 0));
+      const partnerCut = Number(((gross * pct) / 100.0).toFixed(2));
+      const myNet = Number((gross - partnerCut).toFixed(2));
+
+      document.getElementById("livePartnerCut").textContent = "$" + partnerCut.toFixed(2);
+      document.getElementById("liveMyNet").textContent = "$" + myNet.toFixed(2);
+    }
+
+    function updateAutoPriceFromSelectors() {
+      const target = document.getElementById("selectPluginTarget").value;
+      const tier = document.getElementById("selectLicenseTier").value;
+      document.getElementById("inputSalePrice").value = String(getAutoPrice(target, tier));
+      updateLiveProfitSplit();
+    }
+
+    async function updateLiveComputation() {
+      const mid = document.getElementById("inputMachineId").value.trim().toUpperCase();
+      const client = document.getElementById("inputClientName").value.trim() || "عميلنا العزيز";
+      const target = document.getElementById("selectPluginTarget").value;
+      const tier = document.getElementById("selectLicenseTier").value;
+
+      const badge = document.getElementById("badgeCurrentTier");
+      badge.textContent = getTierHumanLabel(tier);
+      if (tier === "LIFE") {
+        badge.className = "px-3 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 font-bold";
+      } else if (tier === "7DAY") {
+        badge.className = "px-3 py-0.5 rounded-full text-xs bg-sky-500/20 text-sky-300 font-bold";
+      } else {
+        badge.className = "px-3 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 font-bold";
+      }
+
+      const [dfmKey, bvlKey, ai3dKey, cabKey, decKey, boqKey, strKey, motKey, eliaKey] = await Promise.all([
+        signRsaLicenseKey("DFM",  mid, tier),
+        signRsaLicenseKey("BVL",  mid, tier),
+        signRsaLicenseKey("AI3D", mid, tier),
+        signRsaLicenseKey("CAB",  mid, tier),
+        signRsaLicenseKey("DEC",  mid, tier),
+        signRsaLicenseKey("BOQ",  mid, tier),
+        signRsaLicenseKey("STR",  mid, tier),
+        signRsaLicenseKey("MOT",  mid, tier),
+        signRsaLicenseKey("ELIA", mid, tier)
+      ]);
+
+      document.getElementById("outputDeformKey").textContent = dfmKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputBevelKey").textContent  = bvlKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputAi3dKey").textContent   = ai3dKey || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputCabKey").textContent    = cabKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputDecKey").textContent    = decKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputBoqKey").textContent    = boqKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputStrKey").textContent    = strKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputMotKey").textContent    = motKey  || "أدخل رقم الحاسبة أولاً";
+      document.getElementById("outputEliaKey").textContent   = eliaKey || "أدخل رقم الحاسبة أولاً";
+
+      const isAll = (target === "all7");
+      document.getElementById("boxDeformKey").style.opacity = (isAll || target === "deform" || target === "ai3d") ? "1" : "0.35";
+      document.getElementById("boxBevelKey").style.opacity  = (isAll || target === "bevel"  || target === "ai3d") ? "1" : "0.35";
+      document.getElementById("boxAi3dKey").style.opacity   = (isAll || target === "ai3d") ? "1" : "0.35";
+      document.getElementById("boxCabKey").style.opacity    = (isAll || target === "cab")  ? "1" : "0.35";
+      document.getElementById("boxDecKey").style.opacity    = (isAll || target === "dec")  ? "1" : "0.35";
+      document.getElementById("boxBoqKey").style.opacity    = (isAll || target === "boq")  ? "1" : "0.35";
+      document.getElementById("boxStrKey").style.opacity    = (isAll || target === "str")  ? "1" : "0.35";
+      document.getElementById("boxMotKey").style.opacity    = (isAll || target === "mot")  ? "1" : "0.35";
+      document.getElementById("boxEliaKey").style.opacity   = (isAll || target === "elia") ? "1" : "0.35";
+
+      let lines = [
+        "مرحباً بك (" + client + ") 🌟",
+        "بيانات تفعيل إضافات SketchUp (" + getTierHumanLabel(tier) + "):",
+        "• رقم الحاسبة (Machine ID): " + (mid || "غير محدد")
+      ];
+
+      if (target === "all7") {
+        lines.push("1️⃣ كود SmartDeform Pro: " + (dfmKey || "---"));
+        lines.push("2️⃣ كود SmartBevel Pro: " + (bvlKey || "---"));
+        lines.push("3️⃣ كود SmartAI 3D Pro: " + (ai3dKey || "---"));
+        lines.push("4️⃣ كود SmartCabinet & CutList Pro: " + (cabKey || "---"));
+        lines.push("5️⃣ كود SmartWall & Gypsum Decor Pro: " + (decKey || "---"));
+        lines.push("6️⃣ كود SmartBOQ Estimator Pro: " + (boqKey || "---"));
+        lines.push("7️⃣ كود SmartStair & Railing Pro: " + (strKey || "---"));
+        lines.push("8️⃣ كود SmartMotion Pro: " + (motKey || "---"));
+        lines.push("9️⃣ كود SmartElia CSV Pro: " + (eliaKey || "---"));
+      } else if (target === "ai3d") {
+        lines.push("• كود SmartAI 3D Pro (تحويل الصور إلى 3D): " + (ai3dKey || "---"));
+        lines.push("• كود هدية SmartDeform Pro: " + (dfmKey || "---"));
+        lines.push("• كود هدية SmartBevel Pro: " + (bvlKey || "---"));
+      } else if (target === "cab") {
+        lines.push("• كود SmartCabinet & CutList Pro: " + (cabKey || "---"));
+      } else if (target === "dec") {
+        lines.push("• كود SmartWall & Gypsum Decor Pro: " + (decKey || "---"));
+      } else if (target === "boq") {
+        lines.push("• كود SmartBOQ Estimator Pro: " + (boqKey || "---"));
+      } else if (target === "str") {
+        lines.push("• كود SmartStair & Railing Pro: " + (strKey || "---"));
+      } else if (target === "deform") {
+        lines.push("• كود SmartDeform Pro: " + (dfmKey || "---"));
+      } else if (target === "bevel") {
+        lines.push("• كود SmartBevel Pro: " + (bvlKey || "---"));
+      } else if (target === "mot") {
+        lines.push("• كود SmartMotion Pro: " + (motKey || "---"));
+      } else if (target === "elia") {
+        lines.push("• كود SmartElia CSV Pro: " + (eliaKey || "---"));
+      }
+      lines.push("💡 يمكنك في أي وقت الضغط على أيقونة المفتاح 🔑 داخل شريط الأدوات للاستعلام عن حالة اشتراكك والمدة المتبقية. بالتوفيق!");
+
+      document.getElementById("whatsappPreview").textContent = lines.join("\n");
+      updateLiveProfitSplit();
+    }
+
+    function isDirectPartnerName(name) {
+      const n = (name || "").trim();
+      return !n || n.includes("مباشر") || n.toLowerCase() === "direct";
+    }
+
+    function generatePromoFromPartnerName(name) {
+      if (isDirectPartnerName(name)) return "DIRECT";
+      const clean = name.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, "").trim();
+      const hashNum = (fnv1a32(clean) % 900) + 100;
+      return "PRO-" + hashNum;
+    }
+
+    function renderAllTablesAndStats() {
+      const tbody = document.getElementById("clientsTableBody");
+      const emptyBox = document.getElementById("emptyStateBox");
+      const tableCont = document.getElementById("tableContainer");
+      tbody.innerHTML = "";
+
+      if (licenses.length === 0) {
+        emptyBox.classList.remove("hidden");
+        tableCont.classList.add("hidden");
+      } else {
+        emptyBox.classList.add("hidden");
+        tableCont.classList.remove("hidden");
+      }
+
+      let grossTotal = 0;
+      let partnerShareTotal = 0;
+      let myNetTotal = 0;
+      let partnerSalesCount = 0;
+      const partnerGroups = {};
+      const partnerClientRows = [];
+
+      licenses.forEach((item, idx) => {
+        const g = Number(item.grossPrice) || 0;
+        const pShare = Number(item.partnerShare) || 0;
+        const net = Number(item.myNetProfit) || (g - pShare);
+        const pName = (item.partnerPage || "مباشر").trim();
+        const isPartner = !isDirectPartnerName(pName);
+
+        grossTotal += g;
+        partnerShareTotal += pShare;
+        myNetTotal += net;
+
+        if (isPartner) {
+          partnerSalesCount++;
+          partnerClientRows.push(item);
+          if (!partnerGroups[pName]) {
+            partnerGroups[pName] = { count: 0, gross: 0, share: 0, myNet: 0, promoCode: item.promoCode || generatePromoFromPartnerName(pName), pct: item.partnerPct || 40, rows: [] };
+          }
+          partnerGroups[pName].count += 1;
+          partnerGroups[pName].gross += g;
+          partnerGroups[pName].share += pShare;
+          partnerGroups[pName].myNet += net;
+          if (item.promoCode && item.promoCode !== "DIRECT") partnerGroups[pName].promoCode = item.promoCode;
+          partnerGroups[pName].rows.push(item);
+        }
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-800/40 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-2.5 font-semibold text-white">${item.clientName}</td>
+          <td class="py-3 px-2.5 text-xs ${isPartner ? 'text-sky-300 font-bold' : 'text-slate-400'}">${pName} (${Number(item.partnerPct) || 0}%)</td>
+          <td class="py-3 px-2.5 text-xs text-slate-300">${item.pluginLabel}</td>
+          <td class="py-3 px-2.5 mono-code text-amber-300 font-bold" dir="ltr">${item.machineId}</td>
+          <td class="py-3 px-2.5 mono-code text-emerald-400 font-bold text-xs" dir="ltr">${item.serialKey}</td>
+          <td class="py-3 px-2.5 text-white mono-code font-bold">$${g.toFixed(2)}</td>
+          <td class="py-3 px-2.5 text-amber-400 mono-code font-bold">$${pShare.toFixed(2)}</td>
+          <td class="py-3 px-2.5 text-emerald-400 mono-code font-extrabold">$${net.toFixed(2)}</td>
+          <td class="py-3 px-2.5 text-xs text-slate-400 mono-code">${item.expiresDate || 'مدى الحياة'}</td>
+          <td class="py-3 px-2.5 flex items-center gap-1">
+            <button type="button" data-serial="${item.serialKey}" class="btn-row-copy px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-emerald-300 font-semibold">نسخ</button>
+            <button type="button" data-index="${idx}" class="btn-row-del px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900 text-xs text-rose-300">حذف</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("statTotalCount").textContent = String(licenses.length);
+      document.getElementById("statPartnerCount").textContent = "منها " + partnerSalesCount + " عن طريق البيجات";
+      document.getElementById("statGrossTotal").textContent = "$" + grossTotal.toFixed(2);
+      document.getElementById("statPartnerShare").textContent = "$" + partnerShareTotal.toFixed(2);
+      document.getElementById("statMyNetProfit").textContent = "$" + myNetTotal.toFixed(2);
+
+      document.getElementById("badgeClientCount").textContent = String(licenses.length);
+      document.getElementById("badgePartnerCount").textContent = String(partnerSalesCount);
+
+      const dl = document.getElementById("savedPartnersList");
+      dl.innerHTML = '<option value="مباشر (زبون خاص بي)"></option>';
+      Object.keys(partnerGroups).forEach((pName) => {
+        const opt = document.createElement("option");
+        opt.value = pName;
+        dl.appendChild(opt);
+      });
+
+      const pNames = Object.keys(partnerGroups);
+      const emptyPartnersBox = document.getElementById("emptyPartnersBox");
+      const partnersSummaryContainer = document.getElementById("partnersSummaryContainer");
+      const partnersSummaryBody = document.getElementById("partnersSummaryBody");
+      const partnerClientsDetailBody = document.getElementById("partnerClientsDetailBody");
+
+      partnersSummaryBody.innerHTML = "";
+      partnerClientsDetailBody.innerHTML = "";
+
+      if (pNames.length === 0) {
+        emptyPartnersBox.classList.remove("hidden");
+        partnersSummaryContainer.classList.add("hidden");
+      } else {
+        emptyPartnersBox.classList.add("hidden");
+        partnersSummaryContainer.classList.remove("hidden");
+
+        pNames.forEach((pName) => {
+          const info = partnerGroups[pName];
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-800/40";
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-bold text-sky-300">${pName}</td>
+            <td class="py-3 px-3 mono-code text-xs text-amber-300 font-bold" dir="ltr">${info.promoCode}</td>
+            <td class="py-3 px-3 font-bold text-white mono-code">${info.count} عميل</td>
+            <td class="py-3 px-3 text-slate-200 mono-code font-bold">$${info.gross.toFixed(2)}</td>
+            <td class="py-3 px-3 text-amber-400 mono-code font-extrabold">$${info.share.toFixed(2)}</td>
+            <td class="py-3 px-3 text-emerald-400 mono-code font-extrabold">$${info.myNet.toFixed(2)}</td>
+            <td class="py-3 px-3">
+              <button type="button" data-partner="${pName}" class="btn-copy-statement px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow transition">
+                📄 نسخ كشف حساب البيج
+              </button>
+            </td>
+          `;
+          partnersSummaryBody.appendChild(tr);
+        });
+
+        document.querySelectorAll(".btn-copy-statement").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pName = btn.getAttribute("data-partner");
+            const info = partnerGroups[pName];
+            if (!info) return;
+            let report = [
+              "📊 كشف حساب ومبيعات الشريك: (" + pName + ")",
+              "• كود التتبع المعتمد للبيج: " + info.promoCode,
+              "• إجمالي عدد المشتركين عن طريق البيج: " + info.count + " مشترك",
+              "• إجمالي قيمة المبيعات: $" + info.gross.toFixed(2),
+              "• إجمالي عمولة البيج المستحقة (" + info.pct + "%): $" + info.share.toFixed(2),
+              "----------------------------------------",
+              "📋 تفاصيل المشتركين:"
+            ];
+            info.rows.forEach((r, idx) => {
+              report.push((idx + 1) + ". " + r.clientName + " | جهاز: " + r.machineId + " | المبلغ: $" + Number(r.grossPrice).toFixed(2) + " | عمولتكم: $" + Number(r.partnerShare).toFixed(2) + " | التاريخ: " + r.date);
+            });
+            copyTextSafe(report.join("\n"), "✅ تم نسخ كشف حساب البيج (" + pName + ") جاهز للإرسال!");
+          });
+        });
+
+        partnerClientRows.forEach((item) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-800/40";
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 font-bold text-sky-300">${item.partnerPage} (${item.promoCode || 'PRO'} - ${item.partnerPct}%)</td>
+            <td class="py-2.5 px-3 font-semibold text-white">${item.clientName}</td>
+            <td class="py-2.5 px-3 text-slate-300">${item.pluginLabel}</td>
+            <td class="py-2.5 px-3 mono-code text-amber-300 font-bold" dir="ltr">${item.machineId}</td>
+            <td class="py-2.5 px-3 mono-code text-white">$${Number(item.grossPrice).toFixed(2)}</td>
+            <td class="py-2.5 px-3 mono-code text-amber-400 font-bold">$${Number(item.partnerShare).toFixed(2)}</td>
+            <td class="py-2.5 px-3 mono-code text-emerald-400 font-bold">$${Number(item.myNetProfit).toFixed(2)}</td>
+            <td class="py-2.5 px-3 mono-code text-slate-400">${item.expiresDate || 'مدى الحياة'}</td>
+          `;
+          partnerClientsDetailBody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll(".btn-row-copy").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const s = btn.getAttribute("data-serial");
+          copyTextSafe(s, "تم نسخ الكود: " + s);
+        });
+      });
+
+      document.querySelectorAll(".btn-row-del").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-index"));
+          licenses.splice(i, 1);
+          saveLocalLicenses();
+          renderAllTablesAndStats();
+          showToast("تم حذف السجل.");
+        });
+      });
+    }
+
+    function populatePricingInputs() {
+      document.getElementById("priceDeformLife").value  = pricingCfg.deform.life;
+      document.getElementById("priceDeformMonth").value = pricingCfg.deform.month;
+      document.getElementById("priceBevelLife").value   = pricingCfg.bevel.life;
+      document.getElementById("priceBevelMonth").value  = pricingCfg.bevel.month;
+      document.getElementById("priceAi3dLife").value    = pricingCfg.ai3d.life;
+      document.getElementById("priceAi3dMonth").value   = pricingCfg.ai3d.month;
+      document.getElementById("priceCabLife").value     = pricingCfg.cab.life;
+      document.getElementById("priceCabMonth").value    = pricingCfg.cab.month;
+      document.getElementById("priceDecLife").value     = pricingCfg.dec.life;
+      document.getElementById("priceDecMonth").value    = pricingCfg.dec.month;
+      document.getElementById("priceBoqLife").value     = pricingCfg.boq.life;
+      document.getElementById("priceBoqMonth").value    = pricingCfg.boq.month;
+      document.getElementById("priceStrLife").value     = pricingCfg.str.life;
+      document.getElementById("priceStrMonth").value    = pricingCfg.str.month;
+      document.getElementById("priceMotLife").value     = pricingCfg.mot.life;
+      document.getElementById("priceMotMonth").value    = pricingCfg.mot.month;
+      document.getElementById("priceEliaLife").value    = pricingCfg.elia.life;
+      document.getElementById("priceEliaMonth").value   = pricingCfg.elia.month;
+      document.getElementById("priceAll7Life").value    = pricingCfg.all7.life;
+      document.getElementById("priceAll7Month").value   = pricingCfg.all7.month;
+    }
+
+    function updateSupabaseBadge() {
+      const badge = document.getElementById("supabaseStatusBadge");
+      if (supabaseCfg.url && supabaseCfg.key) {
+        badge.textContent = "☁️ حالة Supabase: متصل بالسحابة بنجاح";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold";
+      } else {
+        badge.textContent = "☁️ حالة Supabase: تخزين محلي";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold";
+      }
+    }
+
+    async function pushRecordToSupabase(rec) {
+      if (!supabaseCfg.url || !supabaseCfg.key) return false;
+      const endpoint = supabaseCfg.url.replace(/\/+$/, "") + "/rest/v1/sketchup_licenses_v5";
+      try {
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": supabaseCfg.key,
+            "Authorization": "Bearer " + supabaseCfg.key,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            client_name: rec.clientName,
+            partner_page: rec.partnerPage + " [" + (rec.promoCode || "DIRECT") + "]",
+            partner_pct: rec.partnerPct,
+            plugin_label: rec.pluginLabel,
+            tier_code: rec.tierCode,
+            machine_id: rec.machineId,
+            serial_key: rec.serialKey,
+            gross_price: rec.grossPrice,
+            partner_share: rec.partnerShare,
+            my_net_profit: rec.myNetProfit,
+            created_date: rec.date,
+            expires_date: rec.expiresDate
+          })
+        });
+        return resp.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchRecordsFromSupabase() {
+      if (!supabaseCfg.url || !supabaseCfg.key) return;
+      const endpoint = supabaseCfg.url.replace(/\/+$/, "") + "/rest/v1/sketchup_licenses_v5?select=*&order=id.desc";
+      try {
+        const resp = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            "apikey": supabaseCfg.key,
+            "Authorization": "Bearer " + supabaseCfg.key
+          }
+        });
+        if (!resp.ok) return;
+        const rows = await resp.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          licenses = rows.map((r) => {
+            const rawP = r.partner_page || "مباشر";
+            const m = rawP.match(/^(.*?)\s*\[(.*?)\]$/);
+            return {
+              id: "sb-" + r.id,
+              clientName: r.client_name,
+              partnerPage: m ? m[1].trim() : rawP,
+              promoCode: m ? m[2].trim() : "PRO",
+              partnerPct: Number(r.partner_pct) || 0,
+              pluginLabel: r.plugin_label,
+              tierCode: r.tier_code,
+              machineId: r.machine_id,
+              serialKey: r.serial_key,
+              grossPrice: Number(r.gross_price) || 0,
+              partnerShare: Number(r.partner_share) || 0,
+              myNetProfit: Number(r.my_net_profit) || 0,
+              date: r.created_date,
+              expiresDate: r.expires_date
+            };
+          });
+          saveLocalLicenses();
+          renderAllTablesAndStats();
+        }
+      } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+      const sections = {
+        keygen: document.getElementById("sectionKeygen"),
+        partners: document.getElementById("sectionPartners"),
+        pricing: document.getElementById("sectionPricing"),
+        clients: document.getElementById("sectionClients"),
+        cloud: document.getElementById("sectionCloud")
+      };
+      const buttons = {
+        keygen: document.getElementById("tabBtnKeygen"),
+        partners: document.getElementById("tabBtnPartners"),
+        pricing: document.getElementById("tabBtnPricing"),
+        clients: document.getElementById("tabBtnClients"),
+        cloud: document.getElementById("tabBtnCloud")
+      };
+
+      Object.keys(sections).forEach((k) => {
+        if (k === tabName) {
+          sections[k].classList.remove("hidden");
+          buttons[k].className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow transition";
+        } else {
+          sections[k].classList.add("hidden");
+          buttons[k].className = "px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("inputSbUrl").value = supabaseCfg.url || "";
+      document.getElementById("inputSbKey").value = supabaseCfg.key || "";
+      populatePricingInputs();
+      updateSupabaseBadge();
+      updateAutoPriceFromSelectors();
+      updateLiveComputation();
+      renderAllTablesAndStats();
+      if (supabaseCfg.url && supabaseCfg.key) {
+        fetchRecordsFromSupabase();
+      }
+
+      document.getElementById("inputMachineId").addEventListener("input", updateLiveComputation);
+      document.getElementById("inputClientName").addEventListener("input", updateLiveComputation);
+      document.getElementById("inputSalePrice").addEventListener("input", updateLiveProfitSplit);
+      document.getElementById("inputPartnerPct").addEventListener("input", updateLiveProfitSplit);
+
+      document.getElementById("inputPartnerPage").addEventListener("input", () => {
+        const val = document.getElementById("inputPartnerPage").value;
+        const pctInput = document.getElementById("inputPartnerPct");
+        const promoInput = document.getElementById("inputPromoCode");
+        if (isDirectPartnerName(val)) {
+          pctInput.value = "0";
+          promoInput.value = "DIRECT";
+        } else {
+          if (Number(pctInput.value) === 0) pctInput.value = "40";
+          promoInput.value = generatePromoFromPartnerName(val);
+        }
+        updateLiveProfitSplit();
+      });
+
+      document.getElementById("btnAutoPromo").addEventListener("click", () => {
+        const val = document.getElementById("inputPartnerPage").value;
+        const code = document.getElementById("inputPromoCode").value.trim() || generatePromoFromPartnerName(val);
+        document.getElementById("inputPromoCode").value = code;
+        const msg =
+          "🎁 بطاقة كود الخصم والتتبع الخاصة بصفحتكم (" + val + "):\n" +
+          "• كود التتبع المعتمد لمتابعيكم: " + code + "\n" +
+          "• نسبة عمولة الصفحة الثابتة: 40% من كل اشتراك أو تفعيل دائمي.\n" +
+          "• طريقة التتبع: أي متابع يرسل لنا الكود (" + code + ") عند طلب التفعيل يحصل على الهدايا الإضافية، ويتم تسجيل عمولتكم تلقائياً في كشف حساب صفحتكم!";
+        copyTextSafe(msg, "تم نسخ بطاقة كود التتبع (" + code + ") لإرسالها للبيج!");
+      });
+
+      document.getElementById("quickPartnerName").addEventListener("input", () => {
+        const val = document.getElementById("quickPartnerName").value;
+        document.getElementById("quickPartnerCode").value = generatePromoFromPartnerName(val);
+      });
+
+      document.getElementById("btnCopyPartnerWelcome").addEventListener("click", () => {
+        const pName = document.getElementById("quickPartnerName").value.trim() || "صفحتكم الكريمة";
+        const pCode = document.getElementById("quickPartnerCode").value.trim() || generatePromoFromPartnerName(pName);
+        document.getElementById("quickPartnerCode").value = pCode;
+        const msg =
+          "🤝 أهلاً بكم في نظام الشراكة وتقاسم الأرباح (" + pName + ") 🌹\n" +
+          "• كود الخصم والتتبع الخاص بمتابعيكم هو: [" + pCode + "]\n" +
+          "• نسبة عمولتكم الثابتة: 40% عن كل عملية تفعيل (شهري أو مدى الحياة).\n" +
+          "• أي متابع يذكر كود (" + pCode + ") عند طلب التفعيل يُسجل تلقائياً ضمن حساب صفحتكم، ونرسل لكم كشف حساب مفصل بجميع المشتركين وأرباحكم أولاً بأول!";
+        copyTextSafe(msg, "✅ تم نسخ بطاقة الترحيب وكود التتبع (" + pCode + ")!");
+      });
+
+      document.getElementById("selectPluginTarget").addEventListener("change", () => {
+        updateAutoPriceFromSelectors();
+        updateLiveComputation();
+      });
+
+      document.getElementById("selectLicenseTier").addEventListener("change", () => {
+        updateAutoPriceFromSelectors();
+        updateLiveComputation();
+      });
+
+      document.getElementById("btnSavePricing").addEventListener("click", () => {
+        pricingCfg = {
+          deform: {
+            life: Number(document.getElementById("priceDeformLife").value) || 25,
+            month: Number(document.getElementById("priceDeformMonth").value) || 10
+          },
+          bevel: {
+            life: Number(document.getElementById("priceBevelLife").value) || 20,
+            month: Number(document.getElementById("priceBevelMonth").value) || 10
+          },
+          ai3d: {
+            life: Number(document.getElementById("priceAi3dLife").value) || 50,
+            month: Number(document.getElementById("priceAi3dMonth").value) || 15
+          },
+          cab: {
+            life: Number(document.getElementById("priceCabLife").value) || 65,
+            month: Number(document.getElementById("priceCabMonth").value) || 20
+          },
+          dec: {
+            life: Number(document.getElementById("priceDecLife").value) || 45,
+            month: Number(document.getElementById("priceDecMonth").value) || 13
+          },
+          boq: {
+            life: Number(document.getElementById("priceBoqLife").value) || 50,
+            month: Number(document.getElementById("priceBoqMonth").value) || 15
+          },
+          str: {
+            life: Number(document.getElementById("priceStrLife").value) || 30,
+            month: Number(document.getElementById("priceStrMonth").value) || 10
+          },
+          mot: {
+            life: Number(document.getElementById("priceMotLife").value) || 25,
+            month: Number(document.getElementById("priceMotMonth").value) || 10
+          },
+          elia: {
+            life: Number(document.getElementById("priceEliaLife").value) || 25,
+            month: Number(document.getElementById("priceEliaMonth").value) || 10
+          },
+          all7: {
+            life: Number(document.getElementById("priceAll7Life").value) || 228,
+            month: Number(document.getElementById("priceAll7Month").value) || 45
+          }
+        };
+        saveLocalPricing();
+        updateAutoPriceFromSelectors();
+        showToast("✅ تم حفظ تسعيرة جميع الإضافات الـ 9 والباقات بنجاح!");
+      });
+
+      document.getElementById("btnResetPricing").addEventListener("click", () => {
+        pricingCfg = JSON.parse(JSON.stringify(DEFAULT_PRICING_CFG));
+        populatePricingInputs();
+        saveLocalPricing();
+        updateAutoPriceFromSelectors();
+        showToast("🔄 تمت استعادة الأسعار التنافسية الافتراضية لجميع الإضافات الـ 9!");
+      });
+
+      document.getElementById("btnGenerateSave").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim().toUpperCase();
+        const client = document.getElementById("inputClientName").value.trim();
+        const partnerPage = document.getElementById("inputPartnerPage").value.trim() || "مباشر";
+        const promoCode = (document.getElementById("inputPromoCode").value || "DIRECT").trim().toUpperCase();
+        const partnerPct = Math.max(0, Math.min(95, Number(document.getElementById("inputPartnerPct").value) || 0));
+        const target = document.getElementById("selectPluginTarget").value;
+        const tier = document.getElementById("selectLicenseTier").value;
+        const gross = Number(document.getElementById("inputSalePrice").value) || 0;
+        const partnerShare = Number(((gross * partnerPct) / 100.0).toFixed(2));
+        const myNet = Number((gross - partnerShare).toFixed(2));
+
+        if (!mid) {
+          showToast("⚠️ يرجى كتابة رقم تعريف الحاسبة (Machine ID) أولاً!");
+          return;
+        }
+        if (!client) {
+          showToast("⚠️ يرجى كتابة اسم الزبون أو المعمل لحفظ العملية!");
+          return;
+        }
+
+        const [dfmKey, bvlKey, ai3dKey, cabKey, decKey, boqKey, strKey, motKey, eliaKey] = await Promise.all([
+          signRsaLicenseKey("DFM",  mid, tier),
+          signRsaLicenseKey("BVL",  mid, tier),
+          signRsaLicenseKey("AI3D", mid, tier),
+          signRsaLicenseKey("CAB",  mid, tier),
+          signRsaLicenseKey("DEC",  mid, tier),
+          signRsaLicenseKey("BOQ",  mid, tier),
+          signRsaLicenseKey("STR",  mid, tier),
+          signRsaLicenseKey("MOT",  mid, tier),
+          signRsaLicenseKey("ELIA", mid, tier)
+        ]);
+
+        const tierText = getTierHumanLabel(tier);
+        let pluginLabel = tierText + " — الموسوعة الشاملة (9 إضافات)";
+        let savedKey = [dfmKey, bvlKey, ai3dKey, cabKey, decKey, boqKey, strKey, motKey, eliaKey].join(" | ");
+
+        if (target === "ai3d") {
+          pluginLabel = tierText + " — SmartAI 3D (+ هدايا)";
+          savedKey = ai3dKey + " | " + dfmKey + " | " + bvlKey;
+        } else if (target === "cab") {
+          pluginLabel = tierText + " — SmartCabinet & CutList Pro";
+          savedKey = cabKey;
+        } else if (target === "dec") {
+          pluginLabel = tierText + " — SmartWall & Gypsum Pro";
+          savedKey = decKey;
+        } else if (target === "boq") {
+          pluginLabel = tierText + " — SmartBOQ Estimator Pro";
+          savedKey = boqKey;
+        } else if (target === "str") {
+          pluginLabel = tierText + " — SmartStair & Railing Pro";
+          savedKey = strKey;
+        } else if (target === "deform") {
+          pluginLabel = tierText + " — SmartDeform Pro";
+          savedKey = dfmKey;
+        } else if (target === "bevel") {
+          pluginLabel = tierText + " — SmartBevel Pro";
+          savedKey = bvlKey;
+        } else if (target === "mot") {
+          pluginLabel = tierText + " — SmartMotion Pro";
+          savedKey = motKey;
+        } else if (target === "elia") {
+          pluginLabel = tierText + " — SmartElia CSV Pro";
+          savedKey = eliaKey;
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const expDate = computeExpiryDate(tier);
+
+        const newRec = {
+          id: "lic-" + Date.now(),
+          clientName: client,
+          partnerPage: partnerPage,
+          promoCode: promoCode,
+          partnerPct: partnerPct,
+          pluginLabel: pluginLabel,
+          tierCode: tier,
+          machineId: mid,
+          serialKey: savedKey,
+          grossPrice: gross,
+          partnerShare: partnerShare,
+          myNetProfit: myNet,
+          date: today,
+          expiresDate: expDate
+        };
+
+        licenses.unshift(newRec);
+        saveLocalLicenses();
+        updateLiveComputation();
+        renderAllTablesAndStats();
+
+        const pushed = await pushRecordToSupabase(newRec);
+        if (pushed) {
+          showToast("☁️ تم حفظ العملية وتقسيم الأرباح في Supabase والسجل المحلي!");
+        } else {
+          showToast("✅ تم حفظ العملية وحساب صافي ربحك وحصة البيج!");
+        }
+      });
+
+      document.getElementById("btnCopyDeform").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("DFM", mid, tier), "تم نسخ كود SmartDeform (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyBevel").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("BVL", mid, tier), "تم نسخ كود SmartBevel (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyAi3d").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("AI3D", mid, tier), "تم نسخ كود SmartAI 3D (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyCab").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("CAB", mid, tier), "تم نسخ كود SmartCabinet (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyDec").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("DEC", mid, tier), "تم نسخ كود SmartDecor (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyBoq").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("BOQ", mid, tier), "تم نسخ كود SmartBOQ (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyStr").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("STR", mid, tier), "تم نسخ كود SmartStair (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyMot").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("MOT", mid, tier), "تم نسخ كود SmartMotion (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyElia").addEventListener("click", async () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        const tier = document.getElementById("selectLicenseTier").value;
+        copyTextSafe(await signRsaLicenseKey("ELIA", mid, tier), "تم نسخ كود SmartElia CSV (RSA-2048)!");
+      });
+
+      document.getElementById("btnCopyWhatsapp").addEventListener("click", () => {
+        const mid = document.getElementById("inputMachineId").value.trim();
+        if (!mid) { showToast("أدخل رقم الحاسبة أولاً!"); return; }
+        copyTextSafe(document.getElementById("whatsappPreview").textContent, "تم نسخ رسالة التفعيل!");
+      });
+
+      document.getElementById("btnSaveSupabase").addEventListener("click", () => {
+        const u = document.getElementById("inputSbUrl").value.trim();
+        const k = document.getElementById("inputSbKey").value.trim();
+        if (!u || !k) {
+          showToast("⚠️ يرجى إدخال رابط المشروع ومفتاح الـ API لـ Supabase!");
+          return;
+        }
+        supabaseCfg = { url: u, key: k };
+        try { localStorage.setItem(STORAGE_KEY_SUPABASE, JSON.stringify(supabaseCfg)); } catch (e) {}
+        updateSupabaseBadge();
+        showToast("☁️ تم حفظ إعدادات الربط السحابي مع Supabase!");
+      });
+
+      document.getElementById("btnDisconnectSupabase").addEventListener("click", () => {
+        supabaseCfg = { url: "", key: "" };
+        document.getElementById("inputSbUrl").value = "";
+        document.getElementById("inputSbKey").value = "";
+        try { localStorage.removeItem(STORAGE_KEY_SUPABASE); } catch (e) {}
+        updateSupabaseBadge();
+        showToast("تم إلغاء الربط السحابي.");
+      });
+
+      document.getElementById("btnSyncFromSupabase").addEventListener("click", fetchRecordsFromSupabase);
+
+      document.getElementById("btnCopySql").addEventListener("click", () => {
+        copyTextSafe(document.getElementById("sqlSchemaCode").textContent, "تم نسخ كود SQL لـ Supabase!");
+      });
+
+      document.getElementById("btnClearHistory").addEventListener("click", () => {
+        licenses = [];
+        saveLocalLicenses();
+        renderAllTablesAndStats();
+        showToast("تم تصفير السجل المحلي بالكامل.");
+      });
+
+      document.getElementById("tabBtnKeygen").addEventListener("click", () => switchTab("keygen"));
+      document.getElementById("tabBtnPartners").addEventListener("click", () => switchTab("partners"));
+      document.getElementById("tabBtnPricing").addEventListener("click", () => switchTab("pricing"));
+      document.getElementById("tabBtnClients").addEventListener("click", () => switchTab("clients"));
+      document.getElementById("tabBtnCloud").addEventListener("click", () => switchTab("cloud"));
+    });
+  </script>
+</body>
+</html>
