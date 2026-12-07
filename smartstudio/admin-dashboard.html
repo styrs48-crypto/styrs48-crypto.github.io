@@ -6,20 +6,20 @@
 <title>SmartStudio — لوحة تحكم المتجر</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
- body{background:#0d1426;color:#f5f7fa;font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:20px}
+ body{background:#faf6ef;color:#2e2118;font-family:'Segoe UI',Tahoma,sans-serif;margin:0;padding:20px}
  .wrap{max-width:980px;margin:0 auto}
- h1{font-size:22px} h2{font-size:18px;color:#ff9124;margin-top:34px}
- .card{background:#131e38;border:1px solid #24365e;border-radius:12px;padding:16px;margin-bottom:14px}
- input,select,textarea{background:#0d1426;border:1px solid #24365e;color:#f5f7fa;border-radius:8px;padding:8px;width:100%;box-sizing:border-box}
+ h1{font-size:22px} h2{font-size:18px;color:#d96f06;margin-top:34px}
+ .card{background:#ffffff;border:1px solid #e0d0ac;box-shadow:0 2px 10px rgba(96,64,20,.06);border-radius:12px;padding:16px;margin-bottom:14px}
+ input,select,textarea{background:#ffffff;border:1px solid #e0d0ac;color:#2e2118;border-radius:8px;padding:8px;width:100%;box-sizing:border-box}
  textarea{min-height:56px;resize:vertical}
  button{background:#ff9124;color:#141414;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
- button.ghost{background:transparent;color:#f5f7fa;border:1px solid #24365e}
+ button.ghost{background:transparent;color:#2e2118;border:1px solid #d8c9a8}
  table{width:100%;border-collapse:collapse;font-size:14px}
- td,th{border-bottom:1px solid #24365e;padding:7px;text-align:right;vertical-align:top}
+ td,th{border-bottom:1px solid #e0d0ac;padding:7px;text-align:right;vertical-align:top}
  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .msg{color:#8be08b;min-height:20px}
+ .msg{color:#12805a;min-height:20px}
  .hidden{display:none}
- label{font-size:13px;color:#aab6c8;display:block;margin:6px 0 3px}
+ label{font-size:13px;color:#6f5f4c;display:block;margin:6px 0 3px}
 </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -81,7 +81,7 @@
     <br><button onclick="addOrder()">إضافة طلب</button>
     <div class="msg" id="ordMsg"></div>
     <table id="ordTable"><thead><tr><th>التاريخ</th><th>الزبون</th><th>الإضافة</th><th>الخطة</th><th>Machine ID</th><th>الدفع</th><th>الحالة</th><th></th></tr></thead><tbody></tbody></table>
-    <p style="color:#aab6c8;font-size:13px">إصدار الكود نفسه يبقى من مولّد الأكواد بمنصتك (اختر عدد الأيام: 7 للتجربة، 30 للشهري، 0 للدائمي)، وبعد الإصدار غيّر حالة الطلب هنا إلى "تم الإصدار".</p>
+    <p style="color:#6f5f4c;font-size:13px">إصدار الكود نفسه يبقى من مولّد الأكواد بمنصتك (اختر عدد الأيام: 7 للتجربة، 30 للشهري، 0 للدائمي)، وبعد الإصدار غيّر حالة الطلب هنا إلى "تم الإصدار".</p>
   </div>
 </div>
 </div>
@@ -109,7 +109,7 @@ async function loadProducts(){
   $('oProd').innerHTML = data.map(p=>`<option value="${p.prefix}">${p.name}</option>`).join('');
   for(const p of data){
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${p.name}<br><small style="color:#aab6c8">${p.prefix} — ${p.category === 'digital' ? 'اشتراك/خدمة' : 'إضافة'}</small></td>
+    tr.innerHTML = `<td>${p.name}<br><small style="color:#6f5f4c">${p.prefix} — ${p.category === 'digital' ? 'اشتراك/خدمة' : 'إضافة'}</small></td>
       <td><input type="number" id="lt_${p.prefix}" value="${p.price_lifetime}" style="width:80px"></td>
       <td><input type="number" id="mo_${p.prefix}" value="${p.price_monthly}" style="width:80px"></td>
       <td><textarea id="ds_${p.prefix}" style="width:220px">${p.description || ''}</textarea></td>
