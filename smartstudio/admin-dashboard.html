@@ -39,7 +39,7 @@
 
   <h2>المنتجات والأسعار والملفات والأوصاف</h2>
   <div class="card"><table id="prodTable"><thead><tr>
-    <th>الإضافة</th><th>دائمي $</th><th>شهري $</th><th>وصف المنتج</th><th>الملف</th><th>رفع RBZ جديد</th><th>رابط تحميل</th><th></th>
+    <th>الإضافة</th><th>دائمي $</th><th>شهري $</th><th>وصف المنتج</th><th>الملف</th><th>رفع RBZ جديد</th><th>رابط تحميل</th><th>صورة المنتج</th><th></th>
   </tr></thead><tbody></tbody></table>
   <div class="msg" id="prodMsg"></div></div>
 
@@ -116,6 +116,7 @@ async function loadProducts(){
       <td>${p.file_path || '—'}</td>
       <td><input type="file" id="f_${p.prefix}" accept=".rbz" style="width:150px"></td>
       <td><button class="ghost" onclick="signLink('${p.prefix}')">رابط 7 أيام</button></td>
+      <td>${p.image_url ? `<img src="${p.image_url}" style="width:64px;height:44px;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px">` : ''}<input type="file" id="img_${p.prefix}" accept="image/*" style="width:150px"></td>
       <td><button onclick="saveProduct('${p.prefix}')">حفظ</button>
       <button class="ghost" style="color:#e5484d;border-color:#e5484d" onclick="delProduct('${p.prefix}')">حذف</button></td>`;
     tb.appendChild(tr);
@@ -140,8 +141,18 @@ async function saveProduct(prefix){
     if(error){ $('prodMsg').textContent = 'خطأ بالرفع: ' + error.message; return; }
     file_path = path;
   }
+  const im = $('img_'+prefix).files[0];
+  let image_url = null;
+  if(im){
+    const ext = (im.name.split('.').pop() || 'jpg').toLowerCase();
+    const ipath = prefix.toLowerCase() + '-' + Date.now() + '.' + ext;
+    const {error} = await sb.storage.from('product-images').upload(ipath, im, {upsert:true});
+    if(error){ $('prodMsg').textContent = 'خطأ برفع الصورة: ' + error.message; return; }
+    image_url = sb.storage.from('product-images').getPublicUrl(ipath).data.publicUrl;
+  }
   const upd = {price_lifetime:+$('lt_'+prefix).value, price_monthly:+$('mo_'+prefix).value, description:$('ds_'+prefix).value};
   if(file_path) upd.file_path = file_path;
+  if(image_url) upd.image_url = image_url;
   const {error} = await sb.from('products').update(upd).eq('prefix', prefix);
   $('prodMsg').textContent = error ? ('خطأ: ' + error.message) : 'انحفظت ' + prefix;
   if(!error) loadProducts();

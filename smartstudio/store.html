@@ -1177,12 +1177,19 @@ footer a:hover{text-decoration:underline}
     }
     var life=card.querySelector('.pbox.life strong'); if(life)life.textContent='$'+item.life;
     var mon=card.querySelector('.pbox:not(.life) strong'); if(mon)mon.textContent='$'+item.monthly;
+    if(item.image)setCardImage(card,item.image);
+  }
+  function setCardImage(card,src){
+    var img=card.querySelector('img.card-img');
+    if(!img){ img=document.createElement('img'); img.className='card-img'; img.alt=''; card.insertBefore(img,card.firstChild); }
+    img.src=src;
   }
   function buildCard(item){
     var card=document.createElement('article');
     card.className='card';
     card.setAttribute('data-prefix',item.prefix);
     card.setAttribute('data-key',item.key);
+    if(item.image){ var im=document.createElement('img'); im.className='card-img'; im.src=item.image; im.alt=''; card.appendChild(im); }
     var top=document.createElement('div'); top.className='card-top';
     var icon=document.createElement('div'); icon.className='icon'; icon.textContent=item.category==='digital'?'✦':'◆';
     top.appendChild(icon); card.appendChild(top);
@@ -1252,7 +1259,7 @@ footer a:hover{text-decoration:underline}
   }
   function loadLiveCatalog(){
     if(typeof fetch!=='function')return;
-    var url=SUPA_BASE+'/rest/v1/products?select=prefix,name,price_lifetime,price_monthly,description,category,active,sort&active=eq.true&order=sort.asc';
+    var url=SUPA_BASE+'/rest/v1/products?select=prefix,name,price_lifetime,price_monthly,description,category,active,sort,image_url&active=eq.true&order=sort.asc';
     var opts={headers:{'apikey':SUPA_ANON,'Authorization':'Bearer '+SUPA_ANON}};
     var ctrl=null, timer=null;
     if(typeof AbortController!=='undefined'){
@@ -1274,6 +1281,7 @@ footer a:hover{text-decoration:underline}
         list.push({prefix:prefix,key:keyFor(prefix,idx),name:name,life:life,monthly:mon,
           description:(row.description!=null?String(row.description):'').trim(),
           category:(row.category!=null?String(row.category):'').trim().toLowerCase()==='digital'?'digital':'plugin',
+          image:(row.image_url!=null?String(row.image_url):'').trim(),
           sort:(row.sort!=null&&isFinite(Number(row.sort)))?Number(row.sort):idx});
       });
       if(!list.length)return;
