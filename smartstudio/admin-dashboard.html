@@ -58,6 +58,37 @@
     <div class="msg" id="addMsg"></div>
   </div>
 
+  <h2>إصدار كود ترخيص (يدوي)</h2>
+  <div class="card">
+    <div class="row">
+      <div><label>الإضافة</label><select id="iProd">
+        <option value="CAB">SmartCabinet (CAB)</option>
+        <option value="AI3D">SmartAI 3D (AI3D)</option>
+        <option value="DEC">SmartWall (DEC)</option>
+        <option value="BOQ">SmartBOQ (BOQ)</option>
+        <option value="DFM">SmartDeform (DFM)</option>
+        <option value="STR">SmartStair (STR)</option>
+        <option value="MOT">SmartMotion (MOT)</option>
+        <option value="ELIA">SmartElia (ELIA)</option>
+        <option value="BVL">SmartBevel (BVL)</option>
+        <option value="BUNDLE">الباقة الكاملة — 9 أكواد (BUNDLE)</option>
+      </select></div>
+      <div><label>الخطة</label><select id="iDays">
+        <option value="7">تجربة 7 أيام</option>
+        <option value="30">شهري (30 يوم)</option>
+        <option value="0">دائمي (مدى الحياة)</option>
+      </select></div>
+      <div><label>Machine ID</label><input id="iMid" placeholder="IQ-XXXX-XXXX"></div>
+      <div><label>اسم الزبون</label><input id="iName"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="iUrl" style="width:auto"> أرفق رابط تحميل موقّع (7 أيام)</label>
+    <br><button onclick="issueLicense()">إصدار الكود</button>
+    <button class="ghost" onclick="copyIssue()">نسخ الناتج</button>
+    <div class="msg" id="issueMsg"></div>
+    <label>الكود / الروابط</label><textarea id="iOut" style="min-height:110px;direction:ltr;text-align:left" readonly></textarea>
+    <p style="color:#6f5f4c;font-size:13px">التوقيع يتم خادمياً بدالة issue-license بعد التحقق من حسابك — المفتاح الخاص مو موجود بأي صفحة.</p>
+  </div>
+
   <h2>طرق الدفع</h2>
   <div class="card">
     <label>رقم الماستر كارد (يظهر للزبون عند اختياره الدفع بالبطاقة)</label><input id="mc" type="text">
@@ -81,7 +112,7 @@
     <br><button onclick="addOrder()">إضافة طلب</button>
     <div class="msg" id="ordMsg"></div>
     <table id="ordTable"><thead><tr><th>التاريخ</th><th>الزبون</th><th>الإضافة</th><th>الخطة</th><th>Machine ID</th><th>الدفع</th><th>الحالة</th><th></th></tr></thead><tbody></tbody></table>
-    <p style="color:#6f5f4c;font-size:13px">إصدار الكود نفسه يبقى من مولّد الأكواد بمنصتك (اختر عدد الأيام: 7 للتجربة، 30 للشهري، 0 للدائمي)، وبعد الإصدار غيّر حالة الطلب هنا إلى "تم الإصدار".</p>
+    <p style="color:#6f5f4c;font-size:13px">إصدار الكود من قسم «إصدار كود ترخيص (يدوي)» أعلاه، وبعد الإصدار غيّر حالة الطلب هنا إلى "تم الإصدار".</p>
   </div>
 </div>
 </div>
@@ -227,6 +258,29 @@ async function addOrder(){
     plan:$('oPlan').value, machine_id:$('oMid').value, payment_method:$('oPay').value});
   $('ordMsg').textContent = error ? ('خطأ: ' + error.message) : 'انضاف الطلب';
   if(!error) loadOrders();
+}
+async function issueLicense(){
+  const mid = $('iMid').value.trim();
+  if(!mid){ $('issueMsg').textContent = 'Machine ID مطلوب'; return; }
+  $('issueMsg').textContent = 'جارٍ الإصدار…'; $('iOut').value = '';
+  const {data, error} = await sb.functions.invoke('issue-license', {body:{
+    prefix: $('iProd').value,
+    machine_id: mid,
+    days: +$('iDays').value,
+    name: $('iName').value.trim() || undefined,
+    include_download_url: $('iUrl').checked
+  }});
+  if(error){ $('issueMsg').textContent = 'خطأ: ' + error.message; return; }
+  if(!data || data.ok !== true){ $('issueMsg').textContent = 'خطأ: ' + ((data && data.error) || 'استجابة غير متوقعة'); return; }
+  let out = data.license_code || '';
+  if(data.download_url) out += '\n\nDownload (7 days):\n' + data.download_url;
+  $('iOut').value = out;
+  $('issueMsg').textContent = 'انصدر الكود — انسخه وابعثه للزبون';
+}
+async function copyIssue(){
+  if(!$('iOut').value){ $('issueMsg').textContent = 'ماكو ناتج بعد'; return; }
+  await navigator.clipboard.writeText($('iOut').value);
+  $('issueMsg').textContent = 'انسخ الناتج';
 }
 init();
 </script>
