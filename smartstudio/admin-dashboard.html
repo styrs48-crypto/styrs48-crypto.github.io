@@ -270,7 +270,11 @@ async function issueLicense(){
     name: $('iName').value.trim() || undefined,
     include_download_url: $('iUrl').checked
   }});
-  if(error){ $('issueMsg').textContent = 'خطأ: ' + error.message; return; }
+  if(error){
+    let detail = error.message;
+    try{ const b = await error.context.json(); if(b && b.error) detail += ' — ' + b.error; }catch(e){}
+    $('issueMsg').textContent = 'خطأ: ' + detail; return;
+  }
   if(!data || data.ok !== true){ $('issueMsg').textContent = 'خطأ: ' + ((data && data.error) || 'استجابة غير متوقعة'); return; }
   let out = data.license_code || '';
   if(data.download_url) out += '\n\nDownload (7 days):\n' + data.download_url;
